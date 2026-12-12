@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiswahili · Lessons 1–15</title>
+<meta name="description" content="Swahili revision: vocabulary with audio, grammar, dialogues, exercises, verb lab, smart review and a final test.">
+<meta name="theme-color" content="#0b6b4f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--fs:16px;--bg:light-dark(#fff,#0f1412);--ink:light-dark(#14201b,#e9f1ed);--soft:light-dark(#5c6b65,#a9b8b1);--main:#0b6b4f;--main2:light-dark(#e6f3ee,#163128);--gold:light-dark(#a86a00,#f2b632);--line:light-dark(#dde8e3,#2a3a33);--card:light-dark(#fff,#151d1a);--ok:light-dark(#1f7a4a,#5fd39a);--bad:light-dark(#c62828,#ff7b7b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+header.top{background:var(--main);color:#fff}header.top .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(30px,5vw,58px);line-height:1.05;letter-spacing:-.02em}header p{margin:10px 0 0;max-width:60ch;opacity:.92}
+header .big{font-size:clamp(40px,7vw,84px);font-weight:900;opacity:.95;font-style:italic}
+nav.les{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center}
+nav .in{flex:1;display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:4px}
+nav a small{color:var(--soft);font-weight:500}nav a.on{background:var(--main);color:#fff;border-color:var(--main)}nav a.on small{color:#cfe9df}
+#back{flex:none;margin-left:max(4vw,16px);min-height:40px;border:0;border-radius:20px;padding:0 14px;font-weight:700;background:var(--ink);color:var(--bg)}#back[hidden]{display:none}#back:not([hidden])+.in{padding-left:10px}
+.hero{background:var(--main2)}.hero .wrap{display:flex;gap:24px;align-items:flex-start}
+.ln{flex:none;width:84px;height:84px;border-radius:20px;background:var(--main);color:#fff;font-size:42px;font-weight:900;display:grid;place-items:center}
+.kick{margin:0;color:var(--main);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+.hero h2{margin:4px 0;font-size:clamp(26px,4vw,40px);line-height:1.1}.hero .en{margin:0;font-size:19px;font-weight:600}.intro{max-width:70ch;color:var(--soft)}.best{margin:0;font-size:14px}
+.tabs{padding-block:0;border-bottom:1px solid var(--line)}.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+.tabs button{border:0;background:none;padding:14px 16px;font-weight:700;color:var(--soft);border-bottom:3px solid transparent;white-space:nowrap}.tabs button[aria-selected=true]{color:var(--main);border-color:var(--main)}
+.ctl,.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}.row.center{justify-content:center}.wrapr label{display:flex;gap:6px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;min-height:40px}.chip:disabled{opacity:.35}
+.btn{border:0;border-radius:999px;background:var(--main);color:#fff;padding:10px 20px;font-weight:700;min-height:44px}.btn:disabled{opacity:.45}.btn.ghost{background:none;color:var(--main);border:2px solid var(--main)}.btn.good{background:var(--ok)}.btn.bad{background:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px;cursor:pointer;transition:transform .1s}.card:hover{transform:translateY(-2px);border-color:var(--main)}
+.card .em{font-size:30px}.card .w,.flash .w{font-size:21px;font-weight:800}.card .m{color:var(--ink)}.nt{color:var(--soft);font-size:13px}
+.nosw .w,.noen .m,.noen .e{visibility:hidden}
+.playing{outline:3px solid var(--bad)!important;outline-offset:2px}
+.say{cursor:pointer;border-bottom:1px dotted var(--soft)}
+.play{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--main);color:#fff;font-size:14px}
+.gram{border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:18px;background:var(--card)}.gram h3{margin:0 0 6px;color:var(--main)}.gram li{margin:4px 0}
+.exs,.forms,.xps{display:grid;gap:8px}.ex,.xp{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--main2);cursor:pointer}
+.s{font-weight:700}.e{color:var(--soft)}
+.dlg{display:grid;gap:10px;max-width:760px}.dl{background:var(--main2);border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:85%;cursor:pointer}.dl.r{justify-self:end;border-radius:16px 16px 4px 16px;background:var(--card);border:1px solid var(--line)}.dl b{font-size:13px;color:var(--main)}
+.dt{margin-top:0}
+.exm{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:20px}.exb{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;display:grid;gap:2px}.exb:hover{border-color:var(--main)}.exb small{color:var(--soft)}
+.quiz,.res{border:2px solid var(--main);border-radius:20px;padding:18px;background:var(--card);max-width:760px}
+.qh{display:flex;justify-content:space-between;color:var(--soft);font-size:14px}.tag{background:var(--main2);color:var(--main);border-radius:999px;padding:2px 10px;font-weight:700}
+.big{font-size:clamp(22px,3.4vw,30px);font-weight:800;margin:10px 0}.big.en{font-weight:700}.clock{font-variant-numeric:tabular-nums;font-size:42px}
+.gap{color:var(--main)}
+.opts{display:grid;gap:8px}.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;display:flex;gap:10px;align-items:center;min-height:48px}.opt:hover:not(:disabled){border-color:var(--main)}
+.kk{flex:none;width:24px;height:24px;border-radius:6px;background:var(--main2);display:grid;place-items:center;font-size:12px;font-weight:700}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.fb{margin-top:12px;min-height:24px}.fb.ok{color:var(--ok);font-weight:700}.fb.bad{color:var(--bad);font-weight:700}.fb .btn{margin-left:10px}
+.ans{border:2px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;background:var(--bg);flex:1}
+.built{min-height:48px;border:2px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:10px;font-weight:700}.pool{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.flash{max-width:520px;min-height:240px;margin:0 auto 16px;border-radius:24px;border:2px solid var(--main);display:grid;place-items:center;text-align:center;cursor:pointer;background:var(--card);padding:20px}.flash.back{background:var(--main2)}.flash .em{font-size:48px}.flash small{color:var(--soft)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}.stats div{border:1px solid var(--line);border-radius:16px;padding:14px 20px;display:grid}.stats b{font-size:30px;color:var(--main)}.stats span{color:var(--soft);font-size:14px}
+.bars{display:grid;gap:6px}.bar{display:grid;grid-template-columns:48px 1fr 150px;gap:10px;align-items:center;text-decoration:none;color:var(--ink)}.bar i{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--main) var(--p),var(--line) var(--p))}.bar small{color:var(--soft)}
+.tbl{border-collapse:collapse;min-width:520px}.tbl th,.tbl td{border:1px solid var(--line);padding:6px 10px;text-align:left}.tbl th{background:var(--main2)}.scroll{overflow-x:auto}
+.setg{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.setg select{border:1px solid var(--line);border-radius:8px;padding:6px;background:var(--bg)}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:640px){.hero .wrap{flex-direction:column}.ln{width:60px;height:60px;font-size:30px}header .big{display:none}.bar{grid-template-columns:40px 1fr}.bar small{grid-column:2}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top band"><div class="wrap"><div><h1>Kiswahili · Lessons 1–15</h1><p>Vocabulary, grammar, dialogues and exercises from A1 to Year 2. Tap any Swahili text or ▶ to hear it. Your progress is saved in this browser.</p></div><div class="big" aria-hidden="true">Jambo!</div></div></header>
+<nav class="les" aria-label="Lessons and tools"><button type="button" id="back" aria-label="Back to the previous page" hidden>← Back</button><div class="in" id="nav"></div></nav>
+<main id="app"></main>
+<footer class="band"><div class="wrap">Lesson topics follow the UM6P Kiswahili course (A1 and Year 2, Module 3). Explanations, examples, dialogues and exercises were written for this site. Audio is made with a synthetic Swahili voice (Piper, "lanfrica" voice), so a few words may sound slightly off.</div></footer>
+<script>
+// Lessons 1-5. Written for this site from the course topics. v: [Swahili, English, note, emoji]
+const L1=[
+{n:1,part:'A1',sw:'Salamu na Kujitambulisha',en:'Greetings & introductions',
+intro:'Greet people at any time of day, introduce yourself, and survive in class.',
+v:[['habari','news; how are you?','','👋'],['nzuri','fine, good (reply)','',''],['salama','fine, peaceful (reply)','',''],['hujambo','how are you? (to one)','reply: sijambo',''],['sijambo','I am fine','',''],['hamjambo','how are you? (to many)','reply: hatujambo',''],['shikamoo','respectful greeting to an elder','reply: marahaba','🙇'],['marahaba','reply to shikamoo','',''],['mambo','what\'s up? (informal)','reply: poa / safi','✌️'],['poa','cool, fine (informal)','',''],['karibu','welcome; you\'re welcome','to many: karibuni','🤗'],['asante','thank you','to many: asanteni','🙏'],['tafadhali','please','',''],['samahani','excuse me, sorry','',''],['pole','sorry (sympathy)','reply: asante',''],['kwaheri','goodbye','to many: kwaherini','👋'],['jina','name','pl. majina','📛'],['rafiki','friend','pl. marafiki','🧑‍🤝‍🧑'],['mwanafunzi','student','pl. wanafunzi','🧑‍🎓'],['mwalimu','teacher','pl. walimu','🧑‍🏫'],['nani?','who?','',''],['nini?','what?','',''],['wapi?','where?','',''],['lini?','when?','',''],['kwa nini?','why?','',''],['gani?','which? what kind?','',''],['ndiyo','yes','',''],['hapana','no','','']],
+g:[{t:'Greetings and their fixed replies',r:['Most Swahili greetings have a set reply. Learn them in pairs.','Habari? asks for "news". You answer with a good word: nzuri, salama, njema. Even on a bad day the first answer is positive; the details come after.','Add a time word for a more polite greeting: Habari za asubuhi / mchana / jioni?','Hujambo? (are you without trouble?) is answered Sijambo (I have no trouble). For a group: Hamjambo? Hatujambo.'],
+ ex:[['Habari za asubuhi? Nzuri sana.','Good morning! Very well.'],['Hujambo, mwalimu? Sijambo.','How are you, teacher? I\'m fine.'],['Shikamoo, bibi. Marahaba.','Greetings (respectful), grandma. Thank you (reply).'],['Mambo? Poa!','What\'s up? Cool!']]},
+ {t:'Introducing yourself',r:['Jina langu ni ... = My name is ... (lit. name my is ...).','Ninatoka ... = I come from ... ; Ninaishi ... = I live in ...','Mimi ni ... = I am ... (a student, a teacher, Moroccan...). Ni is "is / am / are" for every person.','Nina miaka ... = I am ... years old (lit. I have years ...).'],
+ ex:[['Jina langu ni Amina.','My name is Amina.'],['Ninatoka Morocco.','I come from Morocco.'],['Ninaishi Ben Guerir.','I live in Ben Guerir.'],['Mimi ni mwanafunzi.','I am a student.'],['Nina miaka ishirini.','I am twenty years old.']]},
+ {t:'Asking questions',r:['Question words usually go at the END of the sentence: Unaishi wapi? (You live where?)','Nani? = who, nini? = what, wapi? = where, lini? = when, kwa nini? = why, gani? = which.','Je, at the start turns a statement into a yes/no question: Je, unaelewa? = Do you understand?'],
+ ex:[['Jina lako ni nani?','What is your name?'],['Unatoka wapi?','Where are you from?'],['Unasoma nini?','What do you study?'],['Je, unaelewa?','Do you understand?']]}],
+d:{t:'First day on campus',l:[['Omar','Habari za asubuhi!','Good morning!'],['Neema','Nzuri sana. Karibu! Jina lako ni nani?','Very well. Welcome! What is your name?'],['Omar','Jina langu ni Omar. Na wewe?','My name is Omar. And you?'],['Neema','Mimi ni Neema. Unatoka wapi?','I am Neema. Where are you from?'],['Omar','Ninatoka Rabat, lakini ninaishi Ben Guerir.','I come from Rabat, but I live in Ben Guerir.'],['Neema','Unasoma nini?','What do you study?'],['Omar','Ninasoma uhandisi. Nimefurahi kukutana nawe.','I study engineering. Pleased to meet you.'],['Neema','Mimi pia! Karibu sana.','Me too! You are very welcome.']]},
+x:[['Nimefurahi kukutana nawe.','Pleased to meet you.',''],['Sielewi.','I don\'t understand.','Very useful in class.'],['Rudia, tafadhali.','Repeat, please.',''],['Sema polepole, tafadhali.','Speak slowly, please.',''],['... inaitwaje kwa Kiswahili?','What is ... called in Swahili?',''],['Neno hili lina maana gani?','What does this word mean?',''],['Sijui.','I don\'t know.',''],['Tutaonana kesho.','See you tomorrow.',''],['Lala salama.','Sleep well.','']]},
+
+{n:2,part:'A1',sw:'Nambari, Wakati na Saa',en:'Numbers, days & time',
+intro:'Count, give prices and dates, and tell the time the Swahili way (the day starts at sunrise).',
+v:[['moja','one','',''],['mbili','two','',''],['tatu','three','',''],['nne','four','',''],['tano','five','',''],['sita','six','',''],['saba','seven','',''],['nane','eight','',''],['tisa','nine','',''],['kumi','ten','',''],['ishirini','twenty','',''],['thelathini','thirty','',''],['arobaini','forty','',''],['hamsini','fifty','',''],['mia','hundred','',''],['elfu','thousand','',''],['saa','hour; o\'clock; watch','','⌚'],['dakika','minute','',''],['nusu','half (past)','',''],['robo','quarter (past)','',''],['kasoro','minus, to (the hour)','',''],['asubuhi','morning','','🌅'],['mchana','daytime, early afternoon','','☀️'],['alasiri','afternoon','',''],['jioni','evening','','🌇'],['usiku','night','','🌙'],['leo','today','',''],['jana','yesterday','',''],['kesho','tomorrow','',''],['Jumatatu','Monday','',''],['Jumanne','Tuesday','',''],['Jumatano','Wednesday','',''],['Alhamisi','Thursday','',''],['Ijumaa','Friday','',''],['Jumamosi','Saturday','',''],['Jumapili','Sunday','','']],
+g:[{t:'Numbers',r:['1–10: moja, mbili, tatu, nne, tano, sita, saba, nane, tisa, kumi.','11–19: kumi na moja, kumi na mbili... (ten and one, ten and two).','Tens: ishirini (20), thelathini, arobaini, hamsini, sitini, sabini, themanini, tisini (90).','Big numbers: mia (100), elfu (1,000), laki (100,000), milioni. Join the parts with na: elfu moja, mia tano na hamsini = 1,550.'],
+ ex:[['kumi na tano','15'],['ishirini na tatu','23'],['mia mbili','200'],['elfu moja na mia tano','1,500']]},
+ {t:'Swahili time: subtract 6 hours',r:['The Swahili day starts at sunrise (about 7 a.m.), so saa moja (hour one) is 7 o\'clock.','Rule: European time − 6 = Swahili time. 8:00 → 2 → saa mbili asubuhi. 13:00 → 7 → saa saba mchana.','After 6 p.m. the count starts again: 19:00 → saa moja usiku; 21:00 → saa tatu usiku.','na nusu = half past, na robo = quarter past, kasoro robo = quarter to, na dakika kumi = and ten minutes.','Add the part of the day: asubuhi, mchana, alasiri, jioni, usiku.'],
+ ex:[['Ni saa ngapi?','What time is it?'],['Ni saa mbili na nusu asubuhi.','It is 8:30 in the morning.'],['Saa saba mchana.','1 p.m.'],['Saa nne kasoro robo usiku.','9:45 p.m.'],['Saa kumi na mbili asubuhi.','6 a.m.']]},
+ {t:'Days and time words',r:['The week starts on Saturday: Jumamosi (day 1), Jumapili, Jumatatu, Jumanne, Jumatano (day 5). Then Alhamisi (Thursday) and Ijumaa (Friday) come from Arabic.','leo = today, jana = yesterday, kesho = tomorrow, juzi = the day before yesterday, kesho kutwa = the day after tomorrow.','Time words usually go at the start or the end of the sentence.'],
+ ex:[['Leo ni Jumatatu.','Today is Monday.'],['Kesho ni Jumanne.','Tomorrow is Tuesday.'],['Ninapumzika Jumapili.','I rest on Sunday.']]}],
+d:{t:'Meeting time',l:[['Salma','Samahani, ni saa ngapi sasa?','Excuse me, what time is it now?'],['Yassine','Ni saa tatu na robo asubuhi.','It is 9:15 in the morning.'],['Salma','Mhadhara unaanza saa ngapi?','What time does the lecture start?'],['Yassine','Unaanza saa nne kamili.','It starts at 10 o\'clock sharp.'],['Salma','Na kesho?','And tomorrow?'],['Yassine','Kesho ni Jumamosi, hakuna mhadhara!','Tomorrow is Saturday, there is no lecture!']]},
+x:[['Ni saa ngapi?','What time is it?',''],['Saa ngapi?','At what time?',''],['Kamili','exactly, sharp (time)','Saa tatu kamili = 9 o\'clock sharp.'],['Bei gani?','How much?',''],['Leo ni tarehe ngapi?','What is the date today?',''],['Leo ni siku gani?','What day is it today?',''],['Sasa hivi','right now','']]},
+
+{n:3,part:'A1',sw:'Maisha ya Kila Siku',en:'Daily routine',
+intro:'Describe your day with the present tense -na-, say how often you do things and link actions.',
+v:[['kuamka','to wake up, get up','','⏰'],['kuoga','to wash, shower','','🚿'],['kupiga mswaki','to brush your teeth','','🪥'],['kuvaa nguo','to get dressed','','👕'],['kula','to eat','','🍽️'],['kunywa','to drink','','🥤'],['kiamsha kinywa','breakfast','','🥐'],['chai','tea','','🍵'],['kahawa','coffee','','☕'],['kwenda','to go','',''],['kutoka','to leave, come from','',''],['kusoma','to read, study','','📖'],['kuandika','to write','','✍️'],['kufanya mazoezi','to exercise','','🏃'],['kupumzika','to rest','','🛋️'],['kukutana na','to meet','',''],['kutazama','to watch','','📺'],['kulala','to sleep','','😴'],['kuomba dua','to pray','',''],['kila siku','every day','',''],['mara nyingi','often','',''],['wakati mwingine','sometimes','',''],['mara chache','rarely','',''],['kamwe','never (with a negative verb)','',''],['kwanza','first','',''],['kisha','then','',''],['halafu','then, next','',''],['nyumbani','at home','','🏠']],
+g:[{t:'The present tense: subject + na + stem',r:['A Swahili verb is built from pieces: person prefix + tense marker + stem.','Take the infinitive and drop ku-: kusoma → soma.','Person prefixes: ni- (I), u- (you), a- (he/she), tu- (we), m- (you all), wa- (they).','Present marker -na-: ni + na + soma = ninasoma (I read / I am reading).'],
+ ex:[['Ninasoma.','I study.'],['Unasoma.','You study.'],['Anasoma.','He / she studies.'],['Tunasoma.','We study.'],['Mnasoma.','You (all) study.'],['Wanasoma.','They study.']]},
+ {t:'Short verbs keep ku-',r:['Verbs with a one-syllable stem keep ku- after the tense marker: kula → ninakula, kunywa → ninakunywa.','Kwenda usually drops it in the present: ninaenda (I go).','Verbs starting with a vowel just join: kuamka → ninaamka, kuoga → ninaoga.'],
+ ex:[['Ninakula mkate.','I eat bread.'],['Anakunywa chai.','She drinks tea.'],['Tunaenda chuoni.','We go to campus.'],['Ninaamka saa moja.','I get up at 7.']]},
+ {t:'How often? Frequency words go at the end',r:['kila siku (every day), mara nyingi (often), wakati mwingine (sometimes), mara chache (rarely).','kamwe (never) needs a negative verb: Sitazami TV kamwe.','Link actions with kwanza (first), kisha / halafu (then).'],
+ ex:[['Ninasoma kila siku.','I study every day.'],['Ninafanya mazoezi wakati mwingine.','I sometimes exercise.'],['Kwanza ninaoga, kisha ninakunywa chai.','First I shower, then I drink tea.']]}],
+d:{t:'Two different mornings',l:[['Amina','Unaamka saa ngapi kila siku?','What time do you get up every day?'],['Karim','Ninaamka saa kumi na mbili na nusu asubuhi.','I get up at 6:30 a.m.'],['Amina','Mapema sana! Halafu unafanya nini?','Very early! Then what do you do?'],['Karim','Kwanza ninaoga, kisha ninakula kiamsha kinywa.','First I shower, then I have breakfast.'],['Amina','Mimi ninaamka saa mbili, halafu ninakunywa kahawa tu.','I get up at 8, then I only drink coffee.'],['Karim','Unafanya mazoezi?','Do you exercise?'],['Amina','Mara chache. Ninapenda kulala!','Rarely. I love sleeping!']]},
+x:[['Unafanya nini?','What are you doing?',''],['Unaamka saa ngapi?','What time do you get up?',''],['Unafanya mazoezi mara ngapi?','How often do you exercise?',''],['Ninachelewa!','I\'m late!',''],['Twende!','Let\'s go!',''],['Usiku mwema.','Good night.','']]},
+
+{n:4,part:'A1',sw:'Vitenzi: Nyakati na Ukanushaji',en:'Verb tenses & negation',
+intro:'The five tense markers (-na-, -li-, -ta-, -me-, hu-) and how to say "not" in each tense.',
+v:[['kufika','to arrive','','🛬'],['kuondoka','to leave','',''],['kurudi','to come back','',''],['kusafiri','to travel','','🧳'],['kupika','to cook','','🍳'],['kununua','to buy','','🛒'],['kujifunza','to learn','',''],['kuelewa','to understand','','💡'],['kujua','to know','',''],['kusahau','to forget','',''],['kukumbuka','to remember','',''],['kumaliza','to finish','','✅'],['kuanza','to start','',''],['tayari','already','',''],['bado','still; not yet','',''],['juzi','the day before yesterday','',''],['kesho kutwa','the day after tomorrow','',''],['wiki ijayo','next week','',''],['mwaka jana','last year','',''],['sasa','now','','']],
+g:[{t:'Five tense markers',r:['-na- present: ninasoma (I read / am reading).','-li- past: nilisoma (I read, yesterday).','-ta- future: nitasoma (I will read).','-me- perfect, finished with a result now: nimesoma (I have read).','hu- habit, same form for everybody, no person prefix: husoma (usually reads).'],
+ ex:[['Nilisoma jana.','I studied yesterday.'],['Nitasoma kesho.','I will study tomorrow.'],['Nimesoma tayari.','I have already studied.'],['Wanafunzi husoma maktabani.','Students usually study in the library.']]},
+ {t:'Negative present: new prefix, no -na-, final -a → -i',r:['Negative prefixes: si- (I), hu- (you), ha- (he/she), hatu- (we), ham- (you all), hawa- (they).','Drop -na- and change the final -a to -i: ninasoma → sisomi; anafanya → hafanyi.','Verbs from Arabic ending in -i, -e or -u keep that vowel: anasafiri → hasafiri, anajibu → hajibu.'],
+ ex:[['Sisomi.','I don\'t study.'],['Hufanyi kazi?','Don\'t you work?'],['Halali saa nne.','He doesn\'t sleep at 10 p.m.'],['Hatuamki mapema.','We don\'t get up early.']]},
+ {t:'Negative in the other tenses',r:['Past: negative prefix + ku + stem: sikusoma (I didn\'t read).','Future: negative prefix + ta + stem: sitasoma (I won\'t read).','Perfect: negative prefix + ja + stem: sijasoma (I haven\'t read yet). Often with bado: Bado sijasoma.','Short verbs: sili (I don\'t eat), sinywi (I don\'t drink). Your course also gives sikuli / sikunywi; ask your teacher which one she wants in the exam.'],
+ ex:[['Sikusoma jana.','I didn\'t study yesterday.'],['Hatasafiri kesho.','She won\'t travel tomorrow.'],['Bado hawajafika.','They haven\'t arrived yet.'],['Hatukula nyama.','We didn\'t eat meat.']]}],
+d:{t:'Did you do the homework?',l:[['Mwalimu','Je, mmemaliza zoezi?','Have you finished the exercise?'],['Leila','Ndiyo, nimemaliza tayari.','Yes, I have already finished.'],['Mwalimu','Na wewe, Hamza?','And you, Hamza?'],['Hamza','Bado sijamaliza. Sikusoma jana.','I haven\'t finished yet. I didn\'t study yesterday.'],['Mwalimu','Kwa nini?','Why?'],['Hamza','Nilisafiri na familia yangu. Nitamaliza leo jioni.','I travelled with my family. I will finish this evening.']]},
+x:[['Bado.','Not yet.',''],['Tayari!','Already done! Ready!',''],['Nimemaliza.','I have finished.',''],['Sijui bado.','I don\'t know yet.',''],['Nimesahau!','I\'ve forgotten!','']]},
+
+{n:5,part:'A1',sw:'Familia na Nyumbani',en:'Family & home',
+intro:'Talk about your family and your home with possessives, -ni for places and -po / -ko / -mo.',
+v:[['familia','family','','👨‍👩‍👧'],['baba','father','','👨'],['mama','mother','','👩'],['kaka','brother','',''],['dada','sister','',''],['babu','grandfather','','👴'],['bibi','grandmother; lady','','👵'],['mzazi','parent','pl. wazazi',''],['mtoto','child','pl. watoto','🧒'],['mume','husband','pl. waume',''],['mke','wife','pl. wake',''],['ndugu','sibling, relative','',''],['binamu','cousin','',''],['jirani','neighbour','pl. majirani',''],['nyumba','house','','🏠'],['chumba','room','pl. vyumba','🚪'],['chumba cha kulala','bedroom','','🛏️'],['jiko','kitchen; stove','','🍳'],['sebule','living room','','🛋️'],['bafu','bathroom','','🛁'],['mlango','door','pl. milango','🚪'],['dirisha','window','pl. madirisha','🪟'],['kitanda','bed','pl. vitanda','🛏️'],['meza','table','',''],['kiti','chair','pl. viti','🪑'],['ufunguo','key','pl. funguo','🔑'],['bustani','garden','','🌳']],
+g:[{t:'Possessives: my, your, his...',r:['Stems: -angu (my), -ako (your), -ake (his/her), -etu (our), -enu (your, plural), -ao (their).','The first sound agrees with the noun class: kitabu changu, vitabu vyangu, mti wangu.','Family words (N class, like rafiki) take y- / z-: mama yangu, dada yako, rafiki zetu (our friends).'],
+ ex:[['Huyu ni mama yangu.','This is my mother.'],['Kaka yake ni mwalimu.','His brother is a teacher.'],['Kitabu changu kiko mezani.','My book is on the table.'],['Nyumba yetu ni kubwa.','Our house is big.']]},
+ {t:'Places with -ni',r:['Add -ni to a noun to say "in / at / on": nyumba → nyumbani, meza → mezani, jiko → jikoni, darasa → darasani.','Don\'t add katika as well: sokoni or katika soko, never "katika sokoni".'],
+ ex:[['Mama yuko jikoni.','Mum is in the kitchen.'],['Watoto wako bustanini.','The children are in the garden.'],['Ufunguo uko mezani.','The key is on the table.']]},
+ {t:'Where is it? -po, -ko, -mo',r:['-ko = somewhere in general, -po = at an exact spot, -mo = inside.','People: niko, uko, yuko, tuko, mko, wako. Negative: siko, huko, hayuko...','Things agree with their class: kitabu kiko, nyumba iko, mti uko, vitabu viko.'],
+ ex:[['Uko wapi? Niko nyumbani.','Where are you? I\'m at home.'],['Baba yupo?','Is Dad here?'],['Simu imo mfukoni.','The phone is in the pocket.']]}],
+d:{t:'Family photo',l:[['Sara','Hii ni picha ya familia yangu.','This is a photo of my family.'],['Musa','Familia yako ina watu wangapi?','How many people are in your family?'],['Sara','Watu sita: baba, mama, kaka wawili, dada mmoja na mimi.','Six: Dad, Mum, two brothers, one sister and me.'],['Musa','Huyu ni nani?','Who is this?'],['Sara','Huyu ni bibi yangu. Anaishi na sisi.','This is my grandmother. She lives with us.'],['Musa','Nyumba yenu ni kubwa?','Is your house big?'],['Sara','Ndiyo, ina vyumba vinne na bustani nzuri.','Yes, it has four rooms and a nice garden.']]},
+x:[['Familia yako ina watu wangapi?','How many people are in your family?',''],['Nina kaka wawili na dada mmoja.','I have two brothers and one sister.','Numbers agree: wawili (people).'],['Karibu nyumbani!','Welcome home!',''],['Hodi! Karibu!','Knock knock! Come in!','Say Hodi at the door; the host answers Karibu.'],['Uko wapi?','Where are you?',''],['Niko njiani.','I\'m on my way.','']]}
+];
+
+// Lessons 6-10
+const L2=[
+{n:6,part:'A1',sw:'Chakula na Soko',en:'Food & the market',
+intro:'Order food, say what you like, shop and bargain at the market.',
+v:[['chakula','food','pl. vyakula','🍲'],['maji','water','','💧'],['maziwa','milk','','🥛'],['juisi','juice','','🧃'],['mkate','bread','pl. mikate','🍞'],['wali','cooked rice','','🍚'],['ugali','maize-flour staple','',''],['chapati','chapati, flatbread','','🫓'],['nyama','meat','','🥩'],['kuku','chicken','','🍗'],['samaki','fish','','🐟'],['yai','egg','pl. mayai','🥚'],['mboga','vegetables','','🥬'],['tunda','fruit','pl. matunda','🍎'],['ndizi','banana','','🍌'],['embe','mango','pl. maembe','🥭'],['chungwa','orange','pl. machungwa','🍊'],['nyanya','tomato','','🍅'],['sukari','sugar','',''],['chumvi','salt','','🧂'],['soko','market','pl. masoko','🧺'],['duka','shop','pl. maduka','🏪'],['bei','price','','🏷️'],['pesa','money','','💵'],['chenji','change (money)','',''],['ghali','expensive','',''],['rahisi','cheap; easy','',''],['kununua','to buy','',''],['kuuza','to sell','',''],['kulipa','to pay','','']],
+g:[{t:'Hungry, thirsty, full',r:['"I am hungry" is "I have hunger": Nina njaa. Thirsty: Nina kiu.','"I am full" uses the perfect: Nimeshiba (I have become full).','Negative: Sina njaa (I\'m not hungry).'],
+ ex:[['Nina njaa sana.','I\'m very hungry.'],['Una kiu?','Are you thirsty?'],['Nimeshiba, asante.','I\'m full, thank you.']]},
+ {t:'Object infixes: "it", "them"',r:['Put an object marker before the stem: ni + na + ki + penda = ninakipenda (I like it, a KI noun).','The marker agrees with the noun: chakula → -ki-, chai → -i-, ndizi (plural) → -zi-, mkate → -u-, embe → -li-.','For people: -m- (him/her), -wa- (them): ninampenda (I love him/her).'],
+ ex:[['Ninakipenda chakula hiki.','I love this food.'],['Ninaipenda chai.','I love tea.'],['Ninazipenda ndizi.','I love bananas.'],['Ninampenda mama yangu.','I love my mother.']]},
+ {t:'Shopping and bargaining',r:['Ask the price: Bei gani? / Ni shilingi ngapi?','Ask for things with the imperative: Nipe (give me), Niambie (tell me).','Bargain: Punguza bei, tafadhali (lower the price, please).','Amounts: kilo moja, nusu kilo, kilo mbili za nyanya (two kilos of tomatoes).'],
+ ex:[['Ndizi ni bei gani?','How much are the bananas?'],['Nipe kilo mbili za nyanya.','Give me two kilos of tomatoes.'],['Ni ghali sana! Punguza bei.','It\'s very expensive! Lower the price.'],['Nitachukua hii.','I\'ll take this one.']]}],
+d:{t:'At the market',l:[['Mteja','Habari, mama! Maembe ni bei gani?','Hello, madam! How much are the mangoes?'],['Muuzaji','Shilingi mia moja kwa embe moja.','A hundred shillings for one mango.'],['Mteja','Ni ghali kidogo. Punguza bei, tafadhali.','It\'s a bit expensive. Lower the price, please.'],['Muuzaji','Sawa, maembe matatu kwa shilingi mia mbili na hamsini.','OK, three mangoes for two hundred and fifty shillings.'],['Mteja','Haya, nipe matatu. Na nyanya pia, nusu kilo.','Fine, give me three. And tomatoes too, half a kilo.'],['Muuzaji','Hii hapa. Jumla ni shilingi mia tatu.','Here you are. The total is three hundred shillings.'],['Mteja','Asante. Usisahau chenji yangu!','Thank you. Don\'t forget my change!']]},
+x:[['Karibu chakula!','Come and eat with us!','Said when someone arrives during a meal.'],['Chakula ni kitamu sana!','The food is very tasty!',''],['Sili nyama.','I don\'t eat meat.',''],['Bei gani?','How much?',''],['Punguza bei, tafadhali.','Lower the price, please.',''],['Nimeshiba.','I\'m full.','']]},
+
+{n:7,part:'A1',sw:'Mwili na Maelezo ya Watu',en:'The body & describing people',
+intro:'Name parts of the body, describe people, compare them, and learn how noun classes make words agree.',
+v:[['mwili','body','','🧍'],['kichwa','head','pl. vichwa',''],['uso','face','pl. nyuso','🙂'],['jicho','eye','pl. macho','👁️'],['sikio','ear','pl. masikio','👂'],['pua','nose','','👃'],['mdomo','mouth, lips','pl. midomo','👄'],['jino','tooth','pl. meno','🦷'],['nywele','hair','',''],['mkono','hand, arm','pl. mikono','✋'],['mguu','leg, foot','pl. miguu','🦵'],['tumbo','stomach','',''],['moyo','heart','pl. mioyo','❤️'],['-zuri','good, beautiful','',''],['-baya','bad, ugly','',''],['-refu','tall, long','',''],['-fupi','short','',''],['-kubwa','big','',''],['-dogo','small','',''],['-nene','fat, thick','',''],['-embamba','thin','',''],['-erevu','clever','',''],['-pole','gentle, calm','',''],['-kali','strict, fierce','',''],['kuliko','than','',''],['kama','like, as','',''],['kufanana','to look alike','','']],
+g:[{t:'Noun classes: every word wears its team shirt',r:['Swahili nouns are grouped in classes. The class prefix changes in the plural and is copied on adjectives and verbs.','M-WA (people): mtu / watu, mtoto / watoto. M-MI (trees, body parts): mti / miti, mkono / mikono.','KI-VI (things, languages): kitabu / vitabu, kiti / viti. JI-MA: jicho / macho, gari / magari.','N (animals, loanwords): nyumba, ndege, simu, the same in the plural. U: abstract words (uhuru, urafiki).'],
+ ex:[['mtu mzuri, watu wazuri','a good person, good people'],['mti mrefu, miti mirefu','a tall tree, tall trees'],['kitabu kizuri, vitabu vizuri','a good book, good books'],['jicho zuri, macho mazuri','a beautiful eye, beautiful eyes'],['nyumba nzuri','a nice house (or houses)']]},
+ {t:'Adjectives agree with the noun',r:['Put the class prefix on the adjective stem: -refu → mrefu, warefu, kirefu, virefu, ndefu, marefu.','Before a vowel, m- becomes mw-: mwanafunzi mwerevu (a clever student).','A few adjectives never change: safi (clean), ghali, rahisi, and colour words like kijani.'],
+ ex:[['Mwalimu wetu ni mkali.','Our teacher is strict.'],['Ana nywele ndefu.','She has long hair.'],['Ana macho makubwa.','He has big eyes.'],['Wanafunzi ni waerevu.','The students are clever.']]},
+ {t:'Comparing with kuliko and kama',r:['Taller than: ni mrefu kuliko ...','The tallest (of all people): ni mrefu kuliko wote. For things use the class: kuliko vyote (KI-VI), kuliko yote.','As ... as: ni mrefu kama wewe. Not as ... as: si mrefu kama wewe.'],
+ ex:[['Amina ni mrefu kuliko Omar.','Amina is taller than Omar.'],['Yeye ni mwerevu kuliko wote.','He is the cleverest of all.'],['Mimi ni mfupi kama dada yangu.','I am as short as my sister.']]},
+ {t:'States with -na- (to have)',r:['Many states are "having" a noun: Ana furaha (he is happy, lit. has joy).','nina, una, ana, tuna, mna, wana. Negative: sina, huna, hana, hatuna, hamna, hawana.'],
+ ex:[['Nina furaha.','I am happy.'],['Hana nguvu.','He has no strength.'],['Wana ujasiri.','They are brave.']]}],
+d:{t:'Who is that?',l:[['Neema','Unamjua yule mwanafunzi mpya?','Do you know that new student?'],['Karim','Yupi? Yule mrefu mwenye nywele fupi?','Which one? The tall one with short hair?'],['Neema','Hapana, yule mfupi mwenye macho makubwa.','No, the short one with big eyes.'],['Karim','Ah, ni Yasmina. Ni mpole sana na mwerevu.','Ah, that\'s Yasmina. She is very gentle and clever.'],['Neema','Anafanana na dada yako!','She looks like your sister!'],['Karim','Kweli, lakini dada yangu ni mrefu kuliko yeye.','True, but my sister is taller than her.']]},
+x:[['Anaonekana mzuri.','He / she looks good.',''],['Wanafanana sana.','They look very alike.',''],['Uzuri wa mtu ni moyo wake.','A person\'s beauty is their heart.','A common saying.'],['Ni mrefu kuliko wote.','He / she is the tallest.','']]},
+
+{n:8,part:'A1',sw:'Hisia na Hali ya Hewa',en:'Feelings & weather',
+intro:'Say how you feel and what the weather is like, and give reasons with kwa sababu, kwa hiyo, ingawa.',
+v:[['hisia','feelings','',''],['furaha','joy, happiness','','😊'],['huzuni','sadness','','😢'],['hasira','anger','','😠'],['hofu','fear, worry','','😨'],['wasiwasi','worry, anxiety','',''],['uchovu','tiredness','','🥱'],['aibu','shame, embarrassment','','😳'],['shangwe','excitement','','🎉'],['kujisikia','to feel','',''],['kuogopa','to be afraid','',''],['hali ya hewa','weather','','🌦️'],['jua','sun','','☀️'],['mvua','rain','','🌧️'],['kunyesha','to rain (fall)','',''],['wingu','cloud','pl. mawingu','☁️'],['upepo','wind','','💨'],['baridi','cold','','🥶'],['joto','heat, warmth','','🥵'],['dhoruba','storm','','⛈️'],['theluji','snow','','❄️'],['unyevu','humidity','',''],['mwavuli','umbrella','pl. miavuli','☂️'],['kwa sababu','because','',''],['kwa hiyo','so, therefore','',''],['ingawa','although','','']],
+g:[{t:'How do you feel?',r:['Ninajisikia + feeling: Ninajisikia furaha (I feel happy).','Question: Unajisikiaje? (-je = how?).','The perfect gives states: Nimechoka (I\'m tired), Nimefurahi (I\'m glad).'],
+ ex:[['Unajisikiaje leo?','How do you feel today?'],['Ninajisikia huzuni kidogo.','I feel a little sad.'],['Nimechoka sana.','I\'m very tired.'],['Ninaogopa!','I\'m scared!']]},
+ {t:'The weather',r:['Kuna + noun = there is: Kuna jua (it\'s sunny), Kuna upepo, Kuna baridi.','Rain: Mvua inanyesha (it\'s raining), or just Inanyesha.','Ask: Hali ya hewa ikoje leo? (What\'s the weather like today?)'],
+ ex:[['Kuna jua kali leo.','It\'s very sunny today.'],['Mvua inanyesha.','It\'s raining.'],['Kuna mawingu na upepo.','It\'s cloudy and windy.'],['Hali ya hewa ikoje?','What\'s the weather like?']]},
+ {t:'Giving reasons',r:['kwa sababu = because (in the middle).','kwa hiyo = so (after the first idea).','ingawa = although (at the start).'],
+ ex:[['Nina furaha kwa sababu kuna jua.','I\'m happy because it\'s sunny.'],['Inanyesha, kwa hiyo nitabeba mwavuli.','It\'s raining, so I\'ll take an umbrella.'],['Ingawa kuna baridi, ninajisikia vizuri.','Although it\'s cold, I feel good.']]}],
+d:{t:'A rainy morning',l:[['Leila','Habari za asubuhi! Unajisikiaje?','Good morning! How do you feel?'],['Hamza','Si vizuri sana. Nimechoka na nina baridi.','Not very well. I\'m tired and I\'m cold.'],['Leila','Pole! Hali ya hewa ni mbaya leo.','Sorry! The weather is bad today.'],['Hamza','Ndiyo, mvua inanyesha tangu usiku.','Yes, it has been raining since the night.'],['Leila','Ingawa kuna mvua, nina furaha kwa sababu ni Ijumaa!','Although it\'s raining, I\'m happy because it\'s Friday!'],['Hamza','Kweli! Kwa hiyo tutapumzika kesho.','True! So we\'ll rest tomorrow.']]},
+x:[['Pole sana!','I\'m so sorry!','Sympathy; the reply is Asante.'],['Hongera!','Congratulations!',''],['Usijali.','Don\'t worry.',''],['Kuna joto sana leo.','It\'s very hot today.',''],['Nimefurahi sana.','I\'m very glad.','']]},
+
+{n:9,part:'A1',sw:'Burudani na Michezo',en:'Leisure & sport',
+intro:'Talk about hobbies and sport with -penda, -taka and -weza (like, want, can).',
+v:[['michezo','sports, games','',''],['mpira wa miguu','football','','⚽'],['mpira wa kikapu','basketball','','🏀'],['mpira wa wavu','volleyball','','🏐'],['tenisi','tennis','','🎾'],['kuogelea','to swim','','🏊'],['kukimbia','to run','','🏃'],['kuendesha baiskeli','to ride a bike','','🚴'],['kucheza','to play; to dance','',''],['kuimba','to sing','','🎤'],['kucheza dansi','to dance','','💃'],['kuchora','to draw','','🎨'],['kupiga picha','to take photos','','📷'],['kupika','to cook','','🍳'],['kutazama filamu','to watch films','','🎬'],['muziki','music','','🎵'],['timu','team','',''],['uwanja','pitch, stadium','pl. viwanja','🏟️'],['mchezaji','player','pl. wachezaji',''],['mapumziko','free time, break','',''],['pwani','beach, coast','','🏖️'],['kupanda milima','to go hiking','','⛰️'],['kupenda','to like, love','',''],['kutaka','to want','',''],['kuweza','to be able to, can','','']],
+g:[{t:'Like, want, can + ku- verb',r:['Conjugate the first verb and keep ku- on the second one: Ninapenda kucheza (I like to play).','-penda = like, -taka = want, -weza = can.','Never drop the ku-: Ninaweza kuogelea, not "ninaweza ogelea".'],
+ ex:[['Ninapenda kusoma vitabu.','I like reading books.'],['Anataka kujifunza gitaa.','She wants to learn the guitar.'],['Tunaweza kucheza mpira.','We can play football.']]},
+ {t:'Saying no',r:['Same rule as the negative present: siwezi, sitaki, sipendi (I can\'t, don\'t want, don\'t like).','He / she: hawezi, hataki, hapendi.'],
+ ex:[['Siwezi kuimba!','I can\'t sing!'],['Hapendi kupika.','He doesn\'t like cooking.'],['Hatutaki kwenda sasa.','We don\'t want to go now.']]},
+ {t:'Going somewhere to do something',r:['modal + kwenda + place + ku- verb: Ninataka kwenda uwanjani kucheza mpira.','The place often takes -ni: uwanjani, pwani, sinema.'],
+ ex:[['Ninapenda kwenda pwani kuogelea.','I like going to the beach to swim.'],['Tunataka kwenda sinema kutazama filamu.','We want to go to the cinema to watch a film.']]}],
+d:{t:'Weekend plans',l:[['Omar','Unapenda kufanya nini wakati wa mapumziko?','What do you like doing in your free time?'],['Sara','Ninapenda kupiga picha na kuogelea. Na wewe?','I like taking photos and swimming. And you?'],['Omar','Mimi ninapenda mpira wa miguu. Ninacheza kila Jumamosi.','I love football. I play every Saturday.'],['Sara','Unaweza kuogelea?','Can you swim?'],['Omar','Hapana, siwezi! Lakini ninataka kujifunza.','No, I can\'t! But I want to learn.'],['Sara','Basi, twende pwani Jumapili!','Then let\'s go to the beach on Sunday!']]},
+x:[['Unapenda kufanya nini?','What do you like doing?',''],['Twende!','Let\'s go!',''],['Sawa!','OK!',''],['Bila shaka!','Of course!',''],['Burudani ni chumvi ya maisha.','Leisure is the salt of life.','A saying.']]},
+
+{n:10,part:'A1',sw:'Safari na Usafiri',en:'Travel & transport',
+intro:'Take a bus, buy a ticket, talk about future trips with -ta- and say "if / when" with -ki-.',
+v:[['safari','trip, journey','','🧳'],['gari','car, vehicle','pl. magari','🚗'],['basi','bus','pl. mabasi','🚌'],['matatu','minibus (Kenya)','','🚐'],['treni','train','','🚆'],['ndege','plane; bird','','✈️'],['pikipiki','motorbike','','🏍️'],['bodaboda','motorbike taxi','',''],['baiskeli','bicycle','','🚲'],['teksi','taxi','','🚕'],['meli','ship','','🚢'],['dereva','driver','pl. madereva',''],['abiria','passenger','',''],['tiketi','ticket','','🎫'],['nauli','fare','',''],['mzigo','luggage','pl. mizigo','🧳'],['kituo cha basi','bus stop','','🚏'],['uwanja wa ndege','airport','','🛫'],['barabara','road','','🛣️'],['kupanda','to get on, climb','',''],['kushuka','to get off','',''],['kusubiri','to wait','',''],['kuchelewa','to be late','',''],['kupotea','to get lost','',''],['kwa miguu','on foot','','🚶']],
+g:[{t:'The future with -ta-',r:['subject + ta + stem: nitasafiri (I will travel), tutafika (we will arrive).','Negative: si-, hu-, ha-, hatu-, ham-, hawa- + ta: sitasafiri (I won\'t travel).','Future time words: kesho, kesho kutwa, wiki ijayo, mwaka ujao.'],
+ ex:[['Nitasafiri kesho asubuhi.','I will travel tomorrow morning.'],['Basi litaondoka saa mbili.','The bus will leave at 8.'],['Hatutachelewa.','We won\'t be late.']]},
+ {t:'-ki-: if / when',r:['subject + ki + stem = if / when: nikifika (when I arrive), ukipanda (if you get on).','The -ki- part comes first, the main verb is usually future: Nikifika, nitakupigia simu.','-ki- can also mean "while ...ing": Aliendesha akiimba (he drove singing).'],
+ ex:[['Nikifika Nairobi, nitakupigia simu.','When I arrive in Nairobi, I\'ll call you.'],['Ukichelewa, utakosa basi.','If you\'re late, you\'ll miss the bus.'],['Tukipotea, tutauliza njia.','If we get lost, we\'ll ask the way.']]},
+ {t:'By bus, by train: kwa',r:['kwa + transport: kwa basi, kwa treni, kwa ndege, kwa gari. On foot: kwa miguu.','A vehicle\'s verbs agree with its class: basi linaondoka (JI-MA), treni inaondoka (N).'],
+ ex:[['Ninaenda chuoni kwa miguu.','I walk to campus.'],['Tutasafiri kwa treni.','We will travel by train.'],['Basi linaondoka sasa.','The bus is leaving now.']]}],
+d:{t:'At the bus station',l:[['Abiria','Samahani, basi hili linaenda Marrakech?','Excuse me, does this bus go to Marrakech?'],['Kondakta','Ndiyo, panda haraka! Linaondoka sasa hivi.','Yes, get on quickly! It\'s leaving right now.'],['Abiria','Nauli ni shilingi ngapi?','How much is the fare?'],['Kondakta','Shilingi mia tano.','Five hundred shillings.'],['Abiria','Tutafika saa ngapi?','What time will we arrive?'],['Kondakta','Tukiondoka sasa, tutafika saa nne.','If we leave now, we\'ll arrive at 10.'],['Abiria','Asante. Nishushe kituo cha mwisho, tafadhali.','Thank you. Drop me at the last stop, please.']]},
+x:[['Safari njema!','Have a good trip!',''],['Pole na safari!','Welcome, you must be tired from the trip!','Said to someone who has just arrived.'],['Nishushe hapa, tafadhali.','Drop me here, please.',''],['Kuna nafasi?','Is there space?',''],['Imejaa.','It\'s full.',''],['Polepole!','Slowly! Take it easy!','']]}
+];
+
+// Lessons 11-15 (Year 2, Module 3)
+const L3=[
+{n:11,part:'Y2',sw:'Likizo Yangu',en:'My holiday',
+intro:'Tell the story of your holiday and choose between the past -li- and the perfect -me-.',
+v:[['likizo','holiday, vacation','','🏖️'],['muhula','term, semester','',''],['kijiji','village','pl. vijiji','🏡'],['kijijini','in the village','',''],['mji','town, city','pl. miji','🏙️'],['sherehe','celebration, party','','🎉'],['harusi','wedding','','💍'],['mandhari','scenery','','🏞️'],['zawadi','gift','','🎁'],['picha','photo, picture','','📷'],['kutembelea','to visit','',''],['kupumzika','to rest','',''],['kufurahia','to enjoy','',''],['kurudi','to come back','',''],['kuchoka','to get tired','',''],['kushiba','to be full (food)','',''],['wakati wa','during','',''],['mwaka jana','last year','',''],['juzi','the day before yesterday','',''],['tayari','already','',''],['sasa hivi','just now, right now','','']],
+g:[{t:'-li- or -me-?',r:['-li- = finished at a time in the past, usually with a time word: jana, mwaka jana, wakati wa likizo. Nilienda Marrakech mwaka jana.','-me- = finished but connected to now: the result matters now, or with tayari, sasa hivi, bado (negative). Nimerudi! (I\'m back, I\'m here now).','Ask yourself: is there a past time word? → -li-. Is it about now? → -me-.'],
+ ex:[['Nilienda pwani wakati wa likizo.','I went to the coast during the holiday.'],['Nimerudi chuoni.','I have come back to campus.'],['Nilitembelea bibi yangu jana.','I visited my grandmother yesterday.'],['Tayari nimeona ratiba.','I have already seen the timetable.']]},
+ {t:'States with -me-',r:['Some verbs describe a state with -me-: nimechoka (I\'m tired), nimefurahi (I\'m happy), nimeshiba (I\'m full), nimechelewa (I\'m late).','In English they are often adjectives, in Swahili they are "have become": nimechoka = I have got tired.'],
+ ex:[['Nimechoka sana baada ya safari.','I\'m very tired after the trip.'],['Amefurahi kurudi nyumbani.','She is happy to be back home.'],['Tumeshiba!','We\'re full!']]},
+ {t:'Telling a story in order',r:['Use kwanza (first), halafu / kisha (then), baadaye (later), mwishowe (finally).','All the verbs of a finished story take -li-.'],
+ ex:[['Kwanza nilitembelea familia yangu, halafu tulienda sokoni.','First I visited my family, then we went to the market.'],['Baadaye tulipiga picha nyingi.','Later we took lots of photos.'],['Mwishowe nilirudi Ben Guerir.','Finally I came back to Ben Guerir.']]}],
+d:{t:'Back on campus',l:[['Yassine','Salma! Habari za siku nyingi? Umepotea!','Salma! Long time no see! You disappeared!'],['Salma','Nipo! Nimerudi jana usiku.','I\'m here! I came back last night.'],['Yassine','Habari za likizo?','How was the holiday?'],['Salma','Nzuri sana. Nilienda kijijini kwa bibi yangu, halafu nilisafiri Agadir.','Very good. I went to my grandmother\'s village, then I travelled to Agadir.'],['Yassine','Ulifanya nini Agadir?','What did you do in Agadir?'],['Salma','Niliogelea na nilipumzika pwani. Na wewe?','I swam and rested on the beach. And you?'],['Yassine','Mimi nilikaa nyumbani na nilisoma sana. Sasa nimechoka!','I stayed at home and studied a lot. Now I\'m tired!']]},
+x:[['Karibu tena!','Welcome back!',''],['Habari za siku nyingi?','Long time no see, how are you?',''],['Umepotea!','You\'ve disappeared! (long time no see)',''],['Nipo!','I\'m here! (still around)',''],['Habari za likizo?','How was the holiday?','']]},
+
+{n:12,part:'Y2',sw:'Maisha ya Chuo',en:'University life',
+intro:'Talk about campus life and what you DON\'T do, in every tense, plus "never" and "not yet".',
+v:[['chuo','college, university','pl. vyuo','🏫'],['chuo kikuu','university','',''],['mhadhara','lecture','pl. mihadhara','🎓'],['mhadhiri','lecturer','pl. wahadhiri','🧑‍🏫'],['maktaba','library','','📚'],['bweni','dormitory','pl. mabweni','🛏️'],['mtihani','exam','pl. mitihani','📝'],['ratiba','timetable','','🗓️'],['mkahawa','cafeteria, café','pl. mikahawa','☕'],['alama','marks, grades','',''],['shahada','degree','','🎓'],['darasa','class, classroom','pl. madarasa',''],['kitambulisho','ID card','',''],['zoezi','exercise','pl. mazoezi',''],['kazi ya nyumbani','homework','',''],['kufaulu','to pass (an exam)','',''],['kushindwa','to fail','',''],['kuhudhuria','to attend','',''],['shida','problem','','']],
+g:[{t:'Negation in every tense',r:['Step 1: swap the person prefix for a negative one: si-, hu-, ha-, hatu-, ham-, hawa-.','Step 2: change the tense marker. Present: drop -na- and end in -i (sisomi). Past -li- → -ku- (sikusoma). Future -ta- stays (sitasoma). Perfect -me- → -ja- (sijasoma).'],
+ ex:[['Hatusomi Ijumaa.','We don\'t study on Friday.'],['Hukuhudhuria mhadhara jana?','Didn\'t you attend the lecture yesterday?'],['Sitalala maktabani!','I won\'t sleep in the library!'],['Bado hajamaliza kazi ya nyumbani.','He hasn\'t finished the homework yet.']]},
+ {t:'Never: -ja- + wahi',r:['Sijawahi + ku- verb = I have never ...: Sijawahi kuchelewa (I have never been late).','Question: Umewahi ...? = Have you ever ...? Answer: Ndiyo, nimewahi / Hapana, sijawahi.'],
+ ex:[['Sijawahi kulala maktabani.','I have never slept in the library.'],['Umewahi kwenda Nairobi?','Have you ever been to Nairobi?'],['Hajawahi kuchelewa.','She has never been late.']]},
+ {t:'To be / to have in the negative',r:['ni (am / is) → si: Mimi si mhadhiri, mimi ni mwanafunzi.','nina (I have) → sina, ana → hana, tuna → hatuna...','kuna (there is) → hakuna: Hakuna mhadhara leo. (Hamna shida! = No problem!)'],
+ ex:[['Mimi si mhadhiri.','I am not a lecturer.'],['Sina ratiba.','I don\'t have the timetable.'],['Hakuna mtihani wiki hii.','There is no exam this week.']]}],
+d:{t:'The first week is hard',l:[['Amina','Umeona ratiba mpya?','Have you seen the new timetable?'],['Karim','Bado sijaiona. Sina mtandao chumbani.','I haven\'t seen it yet. I have no internet in my room.'],['Amina','Hakuna mhadhara Ijumaa! Lakini kuna mtihani Jumatatu.','There\'s no lecture on Friday! But there\'s an exam on Monday.'],['Karim','Mtihani? Sikujua! Sijasoma chochote.','An exam? I didn\'t know! I haven\'t studied anything.'],['Amina','Usijali. Twende maktaba pamoja leo jioni.','Don\'t worry. Let\'s go to the library together this evening.'],['Karim','Sawa. Sitalala mapema leo!','OK. I won\'t go to bed early today!']]},
+x:[['Hakuna shida!','No problem!',''],['Hamna shida!','No problem! (Kenya)',''],['Bado sijamaliza.','I haven\'t finished yet.',''],['Umewahi ...?','Have you ever ...?',''],['Usijali.','Don\'t worry.','']]},
+
+{n:13,part:'Y2',sw:'Afya na Kliniki',en:'Health & the clinic',
+intro:'Say what hurts, understand the doctor, and give advice with the subjunctive (-e).',
+v:[['afya','health','','🩺'],['homa','fever','','🤒'],['kikohozi','cough','',''],['mafua','cold, flu','','🤧'],['maumivu','pain','',''],['dawa','medicine','','💊'],['kidonge','tablet, pill','pl. vidonge',''],['sindano','injection','','💉'],['daktari','doctor','pl. madaktari','🧑‍⚕️'],['muuguzi','nurse','pl. wauguzi',''],['mgonjwa','patient, sick person','pl. wagonjwa',''],['kliniki','clinic','','🏥'],['hospitali','hospital','','🏥'],['kuumwa','to be ill; to ache','',''],['kukohoa','to cough','',''],['kumeza','to swallow','',''],['kupona','to recover','',''],['kupumzika','to rest','',''],['tangu','since','',''],['lazima','must','',''],['ni bora','it is better','','']],
+g:[{t:'What hurts?',r:['Kuumwa na + body part: Ninaumwa na kichwa (I have a headache).','Or the body part is the subject: Kichwa kinaniuma (my head hurts me). The verb agrees with the noun: tumbo linaniuma, mguu unaniuma.','Since when? Tangu lini? → Tangu jana.'],
+ ex:[['Ninaumwa na tumbo.','I have a stomach ache.'],['Kichwa kinaniuma.','My head hurts.'],['Nina homa tangu jana.','I\'ve had a fever since yesterday.'],['Najisikia vibaya.','I feel unwell.']]},
+ {t:'The subjunctive: -a becomes -e',r:['subject prefix + stem with final -e, no tense marker: usome (that you read), apumzike (that he rests).','Use it after lazima (must), ni bora (it\'s better), inabidi (it\'s necessary), and for polite requests.','Short verbs keep their stem: unywe (that you drink), ule (that you eat).'],
+ ex:[['Lazima unywe dawa mara tatu kwa siku.','You must take the medicine three times a day.'],['Ni bora upumzike.','It\'s better that you rest.'],['Nifanye nini, daktari?','What should I do, doctor?']]},
+ {t:'Don\'t ...: negative subjunctive',r:['subject prefix + si + stem + -e: usile (don\'t eat), msiogope (don\'t be afraid, you all).','Usi- is the polite "don\'t" for one person: Usisahau! (Don\'t forget!)'],
+ ex:[['Usile chakula cha mtaani.','Don\'t eat street food.'],['Usisahau dawa yako!','Don\'t forget your medicine!'],['Msiogope.','Don\'t be afraid (all of you).']]}],
+d:{t:'At the clinic',l:[['Daktari','Karibu. Una shida gani?','Welcome. What\'s the problem?'],['Mgonjwa','Ninaumwa na kichwa na nina homa.','I have a headache and a fever.'],['Daktari','Tangu lini?','Since when?'],['Mgonjwa','Tangu juzi. Pia ninakohoa usiku.','Since the day before yesterday. I also cough at night.'],['Daktari','Una mafua. Lazima umeze vidonge hivi mara tatu kwa siku.','You have the flu. You must take these tablets three times a day.'],['Mgonjwa','Nifanye nini kingine?','What else should I do?'],['Daktari','Ni bora upumzike na unywe maji mengi. Upone haraka!','It\'s better that you rest and drink a lot of water. Get well soon!']]},
+x:[['Upone haraka!','Get well soon!',''],['Pole sana!','I\'m so sorry!',''],['Una shida gani?','What\'s the problem?',''],['Najisikia vibaya.','I feel unwell.',''],['Nifanye nini?','What should I do?','']]},
+
+{n:14,part:'Y2',sw:'Kazi na Taaluma',en:'Work & careers',
+intro:'Name jobs and workplaces, and join sentences with amba- (who, which, where).',
+v:[['kazi','work, job','','💼'],['taaluma','profession','',''],['mhandisi','engineer','pl. wahandisi','👷'],['mwanasayansi','scientist','pl. wanasayansi','🔬'],['mtafiti','researcher','pl. watafiti',''],['mhasibu','accountant','pl. wahasibu','🧮'],['mwanasheria','lawyer','pl. wanasheria','⚖️'],['mfanyabiashara','businessperson','',''],['mwandishi wa habari','journalist','','📰'],['mkulima','farmer','pl. wakulima','🌾'],['fundi','technician, craftsperson','pl. mafundi','🔧'],['rubani','pilot','pl. marubani','✈️'],['mpishi','cook','pl. wapishi','👨‍🍳'],['polisi','police officer','','👮'],['kampuni','company','','🏢'],['ofisi','office','',''],['meneja','manager','pl. mameneja',''],['mfanyakazi','employee, worker','pl. wafanyakazi',''],['mshahara','salary','pl. mishahara','💰'],['mkutano','meeting','pl. mikutano','🤝'],['mahojiano','interview','','🎤'],['uzoefu','experience','',''],['ujuzi','skills, knowledge','','']],
+g:[{t:'amba-: who, which, that',r:['Join two sentences: Huyu ni mhandisi. Mhandisi anajenga madaraja. → Huyu ni mhandisi ambaye anajenga madaraja.','amba- + the class ending, then a verb: ambaye (a person), ambao (people).','The ending copies the class: kitabu ambacho, vitabu ambavyo, jengo ambalo, kampuni ambayo, kampuni ambazo, mradi ambao, mahali ambapo (where).'],
+ ex:[['Mpishi ni mtu ambaye anapika chakula.','A cook is a person who cooks food.'],['Ninapenda kampuni ambayo inatengeneza simu.','I like the company that makes phones.'],['Nilisoma kitabu ambacho kinahusu biashara.','I read a book that is about business.'],['Mahali ambapo ninataka kufanya kazi ni Nairobi.','The place where I want to work is Nairobi.']]},
+ {t:'amba- never changes: the verb carries the tense',r:['Past, future, negative: change the verb, not amba-.','Agree with the Swahili noun, not with English "who / which": kampuni ambayo (N class), never "kampuni ambaye".','amba- always needs a verb: mtu ambaye ni mhandisi (not "mtu ambaye mhandisi").'],
+ ex:[['Kampuni ambayo ilinipa kazi iko Casablanca.','The company that gave me a job is in Casablanca.'],['Mradi ambao tutaanza ni mkubwa.','The project we will start is big.'],['Wafanyakazi ambao hawajafika ni wawili.','Two workers haven\'t arrived yet.']]},
+ {t:'Talking about your job',r:['Ninafanya kazi ... = I work ... ; Mimi ni + job: Mimi ni mhandisi.','Unataka kuwa nini? = What do you want to be?','Wazazi wako wanafanya kazi gani? = What do your parents do?'],
+ ex:[['Ninataka kuwa rubani.','I want to be a pilot.'],['Baba yangu ni mkulima.','My father is a farmer.'],['Ninafanya kazi katika kampuni ya umeme.','I work in an electricity company.']]}],
+d:{t:'An internship interview',l:[['Meneja','Karibu. Keti, tafadhali. Tueleze kuhusu wewe.','Welcome. Please sit down. Tell us about yourself.'],['Yasmina','Asante. Mimi ni mwanafunzi ambaye anasoma sayansi ya kompyuta.','Thank you. I\'m a student who studies computer science.'],['Meneja','Kwa nini unataka nafasi hii?','Why do you want this position?'],['Yasmina','Ninapenda kampuni ambayo inasaidia wakulima kwa teknolojia.','I like a company that helps farmers with technology.'],['Meneja','Una uzoefu gani?','What experience do you have?'],['Yasmina','Mwaka jana nilifanya mradi ambao ulisaidia shule moja.','Last year I did a project that helped a school.'],['Meneja','Vizuri sana! Unaweza kuanza lini?','Very good! When can you start?'],['Yasmina','Ninaweza kuanza mwezi ujao.','I can start next month.']]},
+x:[['Unataka kuwa nini?','What do you want to be?',''],['Tueleze kuhusu wewe.','Tell us about yourself.',''],['Una uzoefu gani?','What experience do you have?',''],['Kazi njema!','Have a good day at work!',''],['Jua kali','informal sector (lit. fierce sun)','Kenyan name for street workshops and artisans.']]},
+
+{n:15,part:'Y2',sw:'Mjini: Maelekezo',en:'In town: directions',
+intro:'Ask for and give directions, use ordinals (first, second...) and the place classes PA / KU / MU.',
+v:[['mjini','in town','',''],['benki','bank','','🏦'],['posta','post office','','📮'],['duka la dawa','pharmacy','','💊'],['kituo cha polisi','police station','','🚓'],['msikiti','mosque','pl. misikiti','🕌'],['kanisa','church','pl. makanisa','⛪'],['hoteli','hotel','','🏨'],['sinema','cinema','','🎬'],['jumba la makumbusho','museum','','🏛️'],['kituo cha mafuta','petrol station','','⛽'],['ubalozi','embassy','',''],['kona','corner','',''],['taa za barabarani','traffic lights','','🚦'],['mzunguko','roundabout','',''],['njia panda','crossroads','',''],['ghorofa','floor (of a building)','',''],['kushoto','left','','⬅️'],['kulia','right','','➡️'],['moja kwa moja','straight on','','⬆️'],['karibu na','near','',''],['mbali na','far from','',''],['mbele ya','in front of','',''],['nyuma ya','behind','',''],['kati ya','between','',''],['mkabala na','opposite','',''],['mwenyeji','local person','',''],['mgeni','guest, visitor','pl. wageni','']],
+g:[{t:'Giving directions: the imperative',r:['The bare stem is an order: geuka kushoto (turn left), nyoosha / nenda moja kwa moja (go straight), vuka barabara (cross the road), pita benki (go past the bank), endelea (carry on), simama (stop).','Polite: add tafadhali, or use the subjunctive: Nielekeze njia (show me the way).'],
+ ex:[['Nenda moja kwa moja mpaka taa za barabarani.','Go straight on to the traffic lights.'],['Geuka kulia, kisha pita msikiti.','Turn right, then go past the mosque.'],['Vuka barabara, benki iko mkabala na posta.','Cross the road, the bank is opposite the post office.']]},
+ {t:'Ordinals: first, second, last',r:['-a + number: -a kwanza (1st), -a pili (2nd), -a tatu (3rd)... -a mwisho (last).','1st and 2nd are special words: kwanza, pili (not "moja", "mbili").','The -a agrees: mtaa wa pili, barabara ya tatu, jengo la nne, kituo cha mwisho.'],
+ ex:[['Ofisi iko ghorofa ya tatu.','The office is on the third floor.'],['Geuka kushoto barabara ya pili.','Turn left at the second road.'],['Hii ni mara yangu ya kwanza Nairobi.','This is my first time in Nairobi.']]},
+ {t:'Place: PA, KU, MU',r:['PA = an exact spot: hapa (here), pana (there is, right here).','KU = a general area: huku, kule (over there), kuna (there is).','MU = inside: humu, mle, mna (there is inside).','People: nipo (exact), niko (general), nimo (inside). "Home" is KU: nyumbani kwangu.'],
+ ex:[['Hapa pana duka la dawa.','Right here there is a pharmacy.'],['Sokoni kuna watu wengi.','There are many people at the market.'],['Darasani mna wanafunzi ishirini.','There are twenty students in the classroom.'],['Mwalimu hayupo, yuko ofisini.','The teacher isn\'t here, she\'s at the office.']]}],
+d:{t:'Where is the bank?',l:[['Omar','Samahani, mama. Benki iko wapi?','Excuse me, madam. Where is the bank?'],['Mama','Si mbali. Nenda moja kwa moja mpaka mzunguko.','It\'s not far. Go straight on to the roundabout.'],['Omar','Halafu?','And then?'],['Mama','Geuka kushoto, halafu chukua barabara ya pili kulia.','Turn left, then take the second road on the right.'],['Omar','Ni jengo la ngapi?','Which building is it?'],['Mama','Ni jengo la tatu, karibu na duka la dawa.','It\'s the third building, near the pharmacy.'],['Omar','Inachukua muda gani kwa miguu?','How long does it take on foot?'],['Mama','Kama dakika kumi tu.','About ten minutes only.'],['Omar','Asante sana kwa msaada wako!','Thank you very much for your help!']]},
+x:[['Samahani, ... iko wapi?','Excuse me, where is ...?',''],['Nitafikaje ...?','How do I get to ...?',''],['Ni mbali?','Is it far?',''],['Ni karibu sana.','It\'s very near.',''],['Mimi ni mgeni hapa.','I\'m new here.',''],['Sijui, mimi si mwenyeji.','I don\'t know, I\'m not from here.',''],['Asante kwa msaada wako!','Thanks for your help!','']]}
+];
+
+// Swahili grammar engines: verbs, numbers, time, noun-class agreement
+const PERS=[['mimi','I','ni','si'],['wewe','you','u','hu'],['yeye','he / she','a','ha'],['sisi','we','tu','hatu'],['ninyi','you (pl.)','m','ham'],['wao','they','wa','hawa']];
+const MONO={la:1,nywa:1,ja:1,pa:1,fa:1,wa:1};
+const TENSES=[['na','present'],['li','past'],['ta','future'],['me','perfect'],['hu','habitual'],['ki','if / when'],['sub','subjunctive (that... / let...)']];
+// split "kupiga picha" -> {stem:'piga', rest:' picha'}
+const vparse=inf=>{const m=inf.trim().match(/^(ku|kw)(\S+)(.*)$/);if(!m)return null;const stem=m[1]==='kw'?m[2]:m[2];return {inf:m[0],stem,rest:m[3],mono:!!MONO[stem]&&m[1]==='ku',kw:m[1]==='kw'}};
+const isBantu=st=>/a$/.test(st);
+const negEnd=st=>isBantu(st)?st.slice(0,-1)+'i':st;
+const subEnd=st=>isBantu(st)?st.slice(0,-1)+'e':st;
+// person prefix before a vowel-initial stem when nothing comes in between
+const pv=(p,st)=>/^[aeiou]/.test(st)&&/m$/.test(p)?p+'w':p;
+// conj(infinitive, person 0-5, tense, negative) -> {form, parts:[...], note}
+function conj(inf,pi,t,neg){
+  const v=vparse(inf);if(!v)return null;const P=PERS[pi],st=v.stem;let parts;
+  const full=v.mono?'ku'+st:(v.kw?'kw'+st:st); // short verbs keep ku- after a tense marker
+  if(t==='hu'){if(neg)return null;parts=['hu',v.mono?st:st]}
+  else if(!neg){
+    if(t==='sub')parts=[pv(P[2],st),subEnd(st)];
+    else if(t==='ki')parts=[P[2],'ki',v.kw?'enda':st];
+    else if(t==='na')parts=[P[2],'na',v.kw?'enda':full];
+    else if(t==='li')parts=[P[2],'li',v.kw?'enda':full];
+    else if(t==='ta')parts=[P[2],'ta',v.kw?'enda':full];
+    else if(t==='me')parts=[P[2],'me',v.kw?'enda':full];
+  }else{
+    if(t==='na')parts=[pv(P[3],st),v.kw?'endi':(st==='ja'?'ji':negEnd(st))];
+    else if(t==='li')parts=v.kw?[P[3],'kwenda']:[P[3],'ku',st];
+    else if(t==='ta')parts=[P[3],'ta',v.kw?'enda':full];
+    else if(t==='me')parts=[P[3],'ja',v.kw?'enda':st];
+    else if(t==='sub')parts=[P[2],'si',subEnd(v.kw?'enda':st)];
+    else return null; // negative -ki- (-sipo-) is not taught at this level
+  }
+  const form=parts.join('')+v.rest;
+  return {form,parts,rest:v.rest,pron:P[0],en:P[1]};
+}
+// numbers 0..999999
+const U=['','moja','mbili','tatu','nne','tano','sita','saba','nane','tisa'],T=['','kumi','ishirini','thelathini','arobaini','hamsini','sitini','sabini','themanini','tisini'];
+function num(n){if(n===0)return 'sifuri';if(n<10)return U[n];if(n<100){const t=Math.floor(n/10),u=n%10;return T[t]+(u?' na '+U[u]:'')}
+  if(n<1000){const h=Math.floor(n/100),r=n%100;return 'mia '+U[h]+(r?' na '+num(r):'')}
+  const th=Math.floor(n/1000),r=n%1000;return 'elfu '+num(th)+(r?(r<100?' na ':', ')+num(r):'')}
+// time: 24h (h, m) -> Swahili
+const dayPart=h=>h>=5&&h<12?'asubuhi':h>=12&&h<15?'mchana':h>=15&&h<17?'alasiri':h>=17&&h<19?'jioni':'usiku';
+function swTime(h,m){let hh=h,mm=m,txt;if(m>30){hh=(h+1)%24;mm=60-m}
+  const sw=((hh+5)%12)+1; // 7->1, 13->7, 18->12, 0->6
+  const H='saa '+(sw===11?'kumi na moja':sw===12?'kumi na mbili':U[sw]||num(sw));
+  if(m===0)txt=H;else if(m===15)txt=H+' na robo';else if(m===30)txt=H+' na nusu';else if(m===45)txt=H+' kasoro robo';
+  else if(m<30)txt=H+' na dakika '+num(m);else txt=H+' kasoro dakika '+num(mm);
+  return txt+' '+dayPart(h)}
+const fmt24=(h,m)=>String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+// noun classes: [name, singular prefix info...]
+const NC=[
+ {c:'M-WA',sg:['mtu','person'],pl:['watu','people'],adj:['m','wa'],subj:['a','wa'],pos:['wangu','wangu'],dem:['huyu','hawa'],amba:['ambaye','ambao']},
+ {c:'M-MI',sg:['mti','tree'],pl:['miti','trees'],adj:['m','mi'],subj:['u','i'],pos:['wangu','yangu'],dem:['huu','hii'],amba:['ambao','ambayo']},
+ {c:'KI-VI',sg:['kitabu','book'],pl:['vitabu','books'],adj:['ki','vi'],subj:['ki','vi'],pos:['changu','vyangu'],dem:['hiki','hivi'],amba:['ambacho','ambavyo']},
+ {c:'JI-MA',sg:['gari','car'],pl:['magari','cars'],adj:['','ma'],subj:['li','ya'],pos:['langu','yangu'],dem:['hili','haya'],amba:['ambalo','ambayo']},
+ {c:'N',sg:['nyumba','house'],pl:['nyumba','houses'],adj:['n','n'],subj:['i','zi'],pos:['yangu','zangu'],dem:['hii','hizi'],amba:['ambayo','ambazo']}];
+const NOUNS=[[0,'mtu','watu','person'],[0,'mtoto','watoto','child'],[0,'mwanafunzi','wanafunzi','student'],[0,'mwalimu','walimu','teacher'],[1,'mti','miti','tree'],[1,'mkono','mikono','hand'],[1,'mji','miji','town'],[2,'kitabu','vitabu','book'],[2,'kiti','viti','chair'],[2,'chumba','vyumba','room'],[3,'gari','magari','car'],[3,'jicho','macho','eye'],[3,'duka','maduka','shop'],[4,'nyumba','nyumba','house'],[4,'simu','simu','phone'],[4,'ndizi','ndizi','banana']];
+// adjective forms per class column: M sg, WA pl, M sg (MI), MI pl, KI, VI, N, JI, MA
+const ADJ={'-zuri':['good, beautiful','mzuri','wazuri','mzuri','mizuri','kizuri','vizuri','nzuri','zuri','mazuri'],
+'-baya':['bad','mbaya','wabaya','mbaya','mibaya','kibaya','vibaya','mbaya','baya','mabaya'],
+'-refu':['tall, long','mrefu','warefu','mrefu','mirefu','kirefu','virefu','ndefu','refu','marefu'],
+'-fupi':['short','mfupi','wafupi','mfupi','mifupi','kifupi','vifupi','fupi','fupi','mafupi'],
+'-kubwa':['big','mkubwa','wakubwa','mkubwa','mikubwa','kikubwa','vikubwa','kubwa','kubwa','makubwa'],
+'-dogo':['small','mdogo','wadogo','mdogo','midogo','kidogo','vidogo','ndogo','dogo','madogo'],
+'-pya':['new','mpya','wapya','mpya','mipya','kipya','vipya','mpya','jipya','mapya'],
+'-zito':['heavy','mzito','wazito','mzito','mizito','kizito','vizito','nzito','zito','mazito']};
+const adjForm=(adj,cls,pl)=>{const a=ADJ[adj];const col={0:[1,2],1:[3,4],2:[5,6],3:[8,9],4:[7,7]}[cls][pl?1:0];return a[col]};
+if(typeof module!=='undefined')module.exports={conj,num,swTime,adjForm,NC,NOUNS,ADJ,PERS,TENSES,vparse};
+
+// ---------- data ----------
+const L=[...L1,...L2,...L3];
+const LBY={};L.forEach(l=>LBY[l.n]=l);
+const clean=t=>t.replace(/\s*\(.*?\)\s*/g,' ').trim();
+const ALLV=L.flatMap(l=>l.v.map(v=>({sw:v[0],en:v[1],note:v[2],em:v[3],l:l.n})));
+const SENT=L.flatMap(l=>[...l.g.flatMap(g=>g.ex.map(e=>({sw:e[0],en:e[1],l:l.n}))),...l.d.l.map(d=>({sw:d[1],en:d[2],l:l.n})),...l.x.map(x=>({sw:x[0],en:x[1],l:l.n}))]).filter(s=>!/\.\.\./.test(s.sw));
+const VERBS=[...new Set(ALLV.map(v=>v.sw).filter(w=>/^(ku|kw)[a-z]/.test(w)&&w!=='kuwa'&&w!=='kuliko'&&!w.includes('/')))];
+// ---------- store ----------
+let store={};try{store=JSON.parse(localStorage.getItem('kisw1')||'{}')}catch(e){}
+['best','srs','seen','miss','hist','set'].forEach(k=>store[k]=store[k]||(k==='hist'?[]:{}));
+const save=()=>{try{localStorage.setItem('kisw1',JSON.stringify(store))}catch(e){}};
+// ---------- helpers ----------
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[.,!?;:"'’()\-]/g,' ').replace(/\s+/g,' ').trim();
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+// ---------- audio ----------
+let AU={};const AUP=fetch('audio.json').then(r=>r.ok?r.json():{}).then(j=>AU=j).catch(()=>{});
+const akey=t=>t.replace(/^-/,'').trim();
+let curA=null,curEl=null;
+const mark=el=>{if(curEl)curEl.classList.remove('playing');curEl=el||null;if(el)el.classList.add('playing')};
+function say(t,el){const k=akey(t);if(curA){curA.pause();curA=null}speechSynthesis&&speechSynthesis.cancel();mark(el);
+  if(AU[k]){curA=new Audio('data:audio/mpeg;base64,'+AU[k]);curA.playbackRate=+(store.set.rate||1);curA.onended=()=>mark(null);curA.play().catch(()=>mark(null));return true}
+  const vs=speechSynthesis?speechSynthesis.getVoices().filter(v=>/^sw/i.test(v.lang)):[];
+  if(vs.length){const u=new SpeechSynthesisUtterance(k);u.voice=vs[0];u.lang=vs[0].lang;u.rate=.9*(+(store.set.rate||1));u.onend=()=>mark(null);speechSynthesis.speak(u);return true}
+  mark(null);return false}
+const hasAudio=t=>!!AU[akey(t)];
+document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s&&!e.target.closest('button:not([data-say])'))say(s.dataset.say,s.closest('.card,.ex,.dl,.xp')||s)});
+const S=t=>`<span class="say" data-say="${esc(t)}" tabindex="0" role="button" title="Listen">${esc(t)}</span>`;
+const playBtn=t=>`<button class="play" data-say="${esc(t)}" aria-label="Listen">▶</button>`;
+// ---------- settings ----------
+const applySet=()=>{document.documentElement.dataset.theme=store.set.theme||'';document.documentElement.style.setProperty('--fs',(store.set.fs||16)+'px')};applySet();
+// ---------- views ----------
+const app=$('#app'),nav=$('#nav');
+const VIEWS=[...L.map(l=>({id:'lesson-'+l.n,label:'Lesson '+l.n,sub:l.part==='Y2'?'Y2':''})),{id:'verbs',label:'Verb lab'},{id:'time',label:'Time & numbers'},{id:'classes',label:'Noun classes'},{id:'review',label:'Smart review'},{id:'test',label:'Final test'}];
+function drawNav(cur){nav.innerHTML=VIEWS.map(v=>`<a href="#${v.id}" class="${v.id===cur?'on':''}">${v.label}${v.sub?` <small>${v.sub}</small>`:''}</a>`).join('');const on=nav.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
+function route(){const h=location.hash.slice(1)||'lesson-1';const id=VIEWS.some(v=>v.id===h)?h:'lesson-1';drawNav(id);window.scrollTo(0,0);mark(null);
+  if(id.startsWith('lesson-'))lessonView(LBY[+id.split('-')[1]]);else ({verbs:verbLab,time:timeLab,classes:classLab,review:reviewView,test:testView})[id]()}
+addEventListener('hashchange',route);
+// ---------- lesson ----------
+const TABS=[['vocab','Vocabulary'],['grammar','Grammar'],['dialogue','Dialogue'],['expr','Expressions'],['ex','Exercises'],['cards','Flashcards']];
+function lessonView(l,tab){tab=tab||'vocab';const b=store.best[l.n];
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">${l.n}</div><div><p class="kick">${l.part==='Y2'?'Year 2 · Module 3':'A1'} · Lesson ${l.n}</p><h2>${S(l.sw)}</h2><p class="en">${esc(l.en)}</p><p class="intro">${esc(l.intro)}</p><p class="best">Best score: <b>${b!=null?b+'%':'—'}</b> · ${l.v.length} words</p></div></div></section>
+  <div class="tabs band"><div class="wrap" role="tablist">${TABS.map(t=>`<button role="tab" data-tab="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join('')}</div></div><section class="band"><div class="wrap" id="pane"></div></section>`;
+  $$('.tabs [data-tab]').forEach(x=>x.onclick=()=>{$$('.tabs [data-tab]').forEach(y=>y.setAttribute('aria-selected',y===x));show(x.dataset.tab)});
+  const show=t=>{const p=$('#pane');mark(null);({vocab:vocabTab,grammar:grammarTab,dialogue:dlgTab,expr:exprTab,ex:exTab,cards:cardTab})[t](p,l)};show(tab)}
+function vocabTab(p,l){addToSrs(l.v.map(v=>v[0]));
+  p.innerHTML=`<div class="ctl"><button class="chip" id="hsw">Hide Swahili</button><button class="chip" id="hen">Hide English</button><button class="chip" id="ra">▶ Read all</button></div>
+  <div class="grid">${l.v.map(v=>`<div class="card" data-say="${esc(v[0])}" tabindex="0">${v[3]?`<div class="em">${v[3]}</div>`:''}<div class="w">${esc(v[0])}</div><div class="m">${esc(v[1])}</div>${v[2]?`<div class="nt">${esc(v[2])}</div>`:''}</div>`).join('')}</div>`;
+  const g=p.querySelector('.grid');
+  $('#hsw').onclick=e=>{g.classList.toggle('nosw');e.target.textContent=g.classList.contains('nosw')?'Show Swahili':'Hide Swahili'};
+  $('#hen').onclick=e=>{g.classList.toggle('noen');e.target.textContent=g.classList.contains('noen')?'Show English':'Hide English'};
+  $('#ra').onclick=()=>readAll([...g.querySelectorAll('.card')].map(c=>[c.dataset.say,c]))}
+function readAll(list){let k=0;const next=()=>{if(k>=list.length||!document.body.contains(list[0][1]))return;const [t,el]=list[k++];say(t,el);const a=curA;if(a){a.addEventListener('ended',()=>setTimeout(next,350));a.addEventListener('error',next)}else setTimeout(next,1500)};next()}
+function grammarTab(p,l){p.innerHTML=l.g.map((g,i)=>`<article class="gram"><h3>${i+1}. ${esc(g.t)}</h3><ul>${g.r.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><div class="exs">${g.ex.map(e=>`<div class="ex" data-say="${esc(e[0])}" tabindex="0">${playBtn(e[0])}<div><div class="s">${esc(e[0])}</div><div class="e">${esc(e[1])}</div></div></div>`).join('')}</div></article>`).join('')}
+function dlgTab(p,l){const d=l.d;p.innerHTML=`<div class="ctl"><button class="chip" id="den">Hide English</button><button class="chip" id="dra">▶ Play the dialogue</button></div><h3 class="dt">${esc(d.t)}</h3><div class="dlg">${d.l.map((x,i)=>`<div class="dl ${i%2?'r':''}" data-say="${esc(x[1])}" tabindex="0"><b>${esc(x[0])}</b><div class="s">${esc(x[1])}</div><div class="e">${esc(x[2])}</div></div>`).join('')}</div><div id="dq"></div>`;
+  const D=p.querySelector('.dlg');$('#den').onclick=e=>{D.classList.toggle('noen');e.target.textContent=D.classList.contains('noen')?'Show English':'Hide English'};
+  $('#dra').onclick=()=>readAll([...D.querySelectorAll('.dl')].map(c=>[c.dataset.say,c]))}
+function exprTab(p,l){p.innerHTML=`<div class="ctl"><button class="chip" id="xq">Practise these expressions</button></div><div class="xps">${l.x.map(x=>`<div class="xp" data-say="${esc(x[0])}" tabindex="0">${playBtn(x[0])}<div><div class="s">${esc(x[0])}</div><div class="e">${esc(x[1])}</div>${x[2]?`<div class="nt">${esc(x[2])}</div>`:''}</div></div>`).join('')}</div><div id="xqz"></div>`;
+  $('#xq').onclick=()=>{const it=l.x.filter(x=>!/\.\.\./.test(x[0])).map(x=>({sw:x[0],en:x[1],l:l.n}));const pool=L.flatMap(m=>m.x.map(x=>({sw:x[0],en:x[1]})));run($('#xqz'),sh(it).map(s=>mcq(pick(['mean','rev']),s,pool)),{title:'Expressions'});$('#xqz').scrollIntoView({block:'start'})}}
+// ---------- exercises ----------
+const wordsOf=l=>l.v.map(v=>({sw:v[0],en:v[1],l:l.n}));
+const sentOf=n=>SENT.filter(s=>s.l===n);
+function distract(item,pool,key,k=3){const same=sh(pool.filter(x=>x[key]!==item[key]&&norm(x[key])!==norm(item[key])));const out=[];for(const x of same){if(out.length>=k)break;if(!out.some(o=>norm(o[key])===norm(x[key])))out.push(x)}return out}
+function mcq(kind,it,pool){pool=pool||ALLV;
+  if(kind==='mean')return {tag:'Meaning',prompt:`<div class="big">${S(it.sw)}</div><p>What does it mean?</p>`,say:it.sw,opts:sh([it,...distract(it,pool,'en')]).map(x=>x.en),ans:it.en,item:it};
+  if(kind==='rev')return {tag:'Say it in Swahili',prompt:`<div class="big en">${esc(it.en)}</div><p>Choose the Swahili.</p>`,opts:sh([it,...distract(it,pool,'sw')]).map(x=>x.sw),ans:it.sw,after:it.sw,item:it};
+  if(kind==='listen')return {tag:'Listening',prompt:`<div class="big">${playBtn(it.sw)}</div><p>Listen. What did you hear?</p>`,say:it.sw,auto:1,opts:sh([it,...distract(it,pool,'sw')]).map(x=>x.sw),ans:it.sw,after:it.sw,item:it};
+  if(kind==='spell')return {tag:'Spelling',type:'text',prompt:`<div class="big en">${esc(it.en)}</div><p>Type the Swahili.${hasAudio(it.sw)?' '+playBtn(it.sw):''}</p>`,ans:it.sw,item:it}}
+function orderQ(s){const w=s.sw.replace(/[.,!?]/g,'').split(' ');return {tag:'Word order',type:'order',prompt:`<div class="big en">${esc(s.en)}</div><p>Put the words in order.</p>`,words:sh(w),ans:w.join(' '),after:s.sw}}
+function gapQ(s,pool){const w=s.sw.split(' ');const idx=w.map((x,i)=>i).filter(i=>w[i].replace(/[.,!?]/g,'').length>2);if(!idx.length)return null;const i=pick(idx);const word=w[i].replace(/[.,!?]/g,'');
+  const others=sh([...new Set(pool.flatMap(p=>p.sw.split(' ')).map(x=>x.replace(/[.,!?]/g,'')).filter(x=>x.length>2&&norm(x)!==norm(word)))]).slice(0,3);
+  const shown=w.map((x,j)=>j===i?'<span class="gap">____</span>'+x.replace(/^[^.,!?]+/,''):esc(x)).join(' ');
+  return {tag:'Fill the gap',prompt:`<div class="big">${shown}</div><p>${esc(s.en)}</p>`,opts:sh([word,...others]),ans:word,after:s.sw}}
+function transQ(s,pool){const ds=distract(s,pool,'sw');if(ds.length<2)return null;return {tag:'Translation',prompt:`<div class="big en">${esc(s.en)}</div><p>Choose the right Swahili sentence.</p>`,opts:sh([s,...ds]).map(x=>x.sw),ans:s.sw,after:s.sw}}
+function verbQ(verbs){const v=pick(verbs);const pi=Math.floor(Math.random()*6);const t=pick(['na','li','ta','me']);const neg=Math.random()<.4;const c=conj(v,pi,t,neg);if(!c)return null;
+  const tn={na:'present',li:'past',ta:'future',me:'perfect'}[t];const wrong=new Set();
+  for(const [p2,t2,n2] of sh([[pi,t,!neg],[(pi+1+Math.floor(Math.random()*5))%6,t,neg],[pi,pick(['na','li','ta','me'].filter(x=>x!==t)),neg],[(pi+3)%6,pick(['na','li','ta','me']),!neg]])){const f=conj(v,p2,t2,n2);if(f&&f.form!==c.form)wrong.add(f.form);if(wrong.size>=3)break}
+  return {tag:'Verb',prompt:`<div class="big">${esc(v)}</div><p><b>${c.pron}</b> (${c.en}) · ${tn}${neg?' · <b>negative</b>':''}</p>`,opts:sh([c.form,...wrong]),ans:c.form,after:c.form,expl:c.parts.join(' + ')}}
+function timeQ(){const h=Math.floor(Math.random()*24),m=pick([0,0,15,30,45,10,20,40,50]);const a=swTime(h,m);const w=new Set();
+  for(const [h2,m2] of sh([[(h+12)%24,m],[(h+1)%24,m],[h,(m+30)%60],[(h+6)%24,m],[(h+23)%24,m]])){const t=swTime(h2,m2);if(t!==a)w.add(t);if(w.size>=3)break}
+  return {tag:'Time',prompt:`<div class="big clock">${fmt24(h,m)}</div><p>How do you say this time in Swahili?</p>`,opts:sh([a,...w]),ans:a,after:a}}
+function numQ(){const n=pick([Math.ceil(Math.random()*20),Math.ceil(Math.random()*99),Math.ceil(Math.random()*999),Math.ceil(Math.random()*9)*1000+Math.ceil(Math.random()*9)*100]);const a=num(n);const w=new Set();for(const d of sh([1,-1,10,-10,100,2,20]).map(d=>n+d).filter(x=>x>0)){w.add(num(d));if(w.size>=3)break}
+  return {tag:'Number',prompt:`<div class="big clock">${n.toLocaleString('en')}</div><p>Choose the Swahili.</p>`,opts:sh([a,...w]),ans:a,after:a}}
+function agreeQ(){const [c,sg,pl,en]=pick(NOUNS);const isPl=Math.random()<.5;const kind=pick(['adj','adj','pos','dem','amba']);const noun=isPl?pl:sg;const C=NC[c];const i=isPl?1:0;let a,opts,ask;
+  if(kind==='adj'){const ad=pick(Object.keys(ADJ));a=adjForm(ad,c,isPl);opts=new Set([a]);for(const c2 of sh([0,1,2,3,4]))for(const p2 of [0,1]){if(opts.size>=4)break;opts.add(adjForm(ad,c2,p2))}ask=`${noun} ___ <small>(${ad}: ${ADJ[ad][0]})</small>`}
+  else{const f={pos:'pos',dem:'dem',amba:'amba'}[kind];a=C[f][i];opts=new Set([a]);for(const c2 of sh(NC))for(const x of c2[f]){if(opts.size>=4)break;opts.add(x)}ask=kind==='pos'?`${noun} ___ <small>(my)</small>`:kind==='dem'?`${noun} ___ <small>(this / these)</small>`:`${noun} ___ ... <small>(who / which)</small>`}
+  return {tag:'Agreement · '+C.c,prompt:`<div class="big">${ask}</div><p>${esc(en)}${isPl?' (plural)':''}</p>`,opts:sh([...opts]),ans:a,after:noun+' '+a}}
+const EXTRA={2:['time','num'],3:['verb'],4:['verb'],7:['agree'],9:['verb'],10:['verb'],11:['verb'],12:['verb'],13:['verb'],14:['agree']};
+function genQ(kind,l,n){const W=wordsOf(l),Ss=sentOf(l.n),out=[];let guard=0;
+  while(out.length<n&&guard++<n*6){let q=null;const k=kind==='mix'?pick(['mean','rev','listen','spell','order','gap','trans',...(EXTRA[l.n]||[]),...(EXTRA[l.n]||[])]):kind;
+    if(['mean','rev','spell'].includes(k))q=mcq(k,pick(W),W.length>6?W:ALLV);
+    else if(k==='listen'){const w=W.filter(x=>hasAudio(x.sw));if(w.length)q=mcq('listen',pick(w),W)}
+    else if(k==='order'){const s=Ss.filter(s=>s.sw.split(' ').length>=3&&s.sw.split(' ').length<=9);if(s.length)q=orderQ(pick(s))}
+    else if(k==='gap'&&Ss.length)q=gapQ(pick(Ss),Ss);
+    else if(k==='trans'&&Ss.length)q=transQ(pick(Ss),Ss);
+    else if(k==='verb'){const vs=W.map(w=>w.sw).filter(w=>VERBS.includes(w));q=verbQ(vs.length>3?vs:VERBS)}
+    else if(k==='time')q=timeQ();else if(k==='num')q=numQ();else if(k==='agree')q=agreeQ();
+    if(q&&!out.some(o=>o.prompt===q.prompt))out.push(q)}
+  return out}
+function exTab(p,l){const types=[['mix','All in one','10 mixed questions, saves your best score'],['mean','Meaning','Swahili → English'],['rev','Say it in Swahili','English → Swahili'],['listen','Listening','Hear it, pick it'],['spell','Spelling','Type the Swahili word'],['order','Word order','Rebuild the sentence'],['gap','Fill the gap','Find the missing word'],['trans','Translation','Choose the right sentence'],...(EXTRA[l.n]||[]).map(k=>({verb:['verb','Verb forms','Conjugate the verbs of this lesson'],time:['time','Telling the time','European time → Swahili'],num:['num','Numbers','Digits → Swahili'],agree:['agree','Agreement','Noun classes: adjectives, my, this, amba-']})[k])];
+  p.innerHTML=`<div class="exm">${types.map(t=>`<button class="exb" data-k="${t[0]}"><b>${t[1]}</b><small>${t[2]}</small></button>`).join('')}</div><div id="run"></div>`;
+  p.querySelectorAll('.exb').forEach(b=>b.onclick=()=>{const k=b.dataset.k;run($('#run'),genQ(k,l,10),{title:b.querySelector('b').textContent,onEnd:k==='mix'?pc=>{if(store.best[l.n]==null||pc>store.best[l.n]){store.best[l.n]=pc;save()}}:null,again:()=>genQ(k,l,10)});$('#run').scrollIntoView({block:'start'})})}
+// generic quiz runner
+function run(box,qs,o={}){let i=0,ok=0;const wrong=[];
+  const fin=()=>{const pc=Math.round(ok/qs.length*100);o.onEnd&&o.onEnd(pc,wrong);box.innerHTML=`<div class="res"><h3>${o.title||'Quiz'}: ${ok} / ${qs.length} (${pc}%)</h3>${wrong.length?`<p>To review:</p><ul>${wrong.map(w=>`<li>${w.prompt.replace(/<button[^>]*>.*?<\/button>/g,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,90)} → <b>${esc(w.ans)}</b></li>`).join('')}</ul>`:'<p>Perfect! 🎉</p>'}${o.again?'<button class="btn" id="agn">New questions</button>':''}</div>`;if(o.again)$('#agn').onclick=()=>run(box,o.again(),o)};
+  const next=()=>{if(i>=qs.length)return fin();const q=qs[i];
+    box.innerHTML=`<div class="quiz"><div class="qh"><span class="tag">${esc(q.tag)}</span><span>${i+1} / ${qs.length}</span></div><div class="qp">${q.prompt}</div><div class="qa"></div><div class="fb" aria-live="polite"></div></div>`;
+    const A=box.querySelector('.qa'),F=box.querySelector('.fb');
+    const done=(right,given)=>{if(right)ok++;else wrong.push(q);if(q.item)srsMark(q.item.sw,right);if(o.onAnswer)o.onAnswer(q,right);
+      F.className='fb '+(right?'ok':'bad');F.innerHTML=(right?'✓ Correct!':'✗ The answer is: <b>'+esc(q.ans)+'</b>')+(q.expl?` <small>(${esc(q.expl)})</small>`:'')+` <button class="btn" id="nx">${i+1<qs.length?'Next →':'See results'}</button>`;
+      if(q.after&&hasAudio(q.after))say(q.after);const nb=$('#nx');nb.focus();nb.onclick=()=>{i++;next()}};
+    if(q.type==='text'){A.innerHTML=`<form class="row"><input class="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><button class="btn">Check</button></form>`;const f=A.querySelector('form'),inp=f.querySelector('input');inp.focus();
+      f.onsubmit=e=>{e.preventDefault();if(inp.disabled)return;inp.disabled=true;const alts=q.ans.split(/\s*\/\s*/).map(norm);done(alts.includes(norm(inp.value)),inp.value)}}
+    else if(q.type==='order'){let got=[];A.innerHTML=`<div class="built"></div><div class="pool">${q.words.map((w,k)=>`<button class="chip" data-k="${k}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="clr">Clear</button><button class="btn" id="chk">Check</button></div>`;
+      const B=A.querySelector('.built');const draw=()=>{B.textContent=got.map(k=>q.words[k]).join(' ')||'…';A.querySelectorAll('.pool .chip').forEach(c=>c.disabled=got.includes(+c.dataset.k))};draw();
+      A.querySelectorAll('.pool .chip').forEach(c=>c.onclick=()=>{got.push(+c.dataset.k);draw()});$('#clr').onclick=()=>{got=[];draw()};
+      $('#chk').onclick=()=>{if(got.length<q.words.length)return;A.querySelectorAll('button').forEach(b=>b.disabled=true);done(norm(got.map(k=>q.words[k]).join(' '))===norm(q.ans))}}
+    else{A.innerHTML=`<div class="opts">${q.opts.map((t,k)=>`<button class="opt" data-k="${k}"><span class="kk">${k+1}</span>${esc(t)}</button>`).join('')}</div>`;
+      A.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(A.dataset.done)return;A.dataset.done=1;const t=q.opts[+b.dataset.k];const right=t===q.ans;A.querySelectorAll('.opt').forEach(x=>{const tt=q.opts[+x.dataset.k];if(tt===q.ans)x.classList.add('good');else if(x===b)x.classList.add('wrong');x.disabled=true});done(right,t)})}
+    if(q.auto&&q.say)setTimeout(()=>say(q.say),250)};
+  next()}
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;const n=+e.key;if(n>=1&&n<=4){const b=$(`.opt[data-k="${n-1}"]`);if(b&&!b.disabled)b.click()}});
+// flashcards
+function cardTab(p,l){let deck=sh(l.v),k=0,back=false;
+  const draw=()=>{const v=deck[k];p.innerHTML=`<div class="ctl"><button class="chip" id="fdir">${store.set.fdir?'English first':'Swahili first'}</button><button class="chip" id="fsh">Shuffle</button></div>
+   <div class="flash ${back?'back':''}" tabindex="0" role="button" aria-label="Flip the card"><div class="fc">${back?`<div class="w">${esc(store.set.fdir?v[0]:v[1])}</div>${v[2]?`<div class="nt">${esc(v[2])}</div>`:''}`:`${v[3]?`<div class="em">${v[3]}</div>`:''}<div class="w">${esc(store.set.fdir?v[1]:v[0])}</div><small>tap to flip</small>`}</div></div>
+   <div class="row center"><button class="btn ghost" id="fp">← Back</button><span>${k+1} / ${deck.length}</span>${back?'<button class="btn bad" id="fa">Again</button><button class="btn good" id="fk">I knew it</button>':'<button class="btn" id="fn">Next →</button>'}</div>`;
+   const f=p.querySelector('.flash');f.onclick=()=>{back=!back;draw();if(back!==!!store.set.fdir)say(v[0])};f.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();f.click()}};
+   $('#fp').onclick=()=>{k=(k-1+deck.length)%deck.length;back=false;draw()};const nx=()=>{k=(k+1)%deck.length;back=false;draw()};
+   if($('#fn'))$('#fn').onclick=nx;if($('#fa'))$('#fa').onclick=()=>{srsMark(v[0],false);nx()};if($('#fk'))$('#fk').onclick=()=>{srsMark(v[0],true);nx()};
+   $('#fdir').onclick=()=>{store.set.fdir=!store.set.fdir;save();back=false;draw()};$('#fsh').onclick=()=>{deck=sh(deck);k=0;back=false;draw()};
+   if(!back&&!store.set.fdir)say(v[0],f)};draw()}
+// ---------- spaced repetition ----------
+const IV=[0,1,2,4,7,15,30,60];
+const addToSrs=ws=>{let ch=0;ws.forEach(w=>{if(!store.srs[w]){store.srs[w]={b:0,d:today()};ch=1}});if(ch)save()};
+function srsMark(w,right){const s=store.srs[w];if(!s)return;if(right){s.b=Math.min(s.b+1,IV.length-1);s.d=today()+IV[s.b]}else{s.b=Math.max(1,s.b-2);s.d=today();store.miss[w]=(store.miss[w]||0)+1}save()}
+function reviewView(){const all=Object.keys(store.srs).filter(w=>ALLV.some(v=>v.sw===w));const due=all.filter(w=>store.srs[w].d<=today());const mast=all.filter(w=>store.srs[w].b>=5);
+  const weak=Object.entries(store.miss).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">↻</div><div><p class="kick">Spaced repetition</p><h2>Smart review</h2><p class="intro">Words come back just before you forget them: after 1, 2, 4, 7, 15, 30 then 60 days. A word joins the review when you open a lesson's vocabulary.</p></div></div></section>
+  <section class="band"><div class="wrap"><div class="stats"><div><b>${due.length}</b><span>due today</span></div><div><b>${all.length}</b><span>words in review</span></div><div><b>${mast.length}</b><span>mastered</span></div></div>
+  <div class="row"><button class="btn" id="go" ${due.length?'':'disabled'}>Review ${Math.min(due.length,20)} words</button><button class="btn ghost" id="addall">Add all ${ALLV.length} words</button></div><div id="run"></div>
+  <h3>Progress by lesson</h3><div class="bars">${L.map(l=>{const ws=l.v.map(v=>v[0]);const inR=ws.filter(w=>store.srs[w]).length;const m=ws.filter(w=>store.srs[w]&&store.srs[w].b>=4).length;return `<a class="bar" href="#lesson-${l.n}"><span>L${l.n}</span><i style="--p:${Math.round(m/ws.length*100)}%"></i><small>${m}/${ws.length} known${inR<ws.length?' · '+(ws.length-inR)+' new':''}</small></a>`}).join('')}</div>
+  ${weak.length?`<h3>Words you miss most</h3><div class="grid">${weak.map(([w,n])=>{const v=ALLV.find(x=>x.sw===w);return v?`<div class="card" data-say="${esc(w)}"><div class="w">${esc(w)}</div><div class="m">${esc(v.en)}</div><div class="nt">missed ${n}×</div></div>`:''}).join('')}</div>`:''}
+  <h3>Settings</h3><div class="setg"><label>Theme <select id="st"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Audio speed <select id="sr"><option value="0.75">Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label><label>Text size <select id="sf"><option value="15">Small</option><option value="16">Normal</option><option value="18">Large</option></select></label><button class="btn ghost" id="rs">Reset my progress</button></div></div></section>`;
+  $('#st').value=store.set.theme||'';$('#sr').value=String(store.set.rate||1);$('#sf').value=String(store.set.fs||16);
+  $('#st').onchange=e=>{store.set.theme=e.target.value;save();applySet()};$('#sr').onchange=e=>{store.set.rate=+e.target.value;save()};$('#sf').onchange=e=>{store.set.fs=+e.target.value;save();applySet()};
+  $('#rs').onclick=()=>{if(confirm('Delete all your scores and review progress?')){store={best:{},srs:{},seen:{},miss:{},hist:[],set:store.set};save();reviewView()}};
+  $('#addall').onclick=()=>{addToSrs(ALLV.map(v=>v.sw));reviewView()};
+  $('#go').onclick=()=>{const ws=sh(due).slice(0,20).map(w=>ALLV.find(v=>v.sw===w));run($('#run'),ws.map(it=>{const b=store.srs[it.sw].b;return mcq(b<2?'mean':b<4?pick(['rev','listen']).replace('listen',hasAudio(it.sw)?'listen':'rev'):'spell',it,ALLV)}),{title:'Review',onEnd:()=>setTimeout(()=>{},0)});$('#run').scrollIntoView({block:'start'})}}
+// ---------- final test ----------
+function testView(){const h=store.hist.slice(-5).reverse();
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">✓</div><div><p class="kick">All lessons</p><h2>Final test</h2><p class="intro">20 questions from the lessons you choose. Questions you have already seen come back less often.</p></div></div></section>
+  <section class="band"><div class="wrap"><div class="row"><label>From <select id="tf">${L.map(l=>`<option value="${l.n}">Lesson ${l.n}</option>`).join('')}</select></label><label>to <select id="tt">${L.map(l=>`<option value="${l.n}" ${l.n===15?'selected':''}>Lesson ${l.n}</option>`).join('')}</select></label><button class="btn" id="ts">Start the test</button></div>
+  <div id="run"></div>${h.length?`<h3>Last results</h3><ul>${h.map(x=>`<li>Lessons ${x.f}–${x.t}: <b>${x.p}%</b> <small>${new Date(x.d).toLocaleDateString()}</small></li>`).join('')}</ul>`:''}</div></section>`;
+  $('#ts').onclick=()=>{let f=+$('#tf').value,t=+$('#tt').value;if(f>t)[f,t]=[t,f];const ls=L.filter(l=>l.n>=f&&l.n<=t);
+    let cand=[];ls.forEach(l=>cand.push(...genQ('mix',l,8)));
+    cand=cand.map(q=>({q,s:store.seen[q.ans]||0,r:Math.random()})).sort((a,b)=>a.s-b.s||a.r-b.r).slice(0,20).map(x=>x.q);cand=sh(cand);
+    cand.forEach(q=>store.seen[q.ans]=(store.seen[q.ans]||0)+1);save();
+    run($('#run'),cand,{title:'Final test',onEnd:pc=>{store.hist.push({f,t,p:pc,d:Date.now()});save()}});$('#run').scrollIntoView({block:'start'})}}
+// ---------- labs ----------
+function verbLab(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">≈</div><div><p class="kick">Tool</p><h2>Verb lab</h2><p class="intro">Build any verb form: person + tense marker + stem. Pick a verb, a person and a tense; the lab shows the pieces.</p></div></div></section>
+  <section class="band"><div class="wrap"><div class="row wrapr"><label>Verb <select id="vv">${VERBS.map(v=>`<option>${v}</option>`).join('')}</select></label><label>Person <select id="vp">${PERS.map((p,i)=>`<option value="${i}">${p[0]} (${p[1]})</option>`).join('')}</select></label><label><input type="checkbox" id="vn"> Negative</label></div>
+  <div id="vout"></div><h3>All forms</h3><div class="scroll"><table class="tbl" id="vtab"></table></div><h3>Practice</h3><div class="row"><button class="btn" id="vq">10 verb questions</button><button class="btn ghost" id="vt">Type the forms</button></div><div id="run"></div></div></section>`;
+  const tr=VERBS.map(v=>ALLV.find(x=>x.sw===v)).reduce((a,x)=>(a[x.sw]=x.en,a),{});
+  const draw=()=>{const v=$('#vv').value,pi=+$('#vp').value,neg=$('#vn').checked;
+    $('#vout').innerHTML=`<p class="m">${esc(v)} = ${esc(tr[v]||'')}</p><div class="forms">${TENSES.map(([t,n])=>{const c=conj(v,pi,t,neg);return c?`<div class="ex" data-say="${esc(c.form)}">${hasAudio(c.form)?playBtn(c.form):''}<div><div class="s">${esc(c.form)}</div><div class="e">${n}: ${c.parts.map(esc).join(' + ')}${esc(c.rest)}</div></div></div>`:''}).join('')}</div>`;
+    $('#vtab').innerHTML=`<tr><th></th>${TENSES.slice(0,4).map(t=>`<th>${t[1]}</th><th>${t[1]} −</th>`).join('')}</tr>`+PERS.map((p,i)=>`<tr><th>${p[0]}</th>${TENSES.slice(0,4).map(([t])=>`<td>${conj(v,i,t,0).form}</td><td>${conj(v,i,t,1).form}</td>`).join('')}</tr>`).join('')};
+  ['#vv','#vp','#vn'].forEach(s=>$(s).onchange=draw);draw();
+  $('#vq').onclick=()=>{const g=()=>{const q=[];while(q.length<10){const x=verbQ(VERBS);if(x)q.push(x)}return q};run($('#run'),g(),{title:'Verbs',again:g})};
+  $('#vt').onclick=()=>{const g=()=>{const q=[];while(q.length<10){const x=verbQ(VERBS);if(x){x.type='text';x.tag='Type the form';q.push(x)}}return q};run($('#run'),g(),{title:'Verb forms',again:g})}}
+function timeLab(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">⏱</div><div><p class="kick">Tool</p><h2>Time & numbers</h2><p class="intro">Swahili time = European time − 6 hours. Type a time or a number to see it in Swahili.</p></div></div></section>
+  <section class="band"><div class="wrap"><h3>Time</h3><div class="row"><input type="time" id="tin" value="07:00" class="ans" style="max-width:160px"><div id="tout" class="big"></div></div>
+  <div class="scroll"><table class="tbl"><tr><th>European</th><th>Swahili</th><th>European</th><th>Swahili</th></tr>${[...Array(12)].map((_,i)=>{const a=i+6,b=(i+18)%24;return `<tr><td>${fmt24(a,0)}</td><td>${S(swTime(a,0))}</td><td>${fmt24(b,0)}</td><td>${S(swTime(b,0))}</td></tr>`}).join('')}</table></div>
+  <h3>Numbers</h3><div class="row"><input type="number" id="nin" value="1550" min="0" max="99999" class="ans" style="max-width:160px"><div id="nout" class="big"></div></div>
+  <h3>Practice</h3><div class="row"><button class="btn" id="tq">10 time questions</button><button class="btn" id="nq">10 number questions</button></div><div id="run"></div></div></section>`;
+  const dt=()=>{const [h,m]=$('#tin').value.split(':').map(Number);if(isNaN(h))return;const t=swTime(h,m);$('#tout').innerHTML=S(t)+(h>=15&&h<17?' <small>(or mchana)</small>':'')};$('#tin').oninput=dt;dt();
+  const dn=()=>{const n=+$('#nin').value;$('#nout').innerHTML=n>=0&&n<100000?S(num(n)):'1–99,999'};$('#nin').oninput=dn;dn();
+  $('#tq').onclick=()=>{const g=()=>[...Array(10)].map(timeQ);run($('#run'),g(),{title:'Time',again:g})};$('#nq').onclick=()=>{const g=()=>[...Array(10)].map(numQ);run($('#run'),g(),{title:'Numbers',again:g})}}
+function classLab(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">∷</div><div><p class="kick">Tool</p><h2>Noun classes</h2><p class="intro">Every noun belongs to a class. Its prefix is copied on adjectives, verbs, "my", "this" and amba-.</p></div></div></section>
+  <section class="band"><div class="wrap"><div class="scroll"><table class="tbl"><tr><th>Class</th><th>Example</th><th>-zuri</th><th>Verb</th><th>my</th><th>this</th><th>who / which</th></tr>${NC.map((c,i)=>[0,1].map(p=>`<tr><th>${p?'':c.c}</th><td>${S(p?c.pl[0]:c.sg[0])} <small>${p?c.pl[1]:c.sg[1]}</small></td><td>${adjForm('-zuri',i,p)}</td><td>${c.subj[p]}-</td><td>${c.pos[p]}</td><td>${c.dem[p]}</td><td>${c.amba[p]}</td></tr>`).join('')).join('')}</table></div>
+  <h3>Build a phrase</h3><div class="row wrapr"><label>Noun <select id="cn">${NOUNS.map((n,i)=>`<option value="${i}">${n[1]} / ${n[2]} (${n[3]})</option>`).join('')}</select></label><label>Adjective <select id="ca">${Object.keys(ADJ).map(a=>`<option>${a}</option>`).join('')}</select></label><label><input type="checkbox" id="cp"> Plural</label></div><div id="cout" class="big"></div>
+  <h3>Practice</h3><button class="btn" id="cq">10 agreement questions</button><div id="run"></div></div></section>`;
+  const d=()=>{const [c,sg,pl,en]=NOUNS[+$('#cn').value];const p=$('#cp').checked,a=$('#ca').value;const n=p?pl:sg;const C=NC[c];$('#cout').innerHTML=`${S(n+' '+adjForm(a,c,p))} <small>${esc(en+(p?'s':'')+' · '+ADJ[a][0])}</small><br><small>${n} ${C.pos[p?1:0]} (my) · ${n} ${C.dem[p?1:0]} (this) · ${n} ${C.amba[p?1:0]} ... (which)</small>`};['#cn','#ca','#cp'].forEach(s=>$(s).onchange=d);d();
+  $('#cq').onclick=()=>{const g=()=>[...Array(10)].map(agreeQ);run($('#run'),g(),{title:'Agreement',again:g})}}
+route();
+if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js');
+// back button
+{const b=$('#back');let d=+sessionStorage.getItem('kswd')||0,bk=false;const u=()=>{b.hidden=d<=0&&(location.hash.slice(1)||'lesson-1')==='lesson-1';sessionStorage.setItem('kswd',d)};
+ addEventListener('hashchange',()=>{d=bk?Math.max(0,d-1):d+1;bk=false;u()});b.onclick=()=>{if(d>0){bk=true;history.back()}else location.hash='lesson-1'};u()}
+
+</script>
+</body>
+</html>
