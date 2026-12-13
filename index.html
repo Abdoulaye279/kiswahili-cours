@@ -40,7 +40,7 @@ nav a small{color:var(--soft);font-weight:500}nav a.on{background:var(--main);co
 .playing{outline:3px solid var(--bad)!important;outline-offset:2px}
 .say{cursor:pointer;border-bottom:1px dotted var(--soft)}
 .play{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--main);color:#fff;font-size:14px}
-.gram{border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:18px;background:var(--card)}.gram h3{margin:0 0 6px;color:var(--main)}.gram li{margin:4px 0}
+.gram{border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:22px;background:var(--card);max-width:900px}.gram h3{margin:0 0 8px;color:var(--main);font-size:22px}.gram h4{margin:18px 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}.gram li{margin:6px 0}.idea{font-size:17px;margin:0;line-height:1.6}.steps{padding-left:22px}.steps li::marker{color:var(--main);font-weight:800}.pc{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--main);margin-top:2px}.warn{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:8px;padding:10px 14px;margin-top:16px}.warn ul{margin:6px 0 0;padding-left:18px}.tip{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:8px;padding:10px 14px;margin-top:12px}.gram .tbl{margin:6px 0}.gq{margin-top:16px}.gqr{margin-top:12px}.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.toc a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}.toc a:hover{border-color:var(--main)}
 .exs,.forms,.xps{display:grid;gap:8px}.ex,.xp{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--main2);cursor:pointer}
 .s{font-weight:700}.e{color:var(--soft)}
 .dlg{display:grid;gap:10px;max-width:760px}.dl{background:var(--main2);border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:85%;cursor:pointer}.dl.r{justify-self:end;border-radius:16px 16px 4px 16px;background:var(--card);border:1px solid var(--line)}.dl b{font-size:13px;color:var(--main)}
@@ -263,6 +263,307 @@ d:{t:'Where is the bank?',l:[['Omar','Samahani, mama. Benki iko wapi?','Excuse m
 x:[['Samahani, ... iko wapi?','Excuse me, where is ...?',''],['Nitafikaje ...?','How do I get to ...?',''],['Ni mbali?','Is it far?',''],['Ni karibu sana.','It\'s very near.',''],['Mimi ni mgeni hapa.','I\'m new here.',''],['Sijui, mimi si mwenyeji.','I don\'t know, I\'m not from here.',''],['Asante kwa msaada wako!','Thanks for your help!','']]}
 ];
 
+// Detailed beginner grammar. Each point: t title, idea (plain words), steps (how to build it), tbl {h,r}, ex [sw, en, pieces], warn (common mistakes), tip (memory trick)
+const BASICS=[
+{t:'1. Reading Swahili: you already can',idea:'Swahili is written exactly as it is spoken. Each letter always has the same sound, so once you know the five vowels you can read any word aloud.',
+ steps:['Vowels are short and pure, like in Spanish or Italian: a (as in "father"), e (as in "bed"), i (as in "machine"), o (as in "more"), u (as in "food").','Every vowel is pronounced, even two in a row: kuamka = ku-am-ka, saa = sa-a.','The stress is almost always on the second-to-last syllable: ki-TA-bu, mwa-na-FUN-zi, a-SAN-te.','Most consonants sound like English. Special ones: dh (as in "this"), th (as in "think"), ng\' (as in "singer"), ch (as in "church"), ny (as in Spanish "señor").'],
+ ex:[['asante','thank you','a-SAN-te'],['mwanafunzi','student','mwa-na-FUN-zi'],['saa','hour','sa-a'],['ng\'ombe','cow','NG\'O-mbe']],
+ tip:'If you can say the syllables of a word, you can say the word.'},
+{t:'2. Words are built from pieces',idea:'In English we add separate words: "I will read". Swahili glues the pieces together into ONE word: nitasoma. Learning Swahili is mostly learning these little pieces and the order they go in.',
+ steps:['A verb = WHO + WHEN + (WHAT, optional) + ACTION.','ni (I) + ta (will) + soma (read) = nitasoma, "I will read".','Change one piece and the meaning changes: tu (we) + ta + soma = tutasoma, "we will read". ni + li (past) + soma = nilisoma, "I read (yesterday)".','So when you meet a long word, cut it into pieces from the left.'],
+ tbl:{h:['Who','When','Action','Word','Meaning'],r:[['ni','na','soma','ninasoma','I read / am reading'],['u','li','soma','ulisoma','you read (past)'],['a','ta','soma','atasoma','he / she will read'],['tu','me','soma','tumesoma','we have read']]},
+ ex:[['Ninasoma.','I am reading.','ni + na + soma'],['Tutasoma kesho.','We will read tomorrow.','tu + ta + soma'],['Alisoma jana.','She read yesterday.','a + li + soma']],
+ tip:'Read a verb like a little train: the first wagon says who, the second says when, the last one says what action.'},
+{t:'3. Nouns live in classes',idea:'Every Swahili noun belongs to a group called a class. You can often see the class from the first letters of the word: m- for people, ki- for many things, and so on. The class decides how the word makes its plural AND how other words agree with it.',
+ steps:['Plural = change the beginning, not the end: mtu (person) → watu (people), kitabu (book) → vitabu (books).','Words that describe the noun copy its beginning: kitabu kizuri (a good book), vitabu vizuri (good books).','Even the verb copies it: kitabu kiko mezani (the book is on the table), vitabu viko mezani.','You don\'t need all classes at once. Start with the people class (m-/wa-) and the thing class (ki-/vi-).'],
+ tbl:{h:['Class','Singular','Plural','Typical words'],r:[['M-WA','mtu','watu','people'],['M-MI','mti','miti','trees, plants, body parts'],['KI-VI','kitabu','vitabu','things, tools, languages'],['JI-MA','jicho','macho','many objects, some fruits'],['N','nyumba','nyumba','animals, loanwords (same in plural)'],['U','uhuru','—','ideas, qualities']]},
+ ex:[['mtoto mdogo','a small child','m + toto, m + dogo'],['watoto wadogo','small children','wa + toto, wa + dogo'],['kitabu kizuri','a good book','ki + tabu, ki + zuri']],
+ tip:'Think of each class as a team with its own shirt colour. Every word that talks about the noun has to wear the same shirt.'},
+{t:'4. Word order and questions',idea:'The basic order is the same as in English: Subject – Verb – Object. But adjectives and "my / your" come AFTER the noun, and a question keeps the normal order.',
+ steps:['Subject – Verb – Object: Amina anapika chakula (Amina is cooking food).','Describing words go after the noun: nyumba kubwa (a big house), rafiki yangu (my friend).','Yes/no question: same sentence, raise your voice at the end, or start with Je: Je, unasoma? (Are you studying?)','Question words usually stay where the answer would be, often at the end: Unaishi wapi? (You live where?)'],
+ ex:[['Amina anapika chakula.','Amina is cooking food.','Subject + verb + object'],['nyumba kubwa','a big house','noun + adjective'],['Je, unasoma?','Are you studying?','Je + normal sentence'],['Unaishi wapi?','Where do you live?','verb + question word']],
+ warn:['"kubwa nyumba" ✗ → nyumba kubwa ✓ (the adjective comes after).','"Wapi unaishi?" is understood but sounds unnatural → Unaishi wapi? ✓'],
+ tip:'In Swahili the important word comes first, and the details follow it.'}];
+
+const G1={
+1:[{t:'Greetings come in pairs',idea:'A Swahili greeting is a little ritual: each question has an expected answer, a bit like "How do you do?" in English. You don\'t need to think about grammar here, just learn each question together with its answer.',
+ steps:['Habari? literally means "news?". Answer with a positive word: nzuri (good), salama (peaceful), njema (fine). Even if your day is bad, the first answer is positive; you explain the problem after.','Make it more precise with "news of" + time: Habari za asubuhi? (morning), za mchana? (afternoon), za jioni? (evening).','Hujambo? means "you have no problem?". So the answer is "I have no problem": Sijambo. Notice hu- (you) becomes si- (I).','For a group, the pieces change to the plural: Hamjambo? (you all) → Hatujambo (we).','Shikamoo is the respectful greeting for an older person. They answer Marahaba. Never answer shikamoo with shikamoo.'],
+ tbl:{h:['Greeting','Answer','When'],r:[['Habari?','Nzuri / Salama','Anyone, any time'],['Hujambo?','Sijambo','One person'],['Hamjambo?','Hatujambo','A group'],['Shikamoo','Marahaba','To an elder'],['Mambo?','Poa / Safi','Friends, informal']]},
+ ex:[['Habari za asubuhi? Nzuri sana.','Good morning! Very well.','habari za + time; nzuri + sana (very)'],['Hujambo, mwalimu? Sijambo.','How are you, teacher? I\'m fine.','hu (you) → si (I)'],['Shikamoo, bibi. Marahaba.','Respectful greeting, grandma. Reply.','for elders'],['Mambo? Poa!','What\'s up? Cool!','informal']],
+ warn:['Answering "Habari?" with "Mbaya" (bad) sounds rude at first. Say "Nzuri, lakini..." (fine, but...) and then explain.','"Hujambo?" → "Hujambo" ✗. Answer "Sijambo" ✓: you are talking about yourself.'],
+ tip:'Learn greetings like a dance: one step from the other person, one step back from you.'},
+ {t:'Introducing yourself: ni, "is / am / are"',idea:'To say who you are, Swahili uses the little word ni. It is the same for every person: I am, you are, he is... all use ni. That makes it much easier than English "to be".',
+ steps:['Name: Jina langu ni Amina. Word by word: "name my is Amina". (Notice: "my" comes after the noun.)','What you are: Mimi ni mwanafunzi (I am a student). The word mimi (I) can be dropped: Ni mwanafunzi.','Where from: Ninatoka Morocco. Here we use a verb: ni (I) + na (now) + toka (come from).','Where you live: Ninaishi Ben Guerir. Same building blocks: ni + na + ishi (live).','Age: Nina miaka ishirini. Swahili says "I have twenty years", like French "j\'ai vingt ans".'],
+ tbl:{h:['Swahili','Pieces','English'],r:[['Jina langu ni ...','name + my + is','My name is ...'],['Mimi ni ...','I + am','I am ...'],['Ninatoka ...','ni + na + toka','I come from ...'],['Ninaishi ...','ni + na + ishi','I live in ...'],['Nina miaka ...','nina (I have) + years','I am ... years old']]},
+ ex:[['Jina langu ni Amina.','My name is Amina.','jina + langu + ni'],['Ninatoka Morocco.','I come from Morocco.','ni + na + toka'],['Ninaishi Ben Guerir.','I live in Ben Guerir.','ni + na + ishi'],['Mimi ni mwanafunzi.','I am a student.','mimi + ni'],['Nina miaka ishirini.','I am twenty years old.','nina + miaka + 20']],
+ warn:['"Mimi niko mwanafunzi" ✗ → Mimi ni mwanafunzi ✓. -ko is for WHERE you are, ni is for WHAT you are.','"Mimi ninatoka..." is fine, but mimi is extra: the ni- inside the verb already says "I".'],
+ tip:'ni = "is" for everybody. If you can say "Mimi ni...", you can introduce anyone: Yeye ni..., Sisi ni...'},
+ {t:'Asking questions',idea:'Making a question in Swahili does not change the word order. You either add a question word where the answer would go, or you just change your intonation.',
+ steps:['Yes/no question: say the normal sentence with a rising voice, or put Je, at the start. Unaelewa. (You understand.) → Je, unaelewa? (Do you understand?)','Question words go where the answer will be. The answer "Rabat" comes after the verb in "Ninatoka Rabat", so the question is Unatoka wapi?','Learn the six question words: nani (who), nini (what), wapi (where), lini (when), kwa nini (why), gani (which, what kind).','gani comes after a noun: kitabu gani? (which book?), saa ngapi? (what time? lit. how many hours?).'],
+ tbl:{h:['Question word','Meaning','Example'],r:[['nani?','who?','Jina lako ni nani?'],['nini?','what?','Unasoma nini?'],['wapi?','where?','Unatoka wapi?'],['lini?','when?','Utarudi lini?'],['kwa nini?','why?','Kwa nini unacheka?'],['gani?','which?','Unapenda chakula gani?']]},
+ ex:[['Jina lako ni nani?','What is your name?','"your name is who?"'],['Unatoka wapi?','Where are you from?','u + na + toka + wapi'],['Unasoma nini?','What do you study?','u + na + soma + nini'],['Je, unaelewa?','Do you understand?','Je + sentence']],
+ warn:['"Nini jina lako?" ✗ → Jina lako ni nani? ✓ Swahili asks "who" for names.','"Wapi unatoka?" is understood but sounds foreign → Unatoka wapi? ✓'],
+ tip:'To make a question, first say the answer sentence, then replace the answer with the question word.'}],
+
+2:[{t:'Counting: the numbers are built like Lego',idea:'You only need to learn 1–10, the tens and a few big words. Everything else is built with na (and).',
+ steps:['Learn 1–10 by heart: moja, mbili, tatu, nne, tano, sita, saba, nane, tisa, kumi.','11–19 = ten AND one, ten AND two: kumi na moja (11), kumi na tisa (19).','The tens are separate words: ishirini (20), thelathini (30), arobaini (40), hamsini (50), sitini (60), sabini (70), themanini (80), tisini (90). Many come from Arabic, like the Moroccan Darija words.','Hundreds and thousands go FIRST and the number of them comes AFTER: mia mbili = "hundred two" = 200; elfu tatu = 3,000.','Join everything with na: mia tatu na ishirini na tano = 325.'],
+ tbl:{h:['Number','Swahili','Built as'],r:[['13','kumi na tatu','10 + 3'],['47','arobaini na saba','40 + 7'],['200','mia mbili','hundred × 2'],['350','mia tatu na hamsini','300 + 50'],['1,500','elfu moja, mia tano','1,000 + 500'],['2,025','elfu mbili na ishirini na tano','2,000 + 25']]},
+ ex:[['kumi na tano','15','kumi + na + tano'],['ishirini na tatu','23','ishirini + na + tatu'],['mia mbili','200','mia + mbili'],['elfu moja na mia tano','1,500','elfu moja + na + mia tano']],
+ warn:['"mbili mia" ✗ → mia mbili ✓: the word "hundred" comes first.','When you count people, the number changes its start: watu wawili (two people), not "watu mbili". You will see this with noun classes.'],
+ tip:'Big unit first, then how many: mia mbili, elfu tatu. Like reading a price tag from left to right.'},
+ {t:'Telling the time: start the day at sunrise',idea:'In East Africa the day starts at sunrise, around 7 a.m. So the first hour of the day, 7 a.m., is called saa moja, "hour one". This is the biggest surprise for learners, but the rule is very simple.',
+ steps:['Take the European time and subtract 6: 9:00 → 9 − 6 = 3 → saa tatu.','If you get 0 or less, use 12-hour time first: 19:00 is 7 p.m. → 7 − 6 = 1 → saa moja (usiku).','Add the part of the day so people know if it is morning or night: asubuhi (morning), mchana (midday), alasiri (afternoon), jioni (evening), usiku (night).','Minutes: na robo (and a quarter, :15), na nusu (and a half, :30), kasoro robo (minus a quarter, :45), na dakika kumi (and ten minutes).','For :45 you go to the NEXT hour and subtract: 9:45 = 10 − 15 min → saa nne kasoro robo.'],
+ tbl:{h:['European','− 6','Swahili'],r:[['7:00','1','saa moja asubuhi'],['8:30','2','saa mbili na nusu asubuhi'],['12:00','6','saa sita mchana'],['13:15','7','saa saba na robo mchana'],['18:00','12','saa kumi na mbili jioni'],['21:45','10 − ¼','saa nne kasoro robo usiku']]},
+ ex:[['Ni saa ngapi?','What time is it?','"it is how many hours?"'],['Ni saa mbili na nusu asubuhi.','It is 8:30 in the morning.','8 − 6 = 2'],['Saa saba mchana.','1 p.m.','13 − 6 = 7'],['Saa nne kasoro robo usiku.','9:45 p.m.','22 − 6 = 4, minus a quarter'],['Saa kumi na mbili asubuhi.','6 a.m.','6 + 12 − 6 = 12']],
+ warn:['"saa nane" for 8 a.m. ✗ (that is 2 p.m.!) → saa mbili asubuhi ✓.','Don\'t forget the part of the day: saa moja can be 7 a.m. or 7 p.m.'],
+ tip:'Look at a clock and read the number on the OPPOSITE side: at 9 the opposite is 3, so 9 o\'clock is saa tatu. It works for every hour.'},
+ {t:'Days of the week: count from Saturday',idea:'Five day names are built from Juma (week) + a number. The counting starts on Saturday, after Friday prayers.',
+ steps:['Jumamosi = Saturday (day 1, mosi = one), Jumapili = Sunday (day 2, pili), Jumatatu = Monday (3), Jumanne = Tuesday (4), Jumatano = Wednesday (5).','The last two come from Arabic: Alhamisi = Thursday (the fifth), Ijumaa = Friday (the gathering day).','Time words: leo (today), jana (yesterday), kesho (tomorrow), juzi (the day before yesterday), kesho kutwa (the day after tomorrow).','They go at the start or the end of the sentence: Leo ni Jumatatu / Ninapumzika Jumapili.'],
+ tbl:{h:['Day','Built as','English'],r:[['Jumamosi','week + 1','Saturday'],['Jumapili','week + 2','Sunday'],['Jumatatu','week + 3','Monday'],['Jumanne','week + 4','Tuesday'],['Jumatano','week + 5','Wednesday'],['Alhamisi','Arabic','Thursday'],['Ijumaa','Arabic','Friday']]},
+ ex:[['Leo ni Jumatatu.','Today is Monday.','leo + ni + day'],['Kesho ni Jumanne.','Tomorrow is Tuesday.','kesho + ni + day'],['Ninapumzika Jumapili.','I rest on Sunday.','no word for "on"']],
+ warn:['Jumatatu is Monday, not Wednesday, even though tatu = 3. Count from Saturday!','No "on" before days: "katika Jumapili" ✗ → Jumapili ✓.'],
+ tip:'Jumamosi + 2 = Jumatatu (Monday). The number in the name = how many days since Friday.'}],
+
+3:[{t:'The present tense: who + na + action',idea:'Every Swahili verb is a little train of pieces. For the present tense ("I read / I am reading") the train has three wagons: WHO, then na (now), then the ACTION.',
+ steps:['Start from the dictionary form, the infinitive with ku-: kusoma (to read).','Remove ku- to get the stem: soma.','Choose the person piece: ni (I), u (you), a (he/she), tu (we), m (you all), wa (they).','Put na in the middle: ni + na + soma = ninasoma.','The same -na- also covers "I am reading right now". Swahili does not separate the two.'],
+ tbl:{h:['Person','Piece','+ na + soma','English'],r:[['mimi','ni','ninasoma','I read'],['wewe','u','unasoma','you read'],['yeye','a','anasoma','he / she reads'],['sisi','tu','tunasoma','we read'],['ninyi','m','mnasoma','you (all) read'],['wao','wa','wanasoma','they read']]},
+ ex:[['Ninasoma.','I study.','ni + na + soma'],['Unasoma.','You study.','u + na + soma'],['Anasoma.','He / she studies.','a + na + soma'],['Tunasoma.','We study.','tu + na + soma'],['Mnasoma.','You (all) study.','m + na + soma'],['Wanasoma.','They study.','wa + na + soma']],
+ warn:['"Mimi nasoma" is heard in fast speech, but write ninasoma ✓.','"Ninakusoma" ✗: ku- disappears for normal verbs → ninasoma ✓.'],
+ tip:'Who + na + action. Say it aloud: ni-na-soma, u-na-soma, a-na-soma... the rhythm helps you remember.'},
+ {t:'Short verbs keep their ku-',idea:'Some verbs are so short (one syllable after ku-) that they would disappear. So they keep their ku- in most tenses, as if it were part of the stem.',
+ steps:['The short verbs: kula (eat), kunywa (drink), kuja (come), kupa (give), kufa (die).','Normal verb: ku|soma → ninasoma. Short verb: kula → nina + kula = ninakula.','Kwenda (to go) is special: in the present you usually say ninaenda (also ninakwenda).','Verbs starting with a vowel simply join: kuamka (wake up) → ni + na + amka = ninaamka. Keep both a\'s.'],
+ tbl:{h:['Infinitive','Type','I ... (present)'],r:[['kusoma','normal','ninasoma'],['kula','short','ninakula'],['kunywa','short','ninakunywa'],['kuja','short','ninakuja'],['kwenda','special','ninaenda'],['kuamka','vowel','ninaamka']]},
+ ex:[['Ninakula mkate.','I eat bread.','ni + na + kula'],['Anakunywa chai.','She drinks tea.','a + na + kunywa'],['Tunaenda chuoni.','We go to campus.','tu + na + enda'],['Ninaamka saa moja.','I get up at 7.','ni + na + amka']],
+ warn:['"Ninala" ✗ → ninakula ✓ (short verb keeps ku).','"Ninamka" ✗ → ninaamka ✓ (keep both vowels).'],
+ tip:'If the verb without ku- has only one syllable (la, nywa, ja), it\'s too short to stand alone: keep the ku.'},
+ {t:'How often? And in what order?',idea:'To describe a routine you need two things: how often you do something, and the order of actions. Swahili uses simple words placed at the end or the start of the sentence.',
+ steps:['Frequency words usually go at the END: Ninasoma kila siku (I study every day).','From most to least: kila siku (every day) → mara nyingi (often) → wakati mwingine (sometimes) → mara chache (rarely) → kamwe (never).','kamwe (never) needs a NEGATIVE verb: Sitazami TV kamwe (I never watch TV). You will learn the negative in lesson 4.','Order of actions: kwanza (first), kisha / halafu (then), baadaye (later), mwishowe (finally). They go at the START of each part.'],
+ tbl:{h:['Word','Meaning','Where'],r:[['kila siku','every day','end'],['mara nyingi','often','end'],['wakati mwingine','sometimes','start or end'],['mara chache','rarely','end'],['kwanza','first','start'],['kisha / halafu','then','start']]},
+ ex:[['Ninasoma kila siku.','I study every day.','verb + kila siku'],['Ninafanya mazoezi wakati mwingine.','I sometimes exercise.','verb + object + frequency'],['Kwanza ninaoga, kisha ninakunywa chai.','First I shower, then I drink tea.','kwanza ..., kisha ...']],
+ warn:['"Ninatazama TV kamwe" ✗ → Sitazami TV kamwe ✓ (kamwe needs a negative).'],
+ tip:'Tell your morning like a recipe: kwanza..., halafu..., kisha..., mwishowe...'}],
+};
+
+const G2={
+4:[{t:'Five "when" pieces: the tense markers',idea:'You already know the train WHO + na + ACTION. To change the time, you only swap the middle wagon. That middle piece is called the tense marker. There are four you put in the middle, plus one special habit form.',
+ steps:['-na- = now / present: ninasoma (I read, I am reading).','-li- = past, finished at a known time: nilisoma (I read, e.g. yesterday).','-ta- = future: nitasoma (I will read).','-me- = just done / done and it still matters now: nimesoma (I have read).','hu- = habit, "usually". It is special: it replaces BOTH the person and the tense, and is the same for everybody: husoma (I / you / he usually read).'],
+ tbl:{h:['Marker','Time','I read'],r:[['-na-','present','ninasoma'],['-li-','past','nilisoma'],['-ta-','future','nitasoma'],['-me-','perfect (have done)','nimesoma'],['hu-','habit','husoma']]},
+ ex:[['Nilisoma jana.','I studied yesterday.','ni + li + soma'],['Nitasoma kesho.','I will study tomorrow.','ni + ta + soma'],['Nimesoma tayari.','I have already studied.','ni + me + soma'],['Wanafunzi husoma maktabani.','Students usually study in the library.','hu + soma (same for all)']],
+ warn:['"Nilihusoma" ✗: hu- never goes with a person piece → husoma ✓.','Short verbs keep ku- in these tenses too: nilikula, nitakula, nimekula.'],
+ tip:'na = Now, li = (it\'s) gone, ta = Tomorrow, me = done (just now). Only the middle wagon changes.'},
+ {t:'Saying "not" in the present',idea:'Swahili has no separate word for "not" with verbs. Instead, three things change inside the verb at the same time. It looks like a lot, but it is always the same three changes.',
+ steps:['Change 1: the person piece becomes its negative version: ni → si, u → hu, a → ha, tu → hatu, m → ham, wa → hawa.','Change 2: remove -na-.','Change 3: change the last letter -a to -i.','Example: ninasoma → si + soma → si + somi = sisomi (I don\'t read).','Verbs that don\'t end in -a (they come from Arabic: kusafiri, kujibu, kusahau) keep their last letter: hasafiri.'],
+ tbl:{h:['Positive','Negative person','Final -a → -i','Negative'],r:[['ninasoma','si','somi','sisomi'],['unasoma','hu','somi','husomi'],['anasoma','ha','somi','hasomi'],['tunasoma','hatu','somi','hatusomi'],['mnasoma','ham','somi','hamsomi'],['wanasoma','hawa','somi','hawasomi']]},
+ ex:[['Sisomi.','I don\'t study.','si + som(a→i)'],['Hufanyi kazi?','Don\'t you work?','hu + fany(a→i)'],['Halali saa nne.','He doesn\'t sleep at 10 p.m.','ha + lal(a→i)'],['Hatuamki mapema.','We don\'t get up early.','hatu + amk(a→i)']],
+ warn:['"Sinasoma" ✗: remove -na- → sisomi ✓.','"Sisoma" ✗: change the ending → sisomi ✓.','Don\'t mix up hu-: in the negative it means "you", in the positive (husoma) it means "habitually".'],
+ tip:'Three changes, always in the same order: new person piece, no na, -a becomes -i.'},
+ {t:'"Not" in the past, future and perfect',idea:'In the other tenses the ending stays -a. Only the person piece and the tense marker change. Each positive marker has a negative partner.',
+ steps:['Past: -li- becomes -ku-. nilisoma → sikusoma (I didn\'t read).','Future: -ta- stays -ta-. nitasoma → sitasoma (I won\'t read).','Perfect: -me- becomes -ja-. nimesoma → sijasoma (I haven\'t read yet). It often goes with bado (still / yet): Bado sijasoma.','Short verbs: sikula (I didn\'t eat), sitakula (I won\'t eat), sijala (I haven\'t eaten). In the present: sili (I don\'t eat). Your course also gives sikuli; ask your teacher which one she expects.'],
+ tbl:{h:['Tense','Positive','Negative','Change'],r:[['present','ninasoma','sisomi','no na, -a → -i'],['past','nilisoma','sikusoma','li → ku'],['future','nitasoma','sitasoma','ta stays'],['perfect','nimesoma','sijasoma','me → ja']]},
+ ex:[['Sikusoma jana.','I didn\'t study yesterday.','si + ku + soma'],['Hatasafiri kesho.','She won\'t travel tomorrow.','ha + ta + safiri'],['Bado hawajafika.','They haven\'t arrived yet.','hawa + ja + fika'],['Hatukula nyama.','We didn\'t eat meat.','hatu + ku + la']],
+ warn:['"Sikusomi" ✗: in the past the ending stays -a → sikusoma ✓.','"Sijasoma bado" is fine, but bado usually comes first: Bado sijasoma.'],
+ tip:'Negative partners: li ↔ ku, ta ↔ ta, me ↔ ja. Only the present changes its ending.'}],
+
+5:[{t:'"My, your, his": the possessives',idea:'"My" in Swahili comes AFTER the noun and has two parts: a beginning that agrees with the noun, and an ending that says whose it is.',
+ steps:['The endings: -angu (my), -ako (your), -ake (his / her), -etu (our), -enu (your, plural), -ao (their).','The beginning copies the noun\'s class: kitabu → ch + angu = changu; vitabu → vy + angu = vyangu; mti → w + angu = wangu; nyumba → y + angu = yangu.','People and family words (mama, baba, kaka, rafiki) take y- in the singular and z- in the plural: mama yangu, rafiki zangu (my friends).','Put it after the noun: kitabu changu = "book my".'],
+ tbl:{h:['Noun','my','your','his / her','our'],r:[['kitabu (KI)','changu','chako','chake','chetu'],['vitabu (VI)','vyangu','vyako','vyake','vyetu'],['nyumba (N)','yangu','yako','yake','yetu'],['mti (M)','wangu','wako','wake','wetu'],['mama (family)','yangu','yako','yake','yetu']]},
+ ex:[['Huyu ni mama yangu.','This is my mother.','mama + y + angu'],['Kaka yake ni mwalimu.','His brother is a teacher.','kaka + y + ake'],['Kitabu changu kiko mezani.','My book is on the table.','ki → ch + angu'],['Nyumba yetu ni kubwa.','Our house is big.','nyumba + y + etu']],
+ warn:['"yangu kitabu" ✗ → kitabu changu ✓ (after the noun, and it agrees).','"kitabu yangu" ✗ → kitabu changu ✓.'],
+ tip:'Say "-angu" and put the noun\'s first sound in front: KItabu → CHangu, VItabu → VYangu.'},
+ {t:'"In, at, on": just add -ni',idea:'Instead of a word like "in" or "at", Swahili usually adds -ni to the END of the place.',
+ steps:['nyumba (house) → nyumbani (at home), meza (table) → mezani (on the table), jiko (kitchen) → jikoni (in the kitchen).','It works with almost any place noun: darasa → darasani (in class), kitanda → kitandani (in bed).','-ni already means "in / at", so don\'t add katika too.','Names of cities and countries don\'t take -ni: Ninaishi Rabat.'],
+ tbl:{h:['Noun','+ ni','Meaning'],r:[['nyumba','nyumbani','at home'],['meza','mezani','on the table'],['jiko','jikoni','in the kitchen'],['soko','sokoni','at the market'],['chuo','chuoni','at campus']]},
+ ex:[['Mama yuko jikoni.','Mum is in the kitchen.','jiko + ni'],['Watoto wako bustanini.','The children are in the garden.','bustani + ni'],['Ufunguo uko mezani.','The key is on the table.','meza + ni']],
+ warn:['"katika sokoni" ✗ → sokoni ✓ or katika soko ✓.','"Rabatini" ✗ → Rabat ✓ (no -ni on place names).'],
+ tip:'-ni is a tiny "in" glued to the end of the word.'},
+ {t:'Where is it? -ko, -po, -mo',idea:'To say where something IS, Swahili uses a small word made of the noun\'s class piece + -ko, -po or -mo. -ko is the general one; use it when in doubt.',
+ steps:['-ko = somewhere, in general: Niko nyumbani (I\'m at home).','-po = at a precise spot, or "present, here": Baba yupo? (Is Dad here?)','-mo = inside: Simu imo mfukoni (the phone is in the pocket).','The first part agrees with WHO is there. People: niko, uko, yuko, tuko, mko, wako.','Things use their class: kitabu kiko, vitabu viko, nyumba iko, mti uko.','Negative: siko, huko, hayuko, hatuko, hamko, hawako.'],
+ tbl:{h:['Who / what','is (general)','is not'],r:[['mimi','niko','siko'],['wewe','uko','huko'],['yeye','yuko','hayuko'],['sisi','tuko','hatuko'],['wao','wako','hawako'],['kitabu','kiko','hakiko']]},
+ ex:[['Uko wapi? Niko nyumbani.','Where are you? I\'m at home.','u + ko / ni + ko'],['Baba yupo?','Is Dad here?','yu + po'],['Simu imo mfukoni.','The phone is in the pocket.','i + mo']],
+ warn:['"Mimi ni nyumbani" ✗ → Niko nyumbani ✓. ni = what you are, -ko = where you are.','For "he / she", the piece is yu-, not a-: yuko ✓, "ako" ✗.'],
+ tip:'WHAT you are → ni. WHERE you are → -ko.'}],
+
+6:[{t:'Hungry, thirsty, full: "to have" instead of "to be"',idea:'Where English says "I AM hungry", Swahili says "I HAVE hunger". This uses nina (I have), which you already met with age.',
+ steps:['nina = I have, una = you have, ana = he/she has, tuna, mna, wana.','Nina njaa = I am hungry. Nina kiu = I am thirsty.','Negative: sina (I don\'t have), huna, hana, hatuna, hamna, hawana. Sina njaa = I\'m not hungry.','"I am full" is a finished change, so it uses -me-: Nimeshiba.'],
+ tbl:{h:['Swahili','Literally','English'],r:[['Nina njaa','I have hunger','I\'m hungry'],['Nina kiu','I have thirst','I\'m thirsty'],['Sina njaa','I don\'t have hunger','I\'m not hungry'],['Nimeshiba','I have become full','I\'m full']]},
+ ex:[['Nina njaa sana.','I\'m very hungry.','nina + njaa'],['Una kiu?','Are you thirsty?','una + kiu'],['Nimeshiba, asante.','I\'m full, thank you.','ni + me + shiba']],
+ warn:['"Mimi ni njaa" ✗ → Nina njaa ✓.'],
+ tip:'Swahili "has" its feelings: hunger, thirst, joy (furaha), even age (miaka).'},
+ {t:'Object pieces: "it", "him", "them" inside the verb',idea:'Instead of saying "I like it" with a separate word "it", Swahili puts a small object piece INSIDE the verb, right before the action. The train gets a 4th wagon: WHO + WHEN + WHAT + ACTION.',
+ steps:['ni (I) + na (now) + ki (it) + penda (like) = ninakipenda (I like it).','The object piece agrees with the noun you mean: chakula (KI) → ki, chai (N) → i, ndizi plural (N) → zi, mkate (M) → u, embe (JI) → li.','People: m / mw (him, her), wa (them), ku (you), ni (me), tu (us).','You may still say the noun after the verb: Ninakipenda chakula hiki (I like this food).'],
+ tbl:{h:['Noun','Object piece','I like it / them'],r:[['chakula','-ki-','ninakipenda'],['chai','-i-','ninaipenda'],['ndizi (pl.)','-zi-','ninazipenda'],['mkate','-u-','ninaupenda'],['mama (person)','-m-','ninampenda'],['watoto','-wa-','ninawapenda']]},
+ ex:[['Ninakipenda chakula hiki.','I love this food.','ni + na + ki + penda'],['Ninaipenda chai.','I love tea.','ni + na + i + penda'],['Ninazipenda ndizi.','I love bananas.','ni + na + zi + penda'],['Ninampenda mama yangu.','I love my mother.','ni + na + m + penda']],
+ warn:['"Ninapenda yeye" sounds foreign → Ninampenda ✓.','The object piece goes AFTER the tense: ni-na-ki-penda, never "ni-ki-na-penda".'],
+ tip:'WHO + WHEN + WHAT + ACTION: the object always sits just before the action.'},
+ {t:'Shopping: asking and ordering',idea:'At the market you need three things: asking the price, asking for something, and bargaining. The "give me" form is a simple command.',
+ steps:['Price: Bei gani? (what price?) or Ni shilingi ngapi? (how many shillings?).','Ask for something with a command + object piece "me": Nipe = ni (me) + pe (give, from kupa) → "give me".','Bargain: Punguza bei (lower the price). Punguza is the bare stem, which is how a command is made.','Amounts: kilo moja (1 kg), nusu kilo (half a kilo), kilo mbili za nyanya (2 kg of tomatoes).'],
+ ex:[['Ndizi ni bei gani?','How much are the bananas?','noun + ni + bei gani'],['Nipe kilo mbili za nyanya.','Give me two kilos of tomatoes.','ni + pe'],['Ni ghali sana! Punguza bei.','It\'s very expensive! Lower the price.','command = stem'],['Nitachukua hii.','I\'ll take this one.','ni + ta + chukua']],
+ tip:'A command is just the bare stem: soma! (read!), punguza! (reduce!). Add tafadhali to be polite.'}],
+
+7:[{t:'Noun classes: the team rule',idea:'This is the most important idea in Swahili. Every noun belongs to a team (a class). The team decides 1) how to make the plural and 2) which piece other words must copy. You don\'t learn rules for each word: you learn the teams.',
+ steps:['Look at the beginning of the noun: m-/mw- (person or tree), ki-/ch- (thing), no prefix or ji- (JI-MA), n-/m-/ny- or nothing (N class).','Plural = swap the beginning: mtu → watu, mti → miti, kitabu → vitabu, jicho → macho, gari → magari. N-class words don\'t change: nyumba → nyumba.','The meaning helps: people are almost always M-WA, trees and body parts are often M-MI, tools and languages are KI-VI, animals and borrowed words are N.','Every word that refers to the noun (adjective, verb, "my", "this") must copy the team\'s piece.'],
+ tbl:{h:['Class','Singular → plural','Adjective -zuri','Verb piece'],r:[['M-WA','mtu → watu','mzuri / wazuri','a- / wa-'],['M-MI','mti → miti','mzuri / mizuri','u- / i-'],['KI-VI','kitabu → vitabu','kizuri / vizuri','ki- / vi-'],['JI-MA','jicho → macho','zuri / mazuri','li- / ya-'],['N','nyumba → nyumba','nzuri / nzuri','i- / zi-']]},
+ ex:[['mtu mzuri, watu wazuri','a good person, good people','m / wa'],['mti mrefu, miti mirefu','a tall tree, tall trees','m / mi'],['kitabu kizuri, vitabu vizuri','a good book, good books','ki / vi'],['jicho zuri, macho mazuri','a beautiful eye, beautiful eyes','– / ma'],['nyumba nzuri','a nice house (or houses)','n / n']],
+ warn:['"watoto mzuri" ✗ → watoto wazuri ✓ (plural team piece).','"kitabu mzuri" ✗ → kitabu kizuri ✓.'],
+ tip:'Find the noun, look at its first letters, then copy them onto every word that talks about it.'},
+ {t:'Adjectives copy the noun',idea:'An adjective is a stem like -refu (tall). On its own it can\'t be used: it needs the noun\'s class piece in front.',
+ steps:['Take the stem: -refu (tall, long).','Look at the noun\'s class and put its adjective piece in front: mtu mrefu, watu warefu, kitabu kirefu, nyumba ndefu.','Before a vowel the piece changes shape: m- becomes mw-: mwanafunzi mwerevu (a clever student); ki- becomes ch-: chakula chema.','In the N class, n- changes with the sound: nzuri, ndefu, mbaya, and sometimes nothing: kubwa, fupi.','A few adjectives never change: safi (clean), ghali (expensive), rahisi (cheap). They come from Arabic.'],
+ tbl:{h:['Noun','-refu','-kubwa','-zuri'],r:[['mtu / watu','mrefu / warefu','mkubwa / wakubwa','mzuri / wazuri'],['kitabu / vitabu','kirefu / virefu','kikubwa / vikubwa','kizuri / vizuri'],['jicho / macho','refu / marefu','kubwa / makubwa','zuri / mazuri'],['nyumba','ndefu','kubwa','nzuri']]},
+ ex:[['Mwalimu wetu ni mkali.','Our teacher is strict.','m + kali'],['Ana nywele ndefu.','She has long hair.','N class: ndefu'],['Ana macho makubwa.','He has big eyes.','ma + kubwa'],['Wanafunzi ni waerevu.','The students are clever.','wa + erevu']],
+ warn:['"nyumba nrefu" ✗ → nyumba ndefu ✓ (irregular).','"kitabu ghali" ✓ but "kitabu kighali" ✗: Arabic adjectives don\'t take a piece.'],
+ tip:'An adjective is a hat: it must wear the same team colour as its noun.'},
+ {t:'Comparing: kuliko and kama',idea:'Swahili has no "-er" or "-est" endings. You keep the normal adjective and add kuliko (than) or kama (like / as).',
+ steps:['Comparative: X ni + adjective + kuliko Y. Amina ni mrefu kuliko Omar (Amina is taller than Omar).','Superlative: compare with everyone: kuliko wote (than all people). For things, wote changes with the class: kuliko vyote (KI-VI), kuliko yote (N).','Equal: kama (like): Ni mrefu kama wewe (as tall as you). Not as...as: si ... kama.','The adjective still agrees with the first noun.'],
+ tbl:{h:['Meaning','Pattern'],r:[['taller than','mrefu kuliko ...'],['the tallest (people)','mrefu kuliko wote'],['the biggest (books)','kikubwa kuliko vyote'],['as tall as','mrefu kama ...'],['not as tall as','si mrefu kama ...']]},
+ ex:[['Amina ni mrefu kuliko Omar.','Amina is taller than Omar.','adjective + kuliko'],['Yeye ni mwerevu kuliko wote.','He is the cleverest of all.','kuliko wote'],['Mimi ni mfupi kama dada yangu.','I am as short as my sister.','kama = as']],
+ warn:['"zaidi mrefu" ✗ → mrefu kuliko ✓ (zaidi = more, used with a different pattern).'],
+ tip:'kuliko = "than". Add wote / vyote = "than all" and you get "the most".'},
+ {t:'Being = having (-na-)',idea:'Many states that English describes with "to be" are described in Swahili as "having" something.',
+ steps:['nina (I have), una, ana, tuna, mna, wana.','Ana furaha = he is happy (has joy). Ana nguvu = he is strong (has strength).','Negative: sina, huna, hana, hatuna, hamna, hawana.','"With" a quality inside a description uses mwenye: mtu mwenye nywele ndefu (a person with long hair).'],
+ ex:[['Nina furaha.','I am happy.','nina + furaha'],['Hana nguvu.','He has no strength.','hana + nguvu'],['Wana ujasiri.','They are brave.','wana + ujasiri']],
+ tip:'When you can\'t find an adjective, look for a noun: happy = joy, strong = strength.'}],
+
+8:[{t:'Feelings: "I feel" and "I am"',idea:'You can express a feeling in three ways. Choose the one that matches the word you know.',
+ steps:['With a noun: Ninajisikia + noun → Ninajisikia furaha (I feel happy). -jisikia = to feel oneself (ji = oneself).','With "have": Nina furaha (I have joy), Nina hofu (I have fear).','With a verb in -me-: a change that has happened: Nimechoka (I have become tired), Nimefurahi (I\'m glad), Nimekasirika (I\'m angry).','To ask: Unajisikiaje? The -je at the end means "how?".'],
+ tbl:{h:['Way','Example','English'],r:[['jisikia + noun','Ninajisikia huzuni','I feel sad'],['nina + noun','Nina hofu','I\'m afraid'],['-me- verb','Nimechoka','I\'m tired'],['question','Unajisikiaje?','How do you feel?']]},
+ ex:[['Unajisikiaje leo?','How do you feel today?','u + na + jisikia + je'],['Ninajisikia huzuni kidogo.','I feel a little sad.','ni + na + jisikia'],['Nimechoka sana.','I\'m very tired.','ni + me + choka'],['Ninaogopa!','I\'m scared!','ni + na + ogopa']],
+ warn:['"Mimi ni furaha" ✗ → Nina furaha ✓ or Ninajisikia furaha ✓.'],
+ tip:'-je at the end of a verb = "how?": Unajisikiaje? Inaitwaje? (What is it called?)'},
+ {t:'The weather: "there is"',idea:'Weather is described with kuna (there is). Rain is the exception: it is a thing that "falls".',
+ steps:['Kuna + noun: Kuna jua (there is sun = it\'s sunny), Kuna upepo (windy), Kuna baridi (cold), Kuna joto (hot).','Rain: Mvua inanyesha (rain is falling). Mvua is N class, so the verb starts with i-. You can just say Inanyesha.','Ask: Hali ya hewa ikoje? (What is the weather like?), literally "the state of the air is how?".','Negative: Hakuna mvua (there is no rain).'],
+ ex:[['Kuna jua kali leo.','It\'s very sunny today.','kuna + jua'],['Mvua inanyesha.','It\'s raining.','mvua → i + na + nyesha'],['Kuna mawingu na upepo.','It\'s cloudy and windy.','kuna + nouns'],['Hali ya hewa ikoje?','What\'s the weather like?','i + ko + je']],
+ warn:['"Ni jua" ✗ → Kuna jua ✓.'],
+ tip:'Weather = kuna + noun. Rain = mvua inanyesha.'},
+ {t:'Giving reasons: because, so, although',idea:'Three small connectors let you join two ideas logically. Each has its own place.',
+ steps:['kwa sababu (because) introduces the reason: Nina furaha kwa sababu kuna jua.','kwa hiyo (so, therefore) introduces the result: Inanyesha, kwa hiyo nitabeba mwavuli.','ingawa (although) starts the sentence with the surprising fact: Ingawa kuna baridi, ninajisikia vizuri.','Test: reason → kwa sababu; consequence → kwa hiyo; contrast → ingawa.'],
+ tbl:{h:['Connector','Links','Example'],r:[['kwa sababu','result ← reason','... kwa sababu kuna jua'],['kwa hiyo','reason → result','..., kwa hiyo nitabeba mwavuli'],['ingawa','contrast','Ingawa kuna baridi, ...']]},
+ ex:[['Nina furaha kwa sababu kuna jua.','I\'m happy because it\'s sunny.','result + kwa sababu + reason'],['Inanyesha, kwa hiyo nitabeba mwavuli.','It\'s raining, so I\'ll take an umbrella.','reason + kwa hiyo + result'],['Ingawa kuna baridi, ninajisikia vizuri.','Although it\'s cold, I feel good.','ingawa + contrast']],
+ tip:'kwa sababu looks back (why?), kwa hiyo looks forward (so what?).'}]
+};
+
+const G3={
+9:[{t:'Like, want, can + a second verb',idea:'When two verbs follow each other ("I like to dance"), only the FIRST one is conjugated. The second one stays in its dictionary form, with ku-.',
+ steps:['Conjugate the first verb normally: ni + na + penda = ninapenda (I like).','Add the second verb with ku-: kucheza (to play).','Together: Ninapenda kucheza (I like to play / I like playing).','The three most useful first verbs: -penda (like, love), -taka (want), -weza (can, be able to).','This works in every tense: Nilitaka kucheza (I wanted to play), Nitaweza kuja (I will be able to come).'],
+ tbl:{h:['First verb (conjugated)','Second verb (ku-)','English'],r:[['ninapenda','kusoma','I like reading'],['anataka','kujifunza','she wants to learn'],['tunaweza','kucheza','we can play'],['nilitaka','kwenda','I wanted to go']]},
+ ex:[['Ninapenda kusoma vitabu.','I like reading books.','ni+na+penda + kusoma'],['Anataka kujifunza gitaa.','She wants to learn the guitar.','a+na+taka + kujifunza'],['Tunaweza kucheza mpira.','We can play football.','tu+na+weza + kucheza']],
+ warn:['"Ninaweza ninaogelea" ✗ → Ninaweza kuogelea ✓ (only one conjugated verb).','"Ninaweza ogelea" ✗ → keep the ku- ✓.'],
+ tip:'One verb does the work (who + when), the other one just names the activity (ku-).'},
+ {t:'"I can\'t", "I don\'t want"',idea:'The first verb follows the normal negative present rule from lesson 4. The second verb does not change.',
+ steps:['Negative person piece + stem, final -a → -i: siwezi (I can\'t), sitaki (I don\'t want), sipendi (I don\'t like).','He / she: hawezi, hataki, hapendi. We: hatuwezi, hatutaki, hatupendi.','Then the second verb with ku-: Siwezi kuimba (I can\'t sing).'],
+ tbl:{h:['Person','can\'t','don\'t want','don\'t like'],r:[['mimi','siwezi','sitaki','sipendi'],['wewe','huwezi','hutaki','hupendi'],['yeye','hawezi','hataki','hapendi'],['sisi','hatuwezi','hatutaki','hatupendi'],['wao','hawawezi','hawataki','hawapendi']]},
+ ex:[['Siwezi kuimba!','I can\'t sing!','si + wez(i) + kuimba'],['Hapendi kupika.','He doesn\'t like cooking.','ha + pend(i) + kupika'],['Hatutaki kwenda sasa.','We don\'t want to go now.','hatu + tak(i) + kwenda']],
+ warn:['"Siwezi kuimbi" ✗: only the first verb changes → siwezi kuimba ✓.'],
+ tip:'Negate the boss verb, leave the ku- verb alone.'},
+ {t:'Going somewhere to do something',idea:'"I want to go to the beach to swim" is just a chain: first verb + kwenda + place + activity with ku-.',
+ steps:['Start with your first verb: Ninapenda (I like).','Add kwenda (to go) and the place, often with -ni: kwenda pwani, kwenda uwanjani.','Add the activity with ku-: kuogelea. No word for "to / in order to" is needed.','Result: Ninapenda kwenda pwani kuogelea.'],
+ ex:[['Ninapenda kwenda pwani kuogelea.','I like going to the beach to swim.','verb + kwenda + place + ku-verb'],['Tunataka kwenda sinema kutazama filamu.','We want to go to the cinema to watch a film.','verb + kwenda + place + ku-verb']],
+ tip:'Each ku- verb is a new step of the plan: go, then swim.'}],
+
+10:[{t:'The future: -ta-',idea:'The future is the easiest tense: just put -ta- in the middle wagon.',
+ steps:['Person + ta + stem: ni + ta + safiri = nitasafiri (I will travel).','Short verbs keep ku-: nitakula, nitakunywa, nitakuja. Kwenda: nitaenda (or nitakwenda).','Negative: negative person + ta + stem, no other change: sitasafiri (I won\'t travel), hatutachelewa (we won\'t be late).','Things use their class piece: basi (JI-MA) → litaondoka (it will leave), treni (N) → itaondoka.'],
+ tbl:{h:['Person','will travel','won\'t travel'],r:[['mimi','nitasafiri','sitasafiri'],['wewe','utasafiri','hutasafiri'],['yeye','atasafiri','hatasafiri'],['sisi','tutasafiri','hatutasafiri'],['wao','watasafiri','hawatasafiri']]},
+ ex:[['Nitasafiri kesho asubuhi.','I will travel tomorrow morning.','ni + ta + safiri'],['Basi litaondoka saa mbili.','The bus will leave at 8.','li (basi) + ta + ondoka'],['Hatutachelewa.','We won\'t be late.','hatu + ta + chelewa']],
+ warn:['"Nitasafiri jana" ✗: future with a past word. Use kesho, wiki ijayo, mwaka ujao.'],
+ tip:'ta = Tomorrow. Negative future only changes the person piece.'},
+ {t:'-ki-: "if" or "when"',idea:'Swahili does not need a separate word for "if" or "when" before a verb: it puts -ki- in the tense slot. The -ki- sentence sets the condition, and the main sentence (usually future) says what happens.',
+ steps:['Person + ki + stem: ni + ki + fika = nikifika (if / when I arrive).','Put the -ki- part first, then a comma, then the result: Nikifika, nitakupigia simu (When I arrive, I\'ll call you).','The result is usually in the future (-ta-).','Short verbs drop ku- here: nikila (if I eat), ukija (if you come).','-ki- can also mean "while ...ing" after another verb: Alikuja akiimba (he came singing).'],
+ tbl:{h:['-ki- part','Result','English'],r:[['Nikifika,','nitakupigia simu.','When I arrive, I\'ll call you.'],['Ukichelewa,','utakosa basi.','If you\'re late, you\'ll miss the bus.'],['Tukipotea,','tutauliza njia.','If we get lost, we\'ll ask the way.']]},
+ ex:[['Nikifika Nairobi, nitakupigia simu.','When I arrive in Nairobi, I\'ll call you.','ni + ki + fika, ni + ta + ku + pigia'],['Ukichelewa, utakosa basi.','If you\'re late, you\'ll miss the bus.','u + ki + chelewa'],['Tukipotea, tutauliza njia.','If we get lost, we\'ll ask the way.','tu + ki + potea']],
+ warn:['"Kama nitafika..." is understood, but -ki- is more natural: Nikifika ✓.'],
+ tip:'ki = "if" squeezed into the verb.'},
+ {t:'By bus, by train: kwa',idea:'To say how you travel, put kwa (by, with) before the vehicle. The vehicle itself is a noun, so verbs about it use its class.',
+ steps:['kwa + vehicle: kwa basi, kwa treni, kwa ndege, kwa gari. On foot: kwa miguu ("by legs").','When the vehicle is the subject, the verb takes its class piece: basi (JI-MA) → linaondoka, treni / ndege (N) → inaondoka, gari (JI-MA) → linaenda.'],
+ ex:[['Ninaenda chuoni kwa miguu.','I walk to campus.','kwa + miguu'],['Tutasafiri kwa treni.','We will travel by train.','kwa + treni'],['Basi linaondoka sasa.','The bus is leaving now.','li + na + ondoka']],
+ tip:'kwa = "by means of". Kwa miguu, kwa basi, kwa simu (by phone).'}],
+
+11:[{t:'-li- or -me-? Choosing the right past',idea:'Both talk about something finished. The question is: where is your attention? On WHEN it happened (-li-), or on the RESULT now (-me-)?',
+ steps:['Is there a finished time word (jana, mwaka jana, wakati wa likizo, saa mbili)? → use -li-.','Are you telling a story, one event after another? → use -li- for every verb.','Does the action matter NOW (I\'m back, I\'ve finished, it\'s ready), or do you use tayari (already), sasa hivi (just now)? → use -me-.','Negative: -li- → -ku- (sikwenda), -me- → -ja- (sijarudi).'],
+ tbl:{h:['Question','Answer','Tense'],r:[['When did it happen?','jana, mwaka jana...','-li-'],['A story in order?','kwanza, halafu...','-li-'],['Does it matter now?','I\'m back, it\'s done','-me-'],['tayari / sasa hivi?','already, just now','-me-'],['bado (not yet)?','negative','-ja-']]},
+ ex:[['Nilienda pwani wakati wa likizo.','I went to the coast during the holiday.','time word → li'],['Nimerudi chuoni.','I have come back to campus.','I\'m here now → me'],['Nilitembelea bibi yangu jana.','I visited my grandmother yesterday.','jana → li'],['Tayari nimeona ratiba.','I have already seen the timetable.','tayari → me']],
+ warn:['"Nimeenda Agadir mwaka jana" ✗ → Nilienda Agadir mwaka jana ✓ (a finished time word).','"Nilirudi!" to say "I\'m back!" sounds like a story → Nimerudi! ✓'],
+ tip:'-li- looks at the calendar; -me- looks at the result in front of you.'},
+ {t:'States with -me-: tired, happy, full, late',idea:'Some verbs describe entering a state. With -me- they mean you are IN that state now. English uses an adjective, Swahili uses a verb.',
+ steps:['kuchoka = to get tired → nimechoka = I am tired (I have got tired).','kufurahi = to become happy → nimefurahi = I am glad.','kushiba = to become full → nimeshiba = I\'m full. kuchelewa = to be late → nimechelewa = I\'m late.','Negative: sijachoka (I\'m not tired yet).'],
+ ex:[['Nimechoka sana baada ya safari.','I\'m very tired after the trip.','ni + me + choka'],['Amefurahi kurudi nyumbani.','She is happy to be back home.','a + me + furahi'],['Tumeshiba!','We\'re full!','tu + me + shiba']],
+ warn:['"Ninachoka" means "I am getting tired" (in progress). For "I am tired" say Nimechoka ✓.'],
+ tip:'If English says "I AM tired / full / late", Swahili says "I HAVE got tired / full / late": -me-.'},
+ {t:'Telling a story in order',idea:'A holiday story is a chain of finished events, so every verb is in -li-. Connectors show the order.',
+ steps:['Start with kwanza (first).','Continue with halafu or kisha (then), baadaye (later).','Finish with mwishowe (finally).','Keep -li- on every verb.'],
+ ex:[['Kwanza nilitembelea familia yangu, halafu tulienda sokoni.','First I visited my family, then we went to the market.','kwanza ..., halafu ...'],['Baadaye tulipiga picha nyingi.','Later we took lots of photos.','baadaye + li'],['Mwishowe nilirudi Ben Guerir.','Finally I came back to Ben Guerir.','mwishowe + li']],
+ tip:'Story = -li- + kwanza, halafu, baadaye, mwishowe.'}],
+
+12:[{t:'Negation in every tense: the full map',idea:'In lesson 4 you learnt the pieces. Here they are all together, so you can negate any verb in two steps.',
+ steps:['Step 1: replace the person piece with its negative: ni → si, u → hu, a → ha, tu → hatu, m → ham, wa → hawa.','Step 2: change the tense piece: present -na- disappears and -a → -i; past -li- → -ku-; future -ta- stays; perfect -me- → -ja-.','Short verbs: sili, sikula, sitakula, sijala.','Kwenda: siendi, sikwenda, sitaenda, sijaenda.'],
+ tbl:{h:['Tense','Positive (I)','Negative (I)','They (neg.)'],r:[['present','ninasoma','sisomi','hawasomi'],['past','nilisoma','sikusoma','hawakusoma'],['future','nitasoma','sitasoma','hawatasoma'],['perfect','nimesoma','sijasoma','hawajasoma']]},
+ ex:[['Hatusomi Ijumaa.','We don\'t study on Friday.','hatu + som(i)'],['Hukuhudhuria mhadhara jana?','Didn\'t you attend the lecture yesterday?','hu + ku + hudhuria'],['Sitalala maktabani!','I won\'t sleep in the library!','si + ta + lala'],['Bado hajamaliza kazi ya nyumbani.','He hasn\'t finished the homework yet.','ha + ja + maliza']],
+ warn:['"Hakusomi" ✗ → hakusoma ✓ (only the present changes -a to -i).'],
+ tip:'Two steps: change WHO, then change WHEN.'},
+ {t:'"Never" and "have you ever?": -ja- + wahi',idea:'kuwahi means "to have the chance / to manage". With -ja- it gives "have never", with -me- it gives "have ever".',
+ steps:['Never: negative person + ja + wahi + ku-verb: Sijawahi kwenda Nairobi (I have never been to Nairobi).','Have you ever...? Umewahi + ku-verb? Umewahi kwenda Nairobi?','Answers: Ndiyo, nimewahi (yes, I have) / Hapana, sijawahi (no, never).'],
+ tbl:{h:['Meaning','Pattern','Example'],r:[['I have never ...','sijawahi + ku-','Sijawahi kuchelewa'],['Have you ever ...?','umewahi + ku-','Umewahi kupika ugali?'],['Yes, I have','nimewahi','Ndiyo, nimewahi'],['No, never','sijawahi','Hapana, sijawahi']]},
+ ex:[['Sijawahi kulala maktabani.','I have never slept in the library.','si + ja + wahi + kulala'],['Umewahi kwenda Nairobi?','Have you ever been to Nairobi?','u + me + wahi + kwenda'],['Hajawahi kuchelewa.','She has never been late.','ha + ja + wahi + kuchelewa']],
+ tip:'wahi = "had the chance". Never = "haven\'t had the chance".'},
+ {t:'Negative of "to be" and "to have"',idea:'ni, nina and kuna are not normal verbs, so they have their own negatives.',
+ steps:['ni (am / is / are) → si: Mimi si mhadhiri (I\'m not a lecturer).','nina (I have) → sina; una → huna; ana → hana; tuna → hatuna; mna → hamna; wana → hawana.','kuna (there is) → hakuna: Hakuna mhadhara leo. Hamna (inside / informal) is also very common: Hamna shida!'],
+ tbl:{h:['Positive','Negative','Meaning'],r:[['ni','si','is not'],['nina','sina','I don\'t have'],['ana','hana','he doesn\'t have'],['kuna','hakuna','there isn\'t']]},
+ ex:[['Mimi si mhadhiri.','I am not a lecturer.','ni → si'],['Sina ratiba.','I don\'t have the timetable.','nina → sina'],['Hakuna mtihani wiki hii.','There is no exam this week.','kuna → hakuna']],
+ warn:['"Mimi sio mhadhiri" is common in speech, but write si ✓.'],
+ tip:'Hakuna matata = "there are no problems": you already knew this negative!'}],
+
+13:[{t:'Saying what hurts',idea:'There are two ways: "I am ill with my head" or "my head hurts me". Both are very common.',
+ steps:['Way 1: Ninaumwa na + body part: Ninaumwa na kichwa (I have a headache).','Way 2: the body part is the subject and hurts "me": Kichwa kinaniuma = kichwa + ki (it) + na + ni (me) + uma (hurt).','In way 2 the verb agrees with the body part: tumbo linaniuma (JI-MA), mguu unaniuma (M-MI), meno yananiuma (MA).','Since when? Tangu lini? → Tangu jana (since yesterday).'],
+ tbl:{h:['Body part','It hurts me'],r:[['kichwa (KI)','kinaniuma'],['tumbo (JI)','linaniuma'],['mguu (M)','unaniuma'],['meno (MA)','yananiuma']]},
+ ex:[['Ninaumwa na tumbo.','I have a stomach ache.','ni + na + umwa + na + tumbo'],['Kichwa kinaniuma.','My head hurts.','ki + na + ni + uma'],['Nina homa tangu jana.','I\'ve had a fever since yesterday.','nina + homa + tangu'],['Najisikia vibaya.','I feel unwell.','na(ni) + jisikia']],
+ warn:['"Kichwa yangu" ✗ → kichwa changu ✓ (KI class).'],
+ tip:'Way 2 is a full train: WHO hurts (the body part) + now + WHOM (me) + hurt.'},
+ {t:'The subjunctive: -a becomes -e',idea:'The subjunctive is the form for "that you do", "let\'s", "should I". You use it for advice, wishes and polite requests. It has no tense piece at all: just the person and a stem ending in -e.',
+ steps:['Person piece + stem, and the final -a becomes -e: u + som(a→e) = usome (that you read).','Use it after lazima (must), ni bora (it\'s better), inabidi (it\'s necessary), nataka (I want that ...): Lazima unywe dawa.','To ask "should I?": Nifanye nini? (What should I do?)','Short verbs drop ku-: ule (that you eat), unywe (that you drink), uje (that you come).','Arabic verbs keep their ending: usafiri, ujibu.'],
+ tbl:{h:['Infinitive','that I ...','that you ...','that he / she ...'],r:[['kusoma','nisome','usome','asome'],['kupumzika','nipumzike','upumzike','apumzike'],['kunywa','ninywe','unywe','anywe'],['kula','nile','ule','ale'],['kusafiri','nisafiri','usafiri','asafiri']]},
+ ex:[['Lazima unywe dawa mara tatu kwa siku.','You must take the medicine three times a day.','lazima + u + nyw(e)'],['Ni bora upumzike.','It\'s better that you rest.','ni bora + u + pumzik(e)'],['Nifanye nini, daktari?','What should I do, doctor?','ni + fany(e)']],
+ warn:['"Lazima unakunywa" ✗ → Lazima unywe ✓ (no tense piece after lazima).'],
+ tip:'Advice = -e. Like a gentle push: usome, upumzike, ule.'},
+ {t:'"Don\'t ...": the negative subjunctive',idea:'To tell someone NOT to do something, add -si- after the person piece and keep the -e ending.',
+ steps:['Person + si + stem ending in -e: u + si + l(e) = usile (don\'t eat).','For a group: m + si + ogop(e) = msiogope (don\'t be afraid, all of you).','It also works after lazima: Lazima usile chumvi nyingi (You must not eat much salt).'],
+ tbl:{h:['Positive','Negative','English'],r:[['ule','usile','don\'t eat'],['unywe','usinywe','don\'t drink'],['usahau','usisahau','don\'t forget'],['mwogope','msiogope','don\'t be afraid (pl.)']]},
+ ex:[['Usile chakula cha mtaani.','Don\'t eat street food.','u + si + le'],['Usisahau dawa yako!','Don\'t forget your medicine!','u + si + sahau'],['Msiogope.','Don\'t be afraid (all of you).','m + si + ogop(e)']],
+ tip:'usi- = "don\'t". Usijali (don\'t worry), usisahau (don\'t forget).'}],
+
+14:[{t:'amba-: who, which, that',idea:'amba- joins two sentences about the same noun, like "who" or "which" in English. It is a stem that needs an ending copied from the noun\'s class.',
+ steps:['Start with two sentences: Huyu ni mhandisi. Mhandisi anajenga madaraja. (This is an engineer. The engineer builds bridges.)','Replace the repeated noun with amba- + the class ending: mhandisi (a person) → ambaye.','Result: Huyu ni mhandisi ambaye anajenga madaraja (This is an engineer who builds bridges).','The ending follows the class: person ambaye / people ambao, kitabu ambacho / vitabu ambavyo, jengo ambalo / majengo ambayo, kampuni ambayo / kampuni ambazo, mradi ambao / miradi ambayo, place ambapo.'],
+ tbl:{h:['Class','Singular','Plural'],r:[['M-WA (people)','ambaye','ambao'],['M-MI','ambao','ambayo'],['KI-VI','ambacho','ambavyo'],['JI-MA','ambalo','ambayo'],['N','ambayo','ambazo'],['place (PA)','ambapo','—']]},
+ ex:[['Mpishi ni mtu ambaye anapika chakula.','A cook is a person who cooks food.','mtu → ambaye'],['Ninapenda kampuni ambayo inatengeneza simu.','I like the company that makes phones.','kampuni (N) → ambayo'],['Nilisoma kitabu ambacho kinahusu biashara.','I read a book that is about business.','kitabu → ambacho'],['Mahali ambapo ninataka kufanya kazi ni Nairobi.','The place where I want to work is Nairobi.','place → ambapo']],
+ warn:['"kampuni ambaye" ✗ → kampuni ambayo ✓: agree with the Swahili class, not with English "who".'],
+ tip:'The ending of amba- is the same piece as "this" / "my" for that class: kitabu hiki, changu, ambacho.'},
+ {t:'amba- stays fixed: the verb carries the time',idea:'amba- itself never shows the tense. The verb after it shows past, future or negative.',
+ steps:['Past: kampuni ambayo ilinipa kazi (the company that gave me a job).','Future: mradi ambao tutaanza (the project we will start).','Negative: wafanyakazi ambao hawajafika (the workers who haven\'t arrived yet).','amba- always needs a verb after it. For "who is an engineer" use ni: mtu ambaye ni mhandisi.'],
+ ex:[['Kampuni ambayo ilinipa kazi iko Casablanca.','The company that gave me a job is in Casablanca.','ambayo + i + li + ni + pa'],['Mradi ambao tutaanza ni mkubwa.','The project we will start is big.','ambao + tu + ta + anza'],['Wafanyakazi ambao hawajafika ni wawili.','Two workers haven\'t arrived yet.','ambao + hawa + ja + fika']],
+ warn:['"mtu ambaye mhandisi" ✗ → mtu ambaye ni mhandisi ✓ (a verb is needed).'],
+ tip:'amba- = the hook, the verb = the information. Only the verb changes.'},
+ {t:'Talking about jobs',idea:'With the patterns you know (ni, -na-, -taka + ku-) you can already talk about any job.',
+ steps:['What you are: Mimi ni mhandisi (ni = am).','Where you work: Ninafanya kazi katika kampuni ... / ... hospitalini.','What you want to be: Ninataka kuwa rubani. kuwa = to be / become.','Questions: Unataka kuwa nini? Unafanya kazi gani? Wazazi wako wanafanya kazi gani?'],
+ ex:[['Ninataka kuwa rubani.','I want to be a pilot.','taka + kuwa'],['Baba yangu ni mkulima.','My father is a farmer.','ni + job'],['Ninafanya kazi katika kampuni ya umeme.','I work in an electricity company.','fanya kazi = work']],
+ tip:'kufanya kazi = "to do work" = to work.'}],
+
+15:[{t:'Giving directions: the command form',idea:'A command in Swahili is the shortest form of the verb: just the stem. That makes directions easy.',
+ steps:['Remove ku- and use the stem: kugeuka → geuka! (turn!), kuvuka → vuka! (cross!), kupita → pita! (go past!), kuendelea → endelea! (carry on!).','To a group, add -ni: geukeni! (turn, all of you).','Short verbs keep a form with ku- or a special form: kwenda → nenda! (go!), kuja → njoo! (come!), kula → kula!','Be polite: add tafadhali, or ask with the subjunctive: Nielekeze njia, tafadhali (show me the way, please).'],
+ tbl:{h:['Infinitive','Command','Meaning'],r:[['kugeuka','geuka','turn'],['kuvuka','vuka','cross'],['kupita','pita','go past'],['kuendelea','endelea','carry on'],['kwenda','nenda','go'],['kuja','njoo','come']]},
+ ex:[['Nenda moja kwa moja mpaka taa za barabarani.','Go straight on to the traffic lights.','nenda = go!'],['Geuka kulia, kisha pita msikiti.','Turn right, then go past the mosque.','geuka, pita'],['Vuka barabara, benki iko mkabala na posta.','Cross the road, the bank is opposite the post office.','vuka']],
+ warn:['"Kwenda moja kwa moja" in a direction sounds like a description → Nenda moja kwa moja ✓.'],
+ tip:'Command = stem. Nenda (go) and njoo (come) are the two irregular ones.'},
+ {t:'Ordinals: first, second, last',idea:'"First, second, third" are made with the linking piece -a + a number. The -a part agrees with the noun.',
+ steps:['Formula: -a + number: ya tatu (third), la nne (fourth).','1st and 2nd are special: kwanza (first), pili (second). Then normal numbers: tatu, nne, tano...','Last: -a mwisho.','The -a agrees with the noun: mtaa wa pili (M), barabara ya tatu (N), jengo la nne (JI), kituo cha mwisho (KI), mara ya kwanza (N).'],
+ tbl:{h:['Noun','-a','2nd','Last'],r:[['mtaa (M)','wa','mtaa wa pili','mtaa wa mwisho'],['barabara (N)','ya','barabara ya pili','barabara ya mwisho'],['jengo (JI)','la','jengo la pili','jengo la mwisho'],['kituo (KI)','cha','kituo cha pili','kituo cha mwisho']]},
+ ex:[['Ofisi iko ghorofa ya tatu.','The office is on the third floor.','ghorofa (N) → ya'],['Geuka kushoto barabara ya pili.','Turn left at the second road.','barabara (N) → ya pili'],['Hii ni mara yangu ya kwanza Nairobi.','This is my first time in Nairobi.','mara → ya kwanza']],
+ warn:['"barabara ya mbili" ✗ → barabara ya pili ✓.','"jengo ya tatu" ✗ → jengo la tatu ✓ (JI class).'],
+ tip:'Same -a as in "of": chumba cha kulala (room of sleeping), barabara ya pili (road of two).'},
+ {t:'Places: PA, KU, MU',idea:'Swahili has three ways to talk about a place, depending on how you see it: an exact spot (PA), a general area (KU), or the inside of something (MU). They appear in "here / there", "there is" and in nipo / niko / nimo.',
+ steps:['PA = an exact, definite spot: hapa (here), pale (there), pana (there is, right here), nipo (I\'m here).','KU = a general, wide or vague area: huku (around here), kule (over there), kuna (there is), niko (I\'m somewhere).','MU = inside something: humu (in here), mle (in there), mna (there is inside), nimo (I\'m inside).','A noun with -ni can take any of them depending on the meaning: Sokoni kuna watu wengi (at the market there are many people), Darasani mna wanafunzi (in the classroom there are students).'],
+ tbl:{h:['','PA (exact)','KU (general)','MU (inside)'],r:[['here','hapa','huku','humu'],['there','pale','kule','mle'],['there is','pana','kuna','mna'],['I am','nipo','niko','nimo']]},
+ ex:[['Hapa pana duka la dawa.','Right here there is a pharmacy.','PA'],['Sokoni kuna watu wengi.','There are many people at the market.','KU'],['Darasani mna wanafunzi ishirini.','There are twenty students in the classroom.','MU'],['Mwalimu hayupo, yuko ofisini.','The teacher isn\'t here, she\'s at the office.','yu + po / yu + ko']],
+ warn:['When in doubt, use the KU forms (kuna, niko): they are the most general.'],
+ tip:'PA = Pinpoint, KU = (whole) area, MU = inside (Mle, huMU).'}]
+};
+
 // Swahili grammar engines: verbs, numbers, time, noun-class agreement
 const PERS=[['mimi','I','ni','si'],['wewe','you','u','hu'],['yeye','he / she','a','ha'],['sisi','we','tu','hatu'],['ninyi','you (pl.)','m','ham'],['wao','they','wa','hawa']];
 const MONO={la:1,nywa:1,ja:1,pa:1,fa:1,wa:1};
@@ -334,6 +635,7 @@ if(typeof module!=='undefined')module.exports={conj,num,swTime,adjForm,NC,NOUNS,
 // ---------- data ----------
 const L=[...L1,...L2,...L3];
 const LBY={};L.forEach(l=>LBY[l.n]=l);
+const GG={...G1,...G2,...G3};L.forEach(l=>{if(GG[l.n])l.g=GG[l.n]});
 const clean=t=>t.replace(/\s*\(.*?\)\s*/g,' ').trim();
 const ALLV=L.flatMap(l=>l.v.map(v=>({sw:v[0],en:v[1],note:v[2],em:v[3],l:l.n})));
 const SENT=L.flatMap(l=>[...l.g.flatMap(g=>g.ex.map(e=>({sw:e[0],en:e[1],l:l.n}))),...l.d.l.map(d=>({sw:d[1],en:d[2],l:l.n})),...l.x.map(x=>({sw:x[0],en:x[1],l:l.n}))]).filter(s=>!/\.\.\./.test(s.sw));
@@ -367,10 +669,10 @@ const playBtn=t=>`<button class="play" data-say="${esc(t)}" aria-label="Listen">
 const applySet=()=>{document.documentElement.dataset.theme=store.set.theme||'';document.documentElement.style.setProperty('--fs',(store.set.fs||16)+'px')};applySet();
 // ---------- views ----------
 const app=$('#app'),nav=$('#nav');
-const VIEWS=[...L.map(l=>({id:'lesson-'+l.n,label:'Lesson '+l.n,sub:l.part==='Y2'?'Y2':''})),{id:'verbs',label:'Verb lab'},{id:'time',label:'Time & numbers'},{id:'classes',label:'Noun classes'},{id:'review',label:'Smart review'},{id:'test',label:'Final test'}];
+const VIEWS=[{id:'basics',label:'★ Start here'},...L.map(l=>({id:'lesson-'+l.n,label:'Lesson '+l.n,sub:l.part==='Y2'?'Y2':''})),{id:'verbs',label:'Verb lab'},{id:'time',label:'Time & numbers'},{id:'classes',label:'Noun classes'},{id:'review',label:'Smart review'},{id:'test',label:'Final test'}];
 function drawNav(cur){nav.innerHTML=VIEWS.map(v=>`<a href="#${v.id}" class="${v.id===cur?'on':''}">${v.label}${v.sub?` <small>${v.sub}</small>`:''}</a>`).join('');const on=nav.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 function route(){const h=location.hash.slice(1)||'lesson-1';const id=VIEWS.some(v=>v.id===h)?h:'lesson-1';drawNav(id);window.scrollTo(0,0);mark(null);
-  if(id.startsWith('lesson-'))lessonView(LBY[+id.split('-')[1]]);else ({verbs:verbLab,time:timeLab,classes:classLab,review:reviewView,test:testView})[id]()}
+  if(id.startsWith('lesson-'))lessonView(LBY[+id.split('-')[1]]);else ({basics:basicsView,verbs:verbLab,time:timeLab,classes:classLab,review:reviewView,test:testView})[id]()}
 addEventListener('hashchange',route);
 // ---------- lesson ----------
 const TABS=[['vocab','Vocabulary'],['grammar','Grammar'],['dialogue','Dialogue'],['expr','Expressions'],['ex','Exercises'],['cards','Flashcards']];
@@ -387,7 +689,19 @@ function vocabTab(p,l){addToSrs(l.v.map(v=>v[0]));
   $('#hen').onclick=e=>{g.classList.toggle('noen');e.target.textContent=g.classList.contains('noen')?'Show English':'Hide English'};
   $('#ra').onclick=()=>readAll([...g.querySelectorAll('.card')].map(c=>[c.dataset.say,c]))}
 function readAll(list){let k=0;const next=()=>{if(k>=list.length||!document.body.contains(list[0][1]))return;const [t,el]=list[k++];say(t,el);const a=curA;if(a){a.addEventListener('ended',()=>setTimeout(next,350));a.addEventListener('error',next)}else setTimeout(next,1500)};next()}
-function grammarTab(p,l){p.innerHTML=l.g.map((g,i)=>`<article class="gram"><h3>${i+1}. ${esc(g.t)}</h3><ul>${g.r.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><div class="exs">${g.ex.map(e=>`<div class="ex" data-say="${esc(e[0])}" tabindex="0">${playBtn(e[0])}<div><div class="s">${esc(e[0])}</div><div class="e">${esc(e[1])}</div></div></div>`).join('')}</div></article>`).join('')}
+const gramCard=(g,i,ln)=>`<article class="gram" id="g${i}"><h3>${esc(g.t)}</h3>${g.idea?`<p class="idea">${esc(g.idea)}</p>`:''}
+  ${g.steps?`<h4>How it works</h4><ol class="steps">${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${g.r?`<ul>${g.r.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
+  ${g.tbl?`<div class="scroll"><table class="tbl">${'<tr>'+g.tbl.h.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>'}${g.tbl.r.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')}</table></div>`:''}
+  <h4>Examples</h4><div class="exs">${g.ex.map(e=>`<div class="ex" data-say="${esc(e[0])}" tabindex="0">${playBtn(e[0])}<div><div class="s">${esc(e[0])}</div><div class="e">${esc(e[1])}</div>${e[2]?`<div class="pc">${esc(e[2])}</div>`:''}</div></div>`).join('')}</div>
+  ${g.warn?`<div class="warn"><b>Watch out</b><ul>${g.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}${g.tip?`<div class="tip"><b>Tip</b> ${esc(g.tip)}</div>`:''}
+  ${ln&&g.ex.length>1?`<button class="btn ghost gq" data-i="${i}">Practise this rule</button><div class="gqr"></div>`:''}</article>`;
+function grammarTab(p,l){p.innerHTML=`<nav class="toc">${l.g.map((g,i)=>`<a href="#" data-g="${i}">${i+1}. ${esc(g.t)}</a>`).join('')}</nav>`+l.g.map((g,i)=>gramCard({...g,t:(i+1)+'. '+g.t},i,l.n)).join('');
+  p.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();$('#g'+a.dataset.g).scrollIntoView({block:'start'})});
+  p.querySelectorAll('.gq').forEach(b=>b.onclick=()=>{const g=l.g[+b.dataset.i];const Ss=g.ex.map(e=>({sw:e[0],en:e[1],l:l.n}));const pool=[...Ss,...sentOf(l.n)];
+    const gen=()=>{const q=[];for(const s of sh(Ss)){const k=pick(['order','gap','trans']);const x=k==='order'&&s.sw.split(' ').length>=2?orderQ(s):k==='gap'?gapQ(s,pool):transQ(s,pool);if(x)q.push(x)}return q};
+    run(b.nextElementSibling,gen(),{title:'This rule',again:gen})})}
+function basicsView(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">★</div><div><p class="kick">Start here</p><h2>How Swahili works</h2><p class="intro">Four short chapters for your very first time: how to read, how words are built from pieces, noun classes, and word order. Read them once before Lesson 1, then come back whenever something seems strange.</p></div></div></section>
+  <section class="band"><div class="wrap">${BASICS.map((g,i)=>gramCard(g,i,0)).join('')}<p><a class="btn" href="#lesson-1">Start Lesson 1 →</a></p></div></section>`}
 function dlgTab(p,l){const d=l.d;p.innerHTML=`<div class="ctl"><button class="chip" id="den">Hide English</button><button class="chip" id="dra">▶ Play the dialogue</button></div><h3 class="dt">${esc(d.t)}</h3><div class="dlg">${d.l.map((x,i)=>`<div class="dl ${i%2?'r':''}" data-say="${esc(x[1])}" tabindex="0"><b>${esc(x[0])}</b><div class="s">${esc(x[1])}</div><div class="e">${esc(x[2])}</div></div>`).join('')}</div><div id="dq"></div>`;
   const D=p.querySelector('.dlg');$('#den').onclick=e=>{D.classList.toggle('noen');e.target.textContent=D.classList.contains('noen')?'Show English':'Hide English'};
   $('#dra').onclick=()=>readAll([...D.querySelectorAll('.dl')].map(c=>[c.dataset.say,c]))}
