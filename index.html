@@ -22,7 +22,7 @@ header .big{font-size:clamp(40px,7vw,84px);font-weight:900;opacity:.95;font-styl
 nav.les{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center}
 nav .in{flex:1;display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);scrollbar-width:thin}
 nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:4px}
-nav a small{color:var(--soft);font-weight:500}nav a.on{background:var(--main);color:#fff;border-color:var(--main)}nav a.on small{color:#cfe9df}
+nav a{flex-direction:column;gap:0;line-height:1.15;padding:5px 14px}nav a small{color:var(--soft);font-weight:500;font-size:11px}nav a.on{background:var(--main);color:#fff;border-color:var(--main)}nav a.on small{color:#cfe9df}
 #back{flex:none;margin-left:max(4vw,16px);min-height:40px;border:0;border-radius:20px;padding:0 14px;font-weight:700;background:var(--ink);color:var(--bg)}#back[hidden]{display:none}#back:not([hidden])+.in{padding-left:10px}
 .hero{background:var(--main2)}.hero .wrap{display:flex;gap:24px;align-items:flex-start}
 .ln{flex:none;width:84px;height:84px;border-radius:20px;background:var(--main);color:#fff;font-size:42px;font-weight:900;display:grid;place-items:center}
@@ -40,7 +40,7 @@ nav a small{color:var(--soft);font-weight:500}nav a.on{background:var(--main);co
 .playing{outline:3px solid var(--bad)!important;outline-offset:2px}
 .say{cursor:pointer;border-bottom:1px dotted var(--soft)}
 .play{flex:none;width:38px;height:38px;border-radius:50%;border:0;background:var(--main);color:#fff;font-size:14px}
-.gram{border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:22px;background:var(--card);max-width:900px}.gram h3{margin:0 0 8px;color:var(--main);font-size:22px}.gram h4{margin:18px 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}.gram li{margin:6px 0}.idea{font-size:17px;margin:0;line-height:1.6}.steps{padding-left:22px}.steps li::marker{color:var(--main);font-weight:800}.pc{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--main);margin-top:2px}.warn{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:8px;padding:10px 14px;margin-top:16px}.warn ul{margin:6px 0 0;padding-left:18px}.tip{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:8px;padding:10px 14px;margin-top:12px}.gram .tbl{margin:6px 0}.gq{margin-top:16px}.gqr{margin-top:12px}.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.toc a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}.toc a:hover{border-color:var(--main)}
+.gram{border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:22px;background:var(--card);max-width:900px}.gram h3{margin:0 0 8px;color:var(--main);font-size:22px}.gram h4{margin:18px 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}.gram li{margin:6px 0}.idea{font-size:17px;margin:0;line-height:1.6}.steps{padding-left:22px}.steps li::marker{color:var(--main);font-weight:800}.pc{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--main);margin-top:2px}.warn{border-left:4px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent);border-radius:8px;padding:10px 14px;margin-top:16px}.warn ul{margin:6px 0 0;padding-left:18px}.tip{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent);border-radius:8px;padding:10px 14px;margin-top:12px}.gram .tbl{margin:6px 0}.gq{margin-top:16px}.gqr{margin-top:12px}.sub{display:block;font-size:.62em;font-weight:600;color:var(--soft);margin-top:2px}.bi{display:block;font-size:11px;font-weight:600;opacity:.8}.toc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.toc a{border:1px solid var(--line);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}.toc a:hover{border-color:var(--main)}
 .exs,.forms,.xps{display:grid;gap:8px}.ex,.xp{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--main2);cursor:pointer}
 .s{font-weight:700}.e{color:var(--soft)}
 .dlg{display:grid;gap:10px;max-width:760px}.dl{background:var(--main2);border-radius:16px 16px 16px 4px;padding:10px 14px;max-width:85%;cursor:pointer}.dl.r{justify-self:end;border-radius:16px 16px 4px 16px;background:var(--card);border:1px solid var(--line)}.dl b{font-size:13px;color:var(--main)}
@@ -67,8 +67,8 @@ footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-<header class="top band"><div class="wrap"><div><h1>Kiswahili · Lessons 1–15</h1><p>Vocabulary, grammar, dialogues and exercises from A1 to Year 2. Tap any Swahili text or ▶ to hear it. Your progress is saved in this browser.</p></div><div class="big" aria-hidden="true">Jambo!</div></div></header>
-<nav class="les" aria-label="Lessons and tools"><button type="button" id="back" aria-label="Back to the previous page" hidden>← Back</button><div class="in" id="nav"></div></nav>
+<header class="top band"><div class="wrap"><div><h1>Kiswahili · Masomo 1–15</h1><p>Lessons 1–15: vocabulary, grammar, dialogues and exercises from A1 to Year 2. Tap any Swahili text or ▶ to hear it. Your progress is saved in this browser.</p></div><div class="big" aria-hidden="true">Jambo!</div></div></header>
+<nav class="les" aria-label="Lessons and tools"><button type="button" id="back" aria-label="Back to the previous page" hidden>← Rudi · Back</button><div class="in" id="nav"></div></nav>
 <main id="app"></main>
 <footer class="band"><div class="wrap">Lesson topics follow the UM6P Kiswahili course (A1 and Year 2, Module 3). Explanations, examples, dialogues and exercises were written for this site. Audio is made with a synthetic Swahili voice (Piper, "lanfrica" voice), so a few words may sound slightly off.</div></footer>
 <script>
@@ -564,6 +564,24 @@ const G3={
  tip:'PA = Pinpoint, KU = (whole) area, MU = inside (Mle, huMU).'}]
 };
 
+// Swahili titles for the grammar points (same order as the English ones)
+const SWT={b:['Kusoma Kiswahili','Maneno hujengwa kwa vipande','Ngeli za nomino','Mpangilio wa maneno na maswali'],
+1:['Salamu na majibu yake','Kujitambulisha: ni','Kuuliza maswali'],
+2:['Kuhesabu: nambari','Kutaja saa','Siku za wiki'],
+3:['Wakati uliopo: -na-','Vitenzi vifupi: ku- inabaki','Mara ngapi? Kwa mpangilio gani?'],
+4:['Viambishi vya nyakati','Ukanushaji wa wakati uliopo','Ukanushaji wa nyakati nyingine'],
+5:['Vimilikishi','Mahali: -ni','Iko wapi? -ko, -po, -mo'],
+6:['Njaa, kiu, kushiba: kuwa na','Viambishi vya mtendwa','Sokoni: kuuliza na kuagiza'],
+7:['Ngeli za nomino: kanuni ya timu','Upatanisho wa vivumishi','Kulinganisha: kuliko na kama','Kuwa na: hali'],
+8:['Hisia','Hali ya hewa: kuna','Viunganishi: kwa sababu, kwa hiyo, ingawa'],
+9:['Kupenda, kutaka, kuweza + kitenzi','Siwezi, sitaki, sipendi','Kwenda kufanya kitu'],
+10:['Wakati ujao: -ta-','-ki-: masharti','Usafiri: kwa'],
+11:['-li- au -me-?','Hali kwa -me-','Kusimulia kwa mpangilio'],
+12:['Ukanushaji katika nyakati zote','Sijawahi / Umewahi?','Ukanushaji wa ni, -na na kuna'],
+13:['Kueleza maumivu','Dhamira tegemezi: -e','Usi-: kukataza'],
+14:['Amba-: kirejeshi','Amba- haibadiliki','Kuzungumza kuhusu kazi'],
+15:['Kutoa maelekezo: amri','Nambari za mpangilio','Mahali: PA, KU, MU']};
+
 // Swahili grammar engines: verbs, numbers, time, noun-class agreement
 const PERS=[['mimi','I','ni','si'],['wewe','you','u','hu'],['yeye','he / she','a','ha'],['sisi','we','tu','hatu'],['ninyi','you (pl.)','m','ham'],['wao','they','wa','hawa']];
 const MONO={la:1,nywa:1,ja:1,pa:1,fa:1,wa:1};
@@ -635,7 +653,7 @@ if(typeof module!=='undefined')module.exports={conj,num,swTime,adjForm,NC,NOUNS,
 // ---------- data ----------
 const L=[...L1,...L2,...L3];
 const LBY={};L.forEach(l=>LBY[l.n]=l);
-const GG={...G1,...G2,...G3};L.forEach(l=>{if(GG[l.n])l.g=GG[l.n]});
+const GG={...G1,...G2,...G3};L.forEach(l=>{if(GG[l.n])l.g=GG[l.n];l.g.forEach((g,i)=>g.sw=(SWT[l.n]||[])[i])});BASICS.forEach((g,i)=>{g.sw=SWT.b[i];g.t=g.t.replace(/^\d+\. /,'')});
 const clean=t=>t.replace(/\s*\(.*?\)\s*/g,' ').trim();
 const ALLV=L.flatMap(l=>l.v.map(v=>({sw:v[0],en:v[1],note:v[2],em:v[3],l:l.n})));
 const SENT=L.flatMap(l=>[...l.g.flatMap(g=>g.ex.map(e=>({sw:e[0],en:e[1],l:l.n}))),...l.d.l.map(d=>({sw:d[1],en:d[2],l:l.n})),...l.x.map(x=>({sw:x[0],en:x[1],l:l.n}))]).filter(s=>!/\.\.\./.test(s.sw));
@@ -663,22 +681,23 @@ function say(t,el){const k=akey(t);if(curA){curA.pause();curA=null}speechSynthes
   mark(null);return false}
 const hasAudio=t=>!!AU[akey(t)];
 document.addEventListener('click',e=>{const s=e.target.closest('[data-say]');if(s&&!e.target.closest('button:not([data-say])'))say(s.dataset.say,s.closest('.card,.ex,.dl,.xp')||s)});
+const BI=(sw,en)=>`${esc(sw)} <small class="bi">${esc(en)}</small>`;
 const S=t=>`<span class="say" data-say="${esc(t)}" tabindex="0" role="button" title="Listen">${esc(t)}</span>`;
 const playBtn=t=>`<button class="play" data-say="${esc(t)}" aria-label="Listen">▶</button>`;
 // ---------- settings ----------
 const applySet=()=>{document.documentElement.dataset.theme=store.set.theme||'';document.documentElement.style.setProperty('--fs',(store.set.fs||16)+'px')};applySet();
 // ---------- views ----------
 const app=$('#app'),nav=$('#nav');
-const VIEWS=[{id:'basics',label:'★ Start here'},...L.map(l=>({id:'lesson-'+l.n,label:'Lesson '+l.n,sub:l.part==='Y2'?'Y2':''})),{id:'verbs',label:'Verb lab'},{id:'time',label:'Time & numbers'},{id:'classes',label:'Noun classes'},{id:'review',label:'Smart review'},{id:'test',label:'Final test'}];
-function drawNav(cur){nav.innerHTML=VIEWS.map(v=>`<a href="#${v.id}" class="${v.id===cur?'on':''}">${v.label}${v.sub?` <small>${v.sub}</small>`:''}</a>`).join('');const on=nav.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
+const VIEWS=[{id:'basics',label:'★ Anza hapa',sub:'Start here'},...L.map(l=>({id:'lesson-'+l.n,label:'Somo '+l.n,sub:'Lesson '+l.n+(l.part==='Y2'?' · Y2':'')})),{id:'verbs',label:'Vitenzi',sub:'Verb lab'},{id:'time',label:'Saa na nambari',sub:'Time & numbers'},{id:'classes',label:'Ngeli',sub:'Noun classes'},{id:'review',label:'Marudio',sub:'Smart review'},{id:'test',label:'Mtihani',sub:'Final test'}];
+function drawNav(cur){nav.innerHTML=VIEWS.map(v=>`<a href="#${v.id}" class="${v.id===cur?'on':''}"><span>${v.label}</span>${v.sub?`<small>${v.sub}</small>`:''}</a>`).join('');const on=nav.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'})}
 function route(){const h=location.hash.slice(1)||'lesson-1';const id=VIEWS.some(v=>v.id===h)?h:'lesson-1';drawNav(id);window.scrollTo(0,0);mark(null);
   if(id.startsWith('lesson-'))lessonView(LBY[+id.split('-')[1]]);else ({basics:basicsView,verbs:verbLab,time:timeLab,classes:classLab,review:reviewView,test:testView})[id]()}
 addEventListener('hashchange',route);
 // ---------- lesson ----------
-const TABS=[['vocab','Vocabulary'],['grammar','Grammar'],['dialogue','Dialogue'],['expr','Expressions'],['ex','Exercises'],['cards','Flashcards']];
+const TABS=[['vocab','Vocabulary','Msamiati'],['grammar','Grammar','Sarufi'],['dialogue','Dialogue','Mazungumzo'],['expr','Expressions','Misemo'],['ex','Exercises','Mazoezi'],['cards','Flashcards','Kadi']];
 function lessonView(l,tab){tab=tab||'vocab';const b=store.best[l.n];
-  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">${l.n}</div><div><p class="kick">${l.part==='Y2'?'Year 2 · Module 3':'A1'} · Lesson ${l.n}</p><h2>${S(l.sw)}</h2><p class="en">${esc(l.en)}</p><p class="intro">${esc(l.intro)}</p><p class="best">Best score: <b>${b!=null?b+'%':'—'}</b> · ${l.v.length} words</p></div></div></section>
-  <div class="tabs band"><div class="wrap" role="tablist">${TABS.map(t=>`<button role="tab" data-tab="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join('')}</div></div><section class="band"><div class="wrap" id="pane"></div></section>`;
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">${l.n}</div><div><p class="kick">${l.part==='Y2'?'Mwaka 2 · Year 2':'A1'} · Somo ${l.n} · Lesson ${l.n}</p><h2>${S(l.sw)}</h2><p class="en">${esc(l.en)}</p><p class="intro">${esc(l.intro)}</p><p class="best">Best score: <b>${b!=null?b+'%':'—'}</b> · ${l.v.length} words</p></div></div></section>
+  <div class="tabs band"><div class="wrap" role="tablist">${TABS.map(t=>`<button role="tab" data-tab="${t[0]}" aria-selected="${t[0]===tab}">${BI(t[2],t[1])}</button>`).join('')}</div></div><section class="band"><div class="wrap" id="pane"></div></section>`;
   $$('.tabs [data-tab]').forEach(x=>x.onclick=()=>{$$('.tabs [data-tab]').forEach(y=>y.setAttribute('aria-selected',y===x));show(x.dataset.tab)});
   const show=t=>{const p=$('#pane');mark(null);({vocab:vocabTab,grammar:grammarTab,dialogue:dlgTab,expr:exprTab,ex:exTab,cards:cardTab})[t](p,l)};show(tab)}
 function vocabTab(p,l){addToSrs(l.v.map(v=>v[0]));
@@ -689,19 +708,19 @@ function vocabTab(p,l){addToSrs(l.v.map(v=>v[0]));
   $('#hen').onclick=e=>{g.classList.toggle('noen');e.target.textContent=g.classList.contains('noen')?'Show English':'Hide English'};
   $('#ra').onclick=()=>readAll([...g.querySelectorAll('.card')].map(c=>[c.dataset.say,c]))}
 function readAll(list){let k=0;const next=()=>{if(k>=list.length||!document.body.contains(list[0][1]))return;const [t,el]=list[k++];say(t,el);const a=curA;if(a){a.addEventListener('ended',()=>setTimeout(next,350));a.addEventListener('error',next)}else setTimeout(next,1500)};next()}
-const gramCard=(g,i,ln)=>`<article class="gram" id="g${i}"><h3>${esc(g.t)}</h3>${g.idea?`<p class="idea">${esc(g.idea)}</p>`:''}
-  ${g.steps?`<h4>How it works</h4><ol class="steps">${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${g.r?`<ul>${g.r.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
+const gramCard=(g,i,ln)=>`<article class="gram" id="g${i}"><h3>${g.sw?`${g.n||''}${esc(g.sw)}<span class="sub">${esc(g.t)}</span>`:esc(g.t)}</h3>${g.idea?`<p class="idea">${esc(g.idea)}</p>`:''}
+  ${g.steps?`<h4>Jinsi inavyofanya kazi · How it works</h4><ol class="steps">${g.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${g.r?`<ul>${g.r.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
   ${g.tbl?`<div class="scroll"><table class="tbl">${'<tr>'+g.tbl.h.map(h=>`<th>${esc(h)}</th>`).join('')+'</tr>'}${g.tbl.r.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('')}</table></div>`:''}
-  <h4>Examples</h4><div class="exs">${g.ex.map(e=>`<div class="ex" data-say="${esc(e[0])}" tabindex="0">${playBtn(e[0])}<div><div class="s">${esc(e[0])}</div><div class="e">${esc(e[1])}</div>${e[2]?`<div class="pc">${esc(e[2])}</div>`:''}</div></div>`).join('')}</div>
-  ${g.warn?`<div class="warn"><b>Watch out</b><ul>${g.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}${g.tip?`<div class="tip"><b>Tip</b> ${esc(g.tip)}</div>`:''}
-  ${ln&&g.ex.length>1?`<button class="btn ghost gq" data-i="${i}">Practise this rule</button><div class="gqr"></div>`:''}</article>`;
-function grammarTab(p,l){p.innerHTML=`<nav class="toc">${l.g.map((g,i)=>`<a href="#" data-g="${i}">${i+1}. ${esc(g.t)}</a>`).join('')}</nav>`+l.g.map((g,i)=>gramCard({...g,t:(i+1)+'. '+g.t},i,l.n)).join('');
+  <h4>Mifano · Examples</h4><div class="exs">${g.ex.map(e=>`<div class="ex" data-say="${esc(e[0])}" tabindex="0">${playBtn(e[0])}<div><div class="s">${esc(e[0])}</div><div class="e">${esc(e[1])}</div>${e[2]?`<div class="pc">${esc(e[2])}</div>`:''}</div></div>`).join('')}</div>
+  ${g.warn?`<div class="warn"><b>Tahadhari · Watch out</b><ul>${g.warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}${g.tip?`<div class="tip"><b>Dokezo · Tip</b> ${esc(g.tip)}</div>`:''}
+  ${ln&&g.ex.length>1?`<button class="btn ghost gq" data-i="${i}">Jizoeze · Practise this rule</button><div class="gqr"></div>`:''}</article>`;
+function grammarTab(p,l){p.innerHTML=`<nav class="toc">${l.g.map((g,i)=>`<a href="#" data-g="${i}" title="${esc(g.t)}">${i+1}. ${esc(g.sw||g.t)}</a>`).join('')}</nav>`+l.g.map((g,i)=>gramCard({...g,n:(i+1)+'. '},i,l.n)).join('');
   p.querySelectorAll('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();$('#g'+a.dataset.g).scrollIntoView({block:'start'})});
   p.querySelectorAll('.gq').forEach(b=>b.onclick=()=>{const g=l.g[+b.dataset.i];const Ss=g.ex.map(e=>({sw:e[0],en:e[1],l:l.n}));const pool=[...Ss,...sentOf(l.n)];
     const gen=()=>{const q=[];for(const s of sh(Ss)){const k=pick(['order','gap','trans']);const x=k==='order'&&s.sw.split(' ').length>=2?orderQ(s):k==='gap'?gapQ(s,pool):transQ(s,pool);if(x)q.push(x)}return q};
     run(b.nextElementSibling,gen(),{title:'This rule',again:gen})})}
-function basicsView(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">★</div><div><p class="kick">Start here</p><h2>How Swahili works</h2><p class="intro">Four short chapters for your very first time: how to read, how words are built from pieces, noun classes, and word order. Read them once before Lesson 1, then come back whenever something seems strange.</p></div></div></section>
-  <section class="band"><div class="wrap">${BASICS.map((g,i)=>gramCard(g,i,0)).join('')}<p><a class="btn" href="#lesson-1">Start Lesson 1 →</a></p></div></section>`}
+function basicsView(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">★</div><div><p class="kick">Start here</p><h2>Kiswahili kinavyofanya kazi<span class="sub">How Swahili works</span></h2><p class="intro">Four short chapters for your very first time: how to read, how words are built from pieces, noun classes, and word order. Read them once before Lesson 1, then come back whenever something seems strange.</p></div></div></section>
+  <section class="band"><div class="wrap">${BASICS.map((g,i)=>gramCard({...g,n:(i+1)+'. '},i,0)).join('')}<p><a class="btn" href="#lesson-1">Start Lesson 1 →</a></p></div></section>`}
 function dlgTab(p,l){const d=l.d;p.innerHTML=`<div class="ctl"><button class="chip" id="den">Hide English</button><button class="chip" id="dra">▶ Play the dialogue</button></div><h3 class="dt">${esc(d.t)}</h3><div class="dlg">${d.l.map((x,i)=>`<div class="dl ${i%2?'r':''}" data-say="${esc(x[1])}" tabindex="0"><b>${esc(x[0])}</b><div class="s">${esc(x[1])}</div><div class="e">${esc(x[2])}</div></div>`).join('')}</div><div id="dq"></div>`;
   const D=p.querySelector('.dlg');$('#den').onclick=e=>{D.classList.toggle('noen');e.target.textContent=D.classList.contains('noen')?'Show English':'Hide English'};
   $('#dra').onclick=()=>readAll([...D.querySelectorAll('.dl')].map(c=>[c.dataset.say,c]))}
@@ -747,7 +766,7 @@ function genQ(kind,l,n){const W=wordsOf(l),Ss=sentOf(l.n),out=[];let guard=0;
     else if(k==='time')q=timeQ();else if(k==='num')q=numQ();else if(k==='agree')q=agreeQ();
     if(q&&!out.some(o=>o.prompt===q.prompt))out.push(q)}
   return out}
-function exTab(p,l){const types=[['mix','All in one','10 mixed questions, saves your best score'],['mean','Meaning','Swahili → English'],['rev','Say it in Swahili','English → Swahili'],['listen','Listening','Hear it, pick it'],['spell','Spelling','Type the Swahili word'],['order','Word order','Rebuild the sentence'],['gap','Fill the gap','Find the missing word'],['trans','Translation','Choose the right sentence'],...(EXTRA[l.n]||[]).map(k=>({verb:['verb','Verb forms','Conjugate the verbs of this lesson'],time:['time','Telling the time','European time → Swahili'],num:['num','Numbers','Digits → Swahili'],agree:['agree','Agreement','Noun classes: adjectives, my, this, amba-']})[k])];
+function exTab(p,l){const types=[['mix','Mchanganyiko · All in one','10 mixed questions, saves your best score'],['mean','Maana · Meaning','Swahili → English'],['rev','Sema kwa Kiswahili','English → Swahili'],['listen','Kusikiliza · Listening','Hear it, pick it'],['spell','Tahajia · Spelling','Type the Swahili word'],['order','Mpangilio · Word order','Rebuild the sentence'],['gap','Jaza pengo · Fill the gap','Find the missing word'],['trans','Tafsiri · Translation','Choose the right sentence'],...(EXTRA[l.n]||[]).map(k=>({verb:['verb','Vitenzi · Verb forms','Conjugate the verbs of this lesson'],time:['time','Saa · Telling the time','European time → Swahili'],num:['num','Nambari · Numbers','Digits → Swahili'],agree:['agree','Upatanisho · Agreement','Noun classes: adjectives, my, this, amba-']})[k])];
   p.innerHTML=`<div class="exm">${types.map(t=>`<button class="exb" data-k="${t[0]}"><b>${t[1]}</b><small>${t[2]}</small></button>`).join('')}</div><div id="run"></div>`;
   p.querySelectorAll('.exb').forEach(b=>b.onclick=()=>{const k=b.dataset.k;run($('#run'),genQ(k,l,10),{title:b.querySelector('b').textContent,onEnd:k==='mix'?pc=>{if(store.best[l.n]==null||pc>store.best[l.n]){store.best[l.n]=pc;save()}}:null,again:()=>genQ(k,l,10)});$('#run').scrollIntoView({block:'start'})})}
 // generic quiz runner
@@ -786,12 +805,12 @@ const addToSrs=ws=>{let ch=0;ws.forEach(w=>{if(!store.srs[w]){store.srs[w]={b:0,
 function srsMark(w,right){const s=store.srs[w];if(!s)return;if(right){s.b=Math.min(s.b+1,IV.length-1);s.d=today()+IV[s.b]}else{s.b=Math.max(1,s.b-2);s.d=today();store.miss[w]=(store.miss[w]||0)+1}save()}
 function reviewView(){const all=Object.keys(store.srs).filter(w=>ALLV.some(v=>v.sw===w));const due=all.filter(w=>store.srs[w].d<=today());const mast=all.filter(w=>store.srs[w].b>=5);
   const weak=Object.entries(store.miss).sort((a,b)=>b[1]-a[1]).slice(0,10);
-  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">↻</div><div><p class="kick">Spaced repetition</p><h2>Smart review</h2><p class="intro">Words come back just before you forget them: after 1, 2, 4, 7, 15, 30 then 60 days. A word joins the review when you open a lesson's vocabulary.</p></div></div></section>
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">↻</div><div><p class="kick">Spaced repetition</p><h2>Marudio<span class="sub">Smart review</span></h2><p class="intro">Words come back just before you forget them: after 1, 2, 4, 7, 15, 30 then 60 days. A word joins the review when you open a lesson's vocabulary.</p></div></div></section>
   <section class="band"><div class="wrap"><div class="stats"><div><b>${due.length}</b><span>due today</span></div><div><b>${all.length}</b><span>words in review</span></div><div><b>${mast.length}</b><span>mastered</span></div></div>
   <div class="row"><button class="btn" id="go" ${due.length?'':'disabled'}>Review ${Math.min(due.length,20)} words</button><button class="btn ghost" id="addall">Add all ${ALLV.length} words</button></div><div id="run"></div>
-  <h3>Progress by lesson</h3><div class="bars">${L.map(l=>{const ws=l.v.map(v=>v[0]);const inR=ws.filter(w=>store.srs[w]).length;const m=ws.filter(w=>store.srs[w]&&store.srs[w].b>=4).length;return `<a class="bar" href="#lesson-${l.n}"><span>L${l.n}</span><i style="--p:${Math.round(m/ws.length*100)}%"></i><small>${m}/${ws.length} known${inR<ws.length?' · '+(ws.length-inR)+' new':''}</small></a>`}).join('')}</div>
-  ${weak.length?`<h3>Words you miss most</h3><div class="grid">${weak.map(([w,n])=>{const v=ALLV.find(x=>x.sw===w);return v?`<div class="card" data-say="${esc(w)}"><div class="w">${esc(w)}</div><div class="m">${esc(v.en)}</div><div class="nt">missed ${n}×</div></div>`:''}).join('')}</div>`:''}
-  <h3>Settings</h3><div class="setg"><label>Theme <select id="st"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Audio speed <select id="sr"><option value="0.75">Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label><label>Text size <select id="sf"><option value="15">Small</option><option value="16">Normal</option><option value="18">Large</option></select></label><button class="btn ghost" id="rs">Reset my progress</button></div></div></section>`;
+  <h3>Maendeleo · Progress by lesson</h3><div class="bars">${L.map(l=>{const ws=l.v.map(v=>v[0]);const inR=ws.filter(w=>store.srs[w]).length;const m=ws.filter(w=>store.srs[w]&&store.srs[w].b>=4).length;return `<a class="bar" href="#lesson-${l.n}"><span>L${l.n}</span><i style="--p:${Math.round(m/ws.length*100)}%"></i><small>${m}/${ws.length} known${inR<ws.length?' · '+(ws.length-inR)+' new':''}</small></a>`}).join('')}</div>
+  ${weak.length?`<h3>Maneno magumu · Words you miss most</h3><div class="grid">${weak.map(([w,n])=>{const v=ALLV.find(x=>x.sw===w);return v?`<div class="card" data-say="${esc(w)}"><div class="w">${esc(w)}</div><div class="m">${esc(v.en)}</div><div class="nt">missed ${n}×</div></div>`:''}).join('')}</div>`:''}
+  <h3>Mipangilio · Settings</h3><div class="setg"><label>Theme <select id="st"><option value="">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Audio speed <select id="sr"><option value="0.75">Slow</option><option value="1">Normal</option><option value="1.2">Fast</option></select></label><label>Text size <select id="sf"><option value="15">Small</option><option value="16">Normal</option><option value="18">Large</option></select></label><button class="btn ghost" id="rs">Reset my progress</button></div></div></section>`;
   $('#st').value=store.set.theme||'';$('#sr').value=String(store.set.rate||1);$('#sf').value=String(store.set.fs||16);
   $('#st').onchange=e=>{store.set.theme=e.target.value;save();applySet()};$('#sr').onchange=e=>{store.set.rate=+e.target.value;save()};$('#sf').onchange=e=>{store.set.fs=+e.target.value;save();applySet()};
   $('#rs').onclick=()=>{if(confirm('Delete all your scores and review progress?')){store={best:{},srs:{},seen:{},miss:{},hist:[],set:store.set};save();reviewView()}};
@@ -799,18 +818,18 @@ function reviewView(){const all=Object.keys(store.srs).filter(w=>ALLV.some(v=>v.
   $('#go').onclick=()=>{const ws=sh(due).slice(0,20).map(w=>ALLV.find(v=>v.sw===w));run($('#run'),ws.map(it=>{const b=store.srs[it.sw].b;return mcq(b<2?'mean':b<4?pick(['rev','listen']).replace('listen',hasAudio(it.sw)?'listen':'rev'):'spell',it,ALLV)}),{title:'Review',onEnd:()=>setTimeout(()=>{},0)});$('#run').scrollIntoView({block:'start'})}}
 // ---------- final test ----------
 function testView(){const h=store.hist.slice(-5).reverse();
-  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">✓</div><div><p class="kick">All lessons</p><h2>Final test</h2><p class="intro">20 questions from the lessons you choose. Questions you have already seen come back less often.</p></div></div></section>
+  app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">✓</div><div><p class="kick">All lessons</p><h2>Mtihani wa mwisho<span class="sub">Final test</span></h2><p class="intro">20 questions from the lessons you choose. Questions you have already seen come back less often.</p></div></div></section>
   <section class="band"><div class="wrap"><div class="row"><label>From <select id="tf">${L.map(l=>`<option value="${l.n}">Lesson ${l.n}</option>`).join('')}</select></label><label>to <select id="tt">${L.map(l=>`<option value="${l.n}" ${l.n===15?'selected':''}>Lesson ${l.n}</option>`).join('')}</select></label><button class="btn" id="ts">Start the test</button></div>
-  <div id="run"></div>${h.length?`<h3>Last results</h3><ul>${h.map(x=>`<li>Lessons ${x.f}–${x.t}: <b>${x.p}%</b> <small>${new Date(x.d).toLocaleDateString()}</small></li>`).join('')}</ul>`:''}</div></section>`;
+  <div id="run"></div>${h.length?`<h3>Matokeo · Last results</h3><ul>${h.map(x=>`<li>Lessons ${x.f}–${x.t}: <b>${x.p}%</b> <small>${new Date(x.d).toLocaleDateString()}</small></li>`).join('')}</ul>`:''}</div></section>`;
   $('#ts').onclick=()=>{let f=+$('#tf').value,t=+$('#tt').value;if(f>t)[f,t]=[t,f];const ls=L.filter(l=>l.n>=f&&l.n<=t);
     let cand=[];ls.forEach(l=>cand.push(...genQ('mix',l,8)));
     cand=cand.map(q=>({q,s:store.seen[q.ans]||0,r:Math.random()})).sort((a,b)=>a.s-b.s||a.r-b.r).slice(0,20).map(x=>x.q);cand=sh(cand);
     cand.forEach(q=>store.seen[q.ans]=(store.seen[q.ans]||0)+1);save();
     run($('#run'),cand,{title:'Final test',onEnd:pc=>{store.hist.push({f,t,p:pc,d:Date.now()});save()}});$('#run').scrollIntoView({block:'start'})}}
 // ---------- labs ----------
-function verbLab(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">≈</div><div><p class="kick">Tool</p><h2>Verb lab</h2><p class="intro">Build any verb form: person + tense marker + stem. Pick a verb, a person and a tense; the lab shows the pieces.</p></div></div></section>
+function verbLab(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">≈</div><div><p class="kick">Tool</p><h2>Maabara ya vitenzi<span class="sub">Verb lab</span></h2><p class="intro">Build any verb form: person + tense marker + stem. Pick a verb, a person and a tense; the lab shows the pieces.</p></div></div></section>
   <section class="band"><div class="wrap"><div class="row wrapr"><label>Verb <select id="vv">${VERBS.map(v=>`<option>${v}</option>`).join('')}</select></label><label>Person <select id="vp">${PERS.map((p,i)=>`<option value="${i}">${p[0]} (${p[1]})</option>`).join('')}</select></label><label><input type="checkbox" id="vn"> Negative</label></div>
-  <div id="vout"></div><h3>All forms</h3><div class="scroll"><table class="tbl" id="vtab"></table></div><h3>Practice</h3><div class="row"><button class="btn" id="vq">10 verb questions</button><button class="btn ghost" id="vt">Type the forms</button></div><div id="run"></div></div></section>`;
+  <div id="vout"></div><h3>Maumbo yote · All forms</h3><div class="scroll"><table class="tbl" id="vtab"></table></div><h3>Mazoezi · Practice</h3><div class="row"><button class="btn" id="vq">10 verb questions</button><button class="btn ghost" id="vt">Type the forms</button></div><div id="run"></div></div></section>`;
   const tr=VERBS.map(v=>ALLV.find(x=>x.sw===v)).reduce((a,x)=>(a[x.sw]=x.en,a),{});
   const draw=()=>{const v=$('#vv').value,pi=+$('#vp').value,neg=$('#vn').checked;
     $('#vout').innerHTML=`<p class="m">${esc(v)} = ${esc(tr[v]||'')}</p><div class="forms">${TENSES.map(([t,n])=>{const c=conj(v,pi,t,neg);return c?`<div class="ex" data-say="${esc(c.form)}">${hasAudio(c.form)?playBtn(c.form):''}<div><div class="s">${esc(c.form)}</div><div class="e">${n}: ${c.parts.map(esc).join(' + ')}${esc(c.rest)}</div></div></div>`:''}).join('')}</div>`;
@@ -818,18 +837,18 @@ function verbLab(){app.innerHTML=`<section class="hero band"><div class="wrap"><
   ['#vv','#vp','#vn'].forEach(s=>$(s).onchange=draw);draw();
   $('#vq').onclick=()=>{const g=()=>{const q=[];while(q.length<10){const x=verbQ(VERBS);if(x)q.push(x)}return q};run($('#run'),g(),{title:'Verbs',again:g})};
   $('#vt').onclick=()=>{const g=()=>{const q=[];while(q.length<10){const x=verbQ(VERBS);if(x){x.type='text';x.tag='Type the form';q.push(x)}}return q};run($('#run'),g(),{title:'Verb forms',again:g})}}
-function timeLab(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">⏱</div><div><p class="kick">Tool</p><h2>Time & numbers</h2><p class="intro">Swahili time = European time − 6 hours. Type a time or a number to see it in Swahili.</p></div></div></section>
-  <section class="band"><div class="wrap"><h3>Time</h3><div class="row"><input type="time" id="tin" value="07:00" class="ans" style="max-width:160px"><div id="tout" class="big"></div></div>
+function timeLab(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">⏱</div><div><p class="kick">Tool</p><h2>Saa na nambari<span class="sub">Time & numbers</span></h2><p class="intro">Swahili time = European time − 6 hours. Type a time or a number to see it in Swahili.</p></div></div></section>
+  <section class="band"><div class="wrap"><h3>Saa · Time</h3><div class="row"><input type="time" id="tin" value="07:00" class="ans" style="max-width:160px"><div id="tout" class="big"></div></div>
   <div class="scroll"><table class="tbl"><tr><th>European</th><th>Swahili</th><th>European</th><th>Swahili</th></tr>${[...Array(12)].map((_,i)=>{const a=i+6,b=(i+18)%24;return `<tr><td>${fmt24(a,0)}</td><td>${S(swTime(a,0))}</td><td>${fmt24(b,0)}</td><td>${S(swTime(b,0))}</td></tr>`}).join('')}</table></div>
-  <h3>Numbers</h3><div class="row"><input type="number" id="nin" value="1550" min="0" max="99999" class="ans" style="max-width:160px"><div id="nout" class="big"></div></div>
-  <h3>Practice</h3><div class="row"><button class="btn" id="tq">10 time questions</button><button class="btn" id="nq">10 number questions</button></div><div id="run"></div></div></section>`;
+  <h3>Nambari · Numbers</h3><div class="row"><input type="number" id="nin" value="1550" min="0" max="99999" class="ans" style="max-width:160px"><div id="nout" class="big"></div></div>
+  <h3>Mazoezi · Practice</h3><div class="row"><button class="btn" id="tq">10 time questions</button><button class="btn" id="nq">10 number questions</button></div><div id="run"></div></div></section>`;
   const dt=()=>{const [h,m]=$('#tin').value.split(':').map(Number);if(isNaN(h))return;const t=swTime(h,m);$('#tout').innerHTML=S(t)+(h>=15&&h<17?' <small>(or mchana)</small>':'')};$('#tin').oninput=dt;dt();
   const dn=()=>{const n=+$('#nin').value;$('#nout').innerHTML=n>=0&&n<100000?S(num(n)):'1–99,999'};$('#nin').oninput=dn;dn();
   $('#tq').onclick=()=>{const g=()=>[...Array(10)].map(timeQ);run($('#run'),g(),{title:'Time',again:g})};$('#nq').onclick=()=>{const g=()=>[...Array(10)].map(numQ);run($('#run'),g(),{title:'Numbers',again:g})}}
-function classLab(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">∷</div><div><p class="kick">Tool</p><h2>Noun classes</h2><p class="intro">Every noun belongs to a class. Its prefix is copied on adjectives, verbs, "my", "this" and amba-.</p></div></div></section>
+function classLab(){app.innerHTML=`<section class="hero band"><div class="wrap"><div class="ln">∷</div><div><p class="kick">Tool</p><h2>Ngeli za nomino<span class="sub">Noun classes</span></h2><p class="intro">Every noun belongs to a class. Its prefix is copied on adjectives, verbs, "my", "this" and amba-.</p></div></div></section>
   <section class="band"><div class="wrap"><div class="scroll"><table class="tbl"><tr><th>Class</th><th>Example</th><th>-zuri</th><th>Verb</th><th>my</th><th>this</th><th>who / which</th></tr>${NC.map((c,i)=>[0,1].map(p=>`<tr><th>${p?'':c.c}</th><td>${S(p?c.pl[0]:c.sg[0])} <small>${p?c.pl[1]:c.sg[1]}</small></td><td>${adjForm('-zuri',i,p)}</td><td>${c.subj[p]}-</td><td>${c.pos[p]}</td><td>${c.dem[p]}</td><td>${c.amba[p]}</td></tr>`).join('')).join('')}</table></div>
-  <h3>Build a phrase</h3><div class="row wrapr"><label>Noun <select id="cn">${NOUNS.map((n,i)=>`<option value="${i}">${n[1]} / ${n[2]} (${n[3]})</option>`).join('')}</select></label><label>Adjective <select id="ca">${Object.keys(ADJ).map(a=>`<option>${a}</option>`).join('')}</select></label><label><input type="checkbox" id="cp"> Plural</label></div><div id="cout" class="big"></div>
-  <h3>Practice</h3><button class="btn" id="cq">10 agreement questions</button><div id="run"></div></div></section>`;
+  <h3>Tunga kifungu · Build a phrase</h3><div class="row wrapr"><label>Noun <select id="cn">${NOUNS.map((n,i)=>`<option value="${i}">${n[1]} / ${n[2]} (${n[3]})</option>`).join('')}</select></label><label>Adjective <select id="ca">${Object.keys(ADJ).map(a=>`<option>${a}</option>`).join('')}</select></label><label><input type="checkbox" id="cp"> Plural</label></div><div id="cout" class="big"></div>
+  <h3>Mazoezi · Practice</h3><button class="btn" id="cq">10 agreement questions</button><div id="run"></div></div></section>`;
   const d=()=>{const [c,sg,pl,en]=NOUNS[+$('#cn').value];const p=$('#cp').checked,a=$('#ca').value;const n=p?pl:sg;const C=NC[c];$('#cout').innerHTML=`${S(n+' '+adjForm(a,c,p))} <small>${esc(en+(p?'s':'')+' · '+ADJ[a][0])}</small><br><small>${n} ${C.pos[p?1:0]} (my) · ${n} ${C.dem[p?1:0]} (this) · ${n} ${C.amba[p?1:0]} ... (which)</small>`};['#cn','#ca','#cp'].forEach(s=>$(s).onchange=d);d();
   $('#cq').onclick=()=>{const g=()=>[...Array(10)].map(agreeQ);run($('#run'),g(),{title:'Agreement',again:g})}}
 route();
